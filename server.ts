@@ -12,6 +12,7 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const IS_VERCEL = Boolean(process.env.VERCEL);
 
 const ALLOWED_ENQUIRY_TYPES = new Set([
   'General Enquiry',
@@ -61,6 +62,7 @@ function parseSafeWebhookUrl(rawUrl: string | undefined): URL | null {
   if (
     host === 'localhost' ||
     host === '::1' ||
+    host.startsWith('[') ||
     host.endsWith('.local') ||
     host.startsWith('127.') ||
     host.startsWith('10.') ||
@@ -86,6 +88,10 @@ interface ValidatedEnquiry {
 }
 
 async function persistEnquiryRecord(record: ValidatedEnquiry): Promise<void> {
+  if (IS_VERCEL) {
+    // Serverless deployments have a read-only project filesystem
+    return;
+  }
   const dataDir = path.resolve(__dirname, 'data');
   const filePath = path.resolve(dataDir, 'enquiries.json');
 
@@ -111,144 +117,153 @@ async function persistEnquiryRecord(record: ValidatedEnquiry): Promise<void> {
   await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
 }
 
-async function startServer() {
-  const app = express();
-  app.set('trust proxy', 1);
-  app.use(express.json({ limit: '16kb' }));
+const app = express();
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '16kb' }));
 
-  // Health endpoint
-  app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ status: 'ok', service: 'varelion-house' });
-  });
+// Health endpoint
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok', service: 'varelion-house' });
+});
 
-  // Contact enquiry endpoint with strict server-side validation and honest delivery status
-  app.post('/api/contact', async (req: Request, res: Response) => {
-    const clientIp = req.ip || 'unknown';
-    if (!checkRateLimit(clientIp)) {
-      res.status(429).json({
-        error: 'Too many enquiries submitted recently. Please wait a few minutes and try again.',
+// Contact enquiry endpoint with strict server-side validation and honest delivery status
+app.post('/api/contact', async (req: Request, res: Response) => {
+  const clientIp = req.ip || 'unknown';
+  if (!checkRateLimit(clientIp)) {
+    res.status(429).json({
+      error: 'Too many enquiries submitted recently. Please wait a few minutes and try again.',
+    });
+    return;
+  }
+
+  const body = req.body;
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    res.status(400).json({ error: 'Invalid request format.' });
+    return;
+  }
+
+  // Reject spam bots silently if honeypot field is filled
+  if (typeof body.website === 'string' && body.website.trim().length > 0) {
+    res.status(400).json({ error: 'Submission could not be verified.' });
+    return;
+  }
+
+  const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
+  const businessEmail =
+    typeof body.businessEmail === 'string' ? body.businessEmail.trim() : '';
+  const company = typeof body.company === 'string' ? body.company.trim() : '';
+  const country = typeof body.country === 'string' ? body.country.trim() : '';
+  const enquiryType =
+    typeof body.enquiryType === 'string' ? body.enquiryType.trim() : '';
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+
+  const fieldErrors: Record<string, string> = {};
+
+  if (fullName.length < 2 || fullName.length > 120) {
+    fieldErrors.fullName = 'Full name must be between 2 and 120 characters.';
+  }
+  if (!EMAIL_PATTERN.test(businessEmail) || businessEmail.length > 160) {
+    fieldErrors.businessEmail = 'Please provide a valid business email address.';
+  }
+  if (company.length < 2 || company.length > 140) {
+    fieldErrors.company = 'Company or organization must be between 2 and 140 characters.';
+  }
+  if (country.length < 2 || country.length > 100) {
+    fieldErrors.country = 'Please specify your country or market.';
+  }
+  if (!ALLOWED_ENQUIRY_TYPES.has(enquiryType)) {
+    fieldErrors.enquiryType = 'Please choose a valid enquiry category.';
+  }
+  if (message.length < 20 || message.length > 2500) {
+    fieldErrors.message = 'Message must be between 20 and 2500 characters.';
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    res.status(400).json({
+      error: 'Please review the highlighted fields before submitting.',
+      fieldErrors,
+    });
+    return;
+  }
+
+  const referenceId = `VRL-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+  const record: ValidatedEnquiry = {
+    referenceId,
+    receivedAt: new Date().toISOString(),
+    fullName,
+    businessEmail,
+    company,
+    country,
+    enquiryType,
+    message,
+  };
+
+  const webhookUrl = parseSafeWebhookUrl(process.env.CONTACT_WEBHOOK_URL);
+
+  if (webhookUrl) {
+    try {
+      const forwardRes = await fetch(webhookUrl.toString(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...record,
+          recipientEmail: process.env.CONTACT_RECIPIENT_EMAIL || undefined,
+        }),
+        signal: AbortSignal.timeout(8000),
       });
-      return;
-    }
 
-    const body = req.body;
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      res.status(400).json({ error: 'Invalid request format.' });
-      return;
-    }
-
-    // Reject spam bots silently if honeypot field is filled
-    if (typeof body.website === 'string' && body.website.trim().length > 0) {
-      res.status(400).json({ error: 'Submission could not be verified.' });
-      return;
-    }
-
-    const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-    const businessEmail =
-      typeof body.businessEmail === 'string' ? body.businessEmail.trim() : '';
-    const company = typeof body.company === 'string' ? body.company.trim() : '';
-    const country = typeof body.country === 'string' ? body.country.trim() : '';
-    const enquiryType =
-      typeof body.enquiryType === 'string' ? body.enquiryType.trim() : '';
-    const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-    const fieldErrors: Record<string, string> = {};
-
-    if (fullName.length < 2 || fullName.length > 120) {
-      fieldErrors.fullName = 'Full name must be between 2 and 120 characters.';
-    }
-    if (!EMAIL_PATTERN.test(businessEmail) || businessEmail.length > 160) {
-      fieldErrors.businessEmail = 'Please provide a valid business email address.';
-    }
-    if (company.length < 2 || company.length > 140) {
-      fieldErrors.company = 'Company or organization must be between 2 and 140 characters.';
-    }
-    if (country.length < 2 || country.length > 100) {
-      fieldErrors.country = 'Please specify your country or market.';
-    }
-    if (!ALLOWED_ENQUIRY_TYPES.has(enquiryType)) {
-      fieldErrors.enquiryType = 'Please choose a valid enquiry category.';
-    }
-    if (message.length < 20 || message.length > 2500) {
-      fieldErrors.message = 'Message must be between 20 and 2500 characters.';
-    }
-
-    if (Object.keys(fieldErrors).length > 0) {
-      res.status(400).json({
-        error: 'Please review the highlighted fields before submitting.',
-        fieldErrors,
-      });
-      return;
-    }
-
-    const referenceId = `VRL-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-    const record: ValidatedEnquiry = {
-      referenceId,
-      receivedAt: new Date().toISOString(),
-      fullName,
-      businessEmail,
-      company,
-      country,
-      enquiryType,
-      message,
-    };
-
-    const webhookUrl = parseSafeWebhookUrl(process.env.CONTACT_WEBHOOK_URL);
-
-    if (webhookUrl) {
-      try {
-        const forwardRes = await fetch(webhookUrl.toString(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ...record,
-            recipientEmail: process.env.CONTACT_RECIPIENT_EMAIL || undefined,
-          }),
-          signal: AbortSignal.timeout(8000),
-        });
-
-        if (!forwardRes.ok) {
-          res.status(502).json({
-            error:
-              'The configured external mail relay declined the request. Please try again shortly.',
-          });
-          return;
-        }
-
-        res.status(201).json({
-          deliveryMode: 'webhook',
-          referenceId,
-          message: 'Your enquiry has been transmitted to The House of VARELION.',
-          detail:
-            'Your correspondence passed verification and was dispatched to the configured House mail relay.',
-        });
-        return;
-      } catch {
+      if (!forwardRes.ok) {
         res.status(502).json({
           error:
-            'Could not connect to the configured external mail relay. No confirmation has been issued.',
+            'The configured external mail relay declined the request. Please try again shortly.',
         });
         return;
       }
-    }
 
-    // No external mail webhook configured — store safely on server and report honestly
-    try {
-      await persistEnquiryRecord(record);
       res.status(201).json({
-        deliveryMode: 'server_queue',
+        deliveryMode: 'webhook',
         referenceId,
-        message: 'Enquiry validated and logged on the House server.',
+        message: 'Your enquiry has been transmitted to The House of VARELION.',
         detail:
-          'Note: No external email relay is configured in this environment yet, so an email has not been dispatched externally. Configure CONTACT_WEBHOOK_URL in server environment secrets to enable live mail forwarding.',
+          'Your correspondence passed verification and was dispatched to the configured House mail relay.',
       });
+      return;
     } catch {
-      res.status(500).json({
-        error: 'The server encountered an error saving your enquiry. Please try again.',
+      res.status(502).json({
+        error:
+          'Could not connect to the configured external mail relay. No confirmation has been issued.',
       });
+      return;
     }
-  });
+  }
 
+  // No external mail webhook configured — store safely on server (when writable) and report honestly
+  try {
+    await persistEnquiryRecord(record);
+    res.status(201).json({
+      deliveryMode: 'server_queue',
+      referenceId,
+      message: 'Enquiry validated and logged on the House server.',
+      detail:
+        'Note: No external email relay is configured in this environment yet, so an email has not been dispatched externally. Configure CONTACT_WEBHOOK_URL in server environment secrets to enable live mail forwarding.',
+    });
+  } catch {
+    res.status(500).json({
+      error: 'The server encountered an error saving your enquiry. Please try again.',
+    });
+  }
+});
+
+// Serve static Vite build & SPA fallback in production or Vercel Express mode
+if (IS_PRODUCTION || IS_VERCEL) {
+  const distDir = path.resolve(__dirname, 'dist');
+  app.use(express.static(distDir));
+  app.get('*', (_req: Request, res: Response) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
+
+async function startLocalServer() {
   if (!IS_PRODUCTION) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -256,12 +271,6 @@ async function startServer() {
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
@@ -269,9 +278,12 @@ async function startServer() {
   });
 }
 
-if (!process.env.VERCEL) {
-  startServer().catch((err) => {
+if (!IS_VERCEL) {
+  startLocalServer().catch((err) => {
     console.error('Failed to start VARELION server:', err);
     process.exit(1);
   });
 }
+
+// Export Express app for serverless platforms (such as Vercel Express auto-detection)
+export default app;
