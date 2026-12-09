@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import type { PageRoute } from '../data/siteConfig';
 import { BottleVisual } from '../components/BottleVisual';
+import { SpaLink } from '../components/SpaLink';
 
 interface CraftsmanshipPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -18,7 +19,9 @@ const DISCIPLINES = [
       'Development is conducted collaboratively with vetted specialist partners rather than rushed to market. Each edition is evaluated across visual balance, tactile ergonomics, and consistency across the broader House portfolio.',
     image: PRODUCTS[1].image,
     imageAlt: PRODUCTS[1].imageAlt,
-    caption: 'Architectural balance — The Royal Reserve vessel study.',
+    productSlug: PRODUCTS[1].slug,
+    productLabel: `${PRODUCTS[1].name} — ${PRODUCTS[1].edition}`,
+    caption: 'Architectural balance — Inspect The Royal Reserve Whisky decanter.',
   },
   {
     number: '02',
@@ -29,7 +32,9 @@ const DISCIPLINES = [
       'Specific grain bills, sugarcane sources, botanical recipes, water profiles, and grape or agave designations are published strictly after formal technical confirmation by our manufacturing partners. [Verified ingredient disclosures pending final release.]',
     image: PRODUCTS[3].image,
     imageAlt: PRODUCTS[3].imageAlt,
-    caption: 'Deep emerald vessel protection — The Botanical Edition.',
+    productSlug: PRODUCTS[3].slug,
+    productLabel: `${PRODUCTS[3].name} — ${PRODUCTS[3].edition}`,
+    caption: 'Deep emerald vessel protection — Inspect The Botanical Edition Gin.',
   },
   {
     number: '03',
@@ -40,7 +45,9 @@ const DISCIPLINES = [
       'The House of VARELION does not claim independent distillery ownership unless formally established and disclosed. Instead, production standards focus on rigorous partner auditing, batch documentation, and adherence to regional spirits law.',
     image: PRODUCTS[2].image,
     imageAlt: PRODUCTS[2].imageAlt,
-    caption: 'Sculpted refractive depth — The Imperial Reserve.',
+    productSlug: PRODUCTS[2].slug,
+    productLabel: `${PRODUCTS[2].name} — ${PRODUCTS[2].edition}`,
+    caption: 'Sculpted refractive depth — Inspect The Imperial Reserve Rum.',
   },
   {
     number: '04',
@@ -51,7 +58,9 @@ const DISCIPLINES = [
       'No expression moves to market until analytical sign-off, packaging durability checks, and jurisdictional compliance reviews are completed and recorded.',
     image: PRODUCTS[0].image,
     imageAlt: PRODUCTS[0].imageAlt,
-    caption: 'Optical purity inspection — The Crystal Edition.',
+    productSlug: PRODUCTS[0].slug,
+    productLabel: `${PRODUCTS[0].name} — ${PRODUCTS[0].edition}`,
+    caption: 'Optical purity inspection — Inspect The Crystal Edition Vodka.',
   },
   {
     number: '05',
@@ -62,7 +71,9 @@ const DISCIPLINES = [
       'Weight distribution, thick glass punts, beveled shoulders, and restrained embossing ensure each bottle commands immediate presence in private collections and international hospitality venues.',
     image: PRODUCTS[5].image,
     imageAlt: PRODUCTS[5].imageAlt,
-    caption: 'Matte ceramic & gold inlay — The Obsidian Edition.',
+    productSlug: PRODUCTS[5].slug,
+    productLabel: `${PRODUCTS[5].name} — ${PRODUCTS[5].edition}`,
+    caption: 'Matte ceramic & gold inlay — Inspect The Obsidian Edition Agave Spirit.',
   },
   {
     number: '06',
@@ -73,7 +84,9 @@ const DISCIPLINES = [
       'Secondary presentation cases are proportioned for protective transit and ceremonial unveiling without unnecessary ornamentation. [Final packaging material specifications subject to production confirmation.]',
     image: PRODUCTS[4].image,
     imageAlt: PRODUCTS[4].imageAlt,
-    caption: 'Faceted crystal & cast crest — The Sovereign Edition.',
+    productSlug: PRODUCTS[4].slug,
+    productLabel: `${PRODUCTS[4].name} — ${PRODUCTS[4].edition}`,
+    caption: 'Faceted crystal & cast crest — Inspect The Sovereign Edition Brandy.',
   },
 ];
 
@@ -120,15 +133,26 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
                 className="grid grid-cols-1 items-center gap-10 border-t border-[#C5A05B]/15 pt-16 lg:grid-cols-12 lg:gap-16"
               >
                 <div className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                  <div className="border border-[#C5A05B]/20 bg-[#111111] p-3">
-                    <BottleVisual
-                      src={stage.image}
-                      alt={stage.imageAlt}
-                      title={stage.title}
-                      aspectClass="aspect-[4/5]"
-                    />
-                  </div>
-                  <p className="mt-3 text-xs text-[#EEE9DC]/50">{stage.caption}</p>
+                  <SpaLink
+                    route={{ page: 'product', slug: stage.productSlug }}
+                    onNavigate={onNavigate}
+                    aria-label={`Inspect ${stage.productLabel}`}
+                    className="group block"
+                  >
+                    <div className="border border-[#C5A05B]/20 bg-[#111111] p-3 transition-colors group-hover:border-[#C5A05B]/50">
+                      <BottleVisual
+                        src={stage.image}
+                        alt={stage.imageAlt}
+                        title={stage.title}
+                        aspectClass="aspect-[4/5]"
+                        imgClassName="group-hover:scale-[1.03]"
+                        priority={idx === 0}
+                      />
+                    </div>
+                    <p className="mt-3 text-xs text-[#EEE9DC]/55 transition-colors group-hover:text-[#C5A05B]">
+                      {stage.caption}
+                    </p>
+                  </SpaLink>
                 </div>
 
                 <div className={`lg:col-span-7 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
@@ -163,21 +187,40 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
             agreements and market licences are finalized.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'collection' })}
-              className="group inline-flex cursor-pointer items-center gap-2.5 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+            <SpaLink
+              route={{ page: 'collection' }}
+              onNavigate={onNavigate}
+              className="group inline-flex items-center gap-2.5 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
             >
-              <span>Inspect the Vessels</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'contact' })}
-              className="inline-flex cursor-pointer items-center border border-[#C5A05B]/45 px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+              <span>Explore the Spirits Collection</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </SpaLink>
+            <SpaLink
+              route={{ page: 'contact' }}
+              onNavigate={onNavigate}
+              className="inline-flex items-center border border-[#C5A05B]/45 px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
             >
               Supplier & Partner Enquiries
-            </button>
+            </SpaLink>
+          </div>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#C5A05B]/15 pt-5 text-xs">
+            <SpaLink
+              route={{ page: 'article', slug: 'luxury-spirits-craftsmanship-quality' }}
+              onNavigate={onNavigate}
+              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+            >
+              Read: The Art of Luxury Spirits Craftsmanship & Quality
+            </SpaLink>
+            <SpaLink
+              route={{ page: 'article', slug: 'premium-spirits-brand-packaging' }}
+              onNavigate={onNavigate}
+              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+            >
+              Read: Luxury Spirits Packaging Design & Brand Identity
+            </SpaLink>
           </div>
         </div>
       </section>

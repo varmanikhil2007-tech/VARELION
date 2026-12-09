@@ -7,6 +7,7 @@ import type { PageRoute } from '../data/siteConfig';
 import { SITE_BRAND } from '../data/siteConfig';
 import { VarelionCrest } from '../components/VarelionCrest';
 import { BottleVisual } from '../components/BottleVisual';
+import { SpaLink } from '../components/SpaLink';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -60,22 +61,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'collection' })}
-                className="group inline-flex cursor-pointer items-center gap-3 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors duration-200 hover:bg-[#d4b270]"
+              <SpaLink
+                route={{ page: 'collection' }}
+                onNavigate={onNavigate}
+                className="group inline-flex items-center gap-3 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors duration-200 hover:bg-[#d4b270]"
               >
-                <span>Explore the Collection</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
+                <span>Explore the Spirits Collection</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </SpaLink>
 
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'house' })}
-                className="inline-flex cursor-pointer items-center border border-[#C5A05B]/45 px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors duration-200 hover:border-[#C5A05B] hover:text-[#C5A05B]"
+              <SpaLink
+                route={{ page: 'house' }}
+                onNavigate={onNavigate}
+                className="inline-flex items-center border border-[#C5A05B]/45 px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors duration-200 hover:border-[#C5A05B] hover:text-[#C5A05B]"
               >
-                Discover Our House
-              </button>
+                Discover The House of VARELION
+              </SpaLink>
             </div>
 
             {/* Quiet Hero Edition Selector (lets visitors preview all 6 bottles on the hero plinth) */}
@@ -125,13 +129,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35 }}
                 >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onNavigate({ page: 'product', slug: heroBottle.slug })
-                    }
-                    className="group block w-full cursor-pointer text-left"
-                    aria-label={`Inspect ${heroBottle.name} — ${heroBottle.edition}`}
+                  <SpaLink
+                    route={{ page: 'product', slug: heroBottle.slug }}
+                    onNavigate={onNavigate}
+                    className="group block w-full text-left"
+                    aria-label={`Inspect ${heroBottle.name} — ${heroBottle.edition} dossier`}
                   >
                     <BottleVisual
                       src={heroBottle.image}
@@ -152,10 +154,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         </p>
                       </div>
                       <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] whitespace-nowrap text-[#EEE9DC]/65 uppercase transition-colors group-hover:text-[#C5A05B]">
-                        View <ArrowRight className="h-3 w-3" />
+                        Inspect Dossier <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </span>
                     </div>
-                  </button>
+                  </SpaLink>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -194,23 +196,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Our Premium Luxury Spirits Collection
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'collection' })}
-              className="group inline-flex cursor-pointer items-center gap-2.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+            <SpaLink
+              route={{ page: 'collection' }}
+              onNavigate={onNavigate}
+              className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
             >
-              <span>View Full Collection</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
+              <span>View Full Spirits Collection</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </SpaLink>
           </div>
 
           <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {PRODUCTS.map((product) => (
               <article key={product.id} className="group flex flex-col">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'product', slug: product.slug })}
-                  className="block w-full cursor-pointer text-left"
+                <SpaLink
+                  route={{ page: 'product', slug: product.slug }}
+                  onNavigate={onNavigate}
+                  className="block w-full text-left"
                 >
                   <div className="overflow-hidden border border-[#C5A05B]/15 bg-[#111111] transition-colors duration-300 group-hover:border-[#C5A05B]/45">
                     <BottleVisual
@@ -238,7 +243,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <p className="mt-3 text-sm leading-relaxed font-light text-[#EEE9DC]/68">
                     {product.personality}
                   </p>
-                </button>
+                </SpaLink>
               </article>
             ))}
           </div>
@@ -289,50 +294,66 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div className="mt-10 flex flex-wrap gap-6">
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'craftsmanship' })}
-                className="group inline-flex cursor-pointer items-center gap-2.5 border-b border-[#C5A05B] pb-1.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+              <SpaLink
+                route={{ page: 'craftsmanship' }}
+                onNavigate={onNavigate}
+                className="group inline-flex items-center gap-2.5 border-b border-[#C5A05B] pb-1.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
               >
-                <span>Explore Craftsmanship</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'house' })}
-                className="group inline-flex cursor-pointer items-center gap-2.5 border-b border-[#EEE9DC]/30 pb-1.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#EEE9DC]/80 uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+                <span>Explore Craftsmanship Standards</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </SpaLink>
+              <SpaLink
+                route={{ page: 'house' }}
+                onNavigate={onNavigate}
+                className="group inline-flex items-center gap-2.5 border-b border-[#EEE9DC]/30 pb-1.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#EEE9DC]/80 uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
               >
-                <span>Read The House Story</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </button>
+                <span>Read The House Philosophy</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </SpaLink>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-6">
-            <div className="border border-[#C5A05B]/15 bg-[#080808] p-3">
+            <SpaLink
+              route={{ page: 'product', slug: PRODUCTS[4].slug }}
+              onNavigate={onNavigate}
+              className="group block border border-[#C5A05B]/15 bg-[#080808] p-3 transition-colors hover:border-[#C5A05B]/45"
+            >
               <BottleVisual
                 src={PRODUCTS[4].image}
                 alt={PRODUCTS[4].imageAlt}
                 title={PRODUCTS[4].name}
                 edition={PRODUCTS[4].edition}
                 aspectClass="aspect-[3/4]"
+                imgClassName="group-hover:scale-[1.03]"
               />
-              <p className="mt-3 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
-                Faceted Crystal · The Sovereign Edition
+              <p className="mt-3 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase transition-colors group-hover:text-[#EEE9DC]">
+                Faceted Crystal · {PRODUCTS[4].edition}
               </p>
-            </div>
-            <div className="border border-[#C5A05B]/15 bg-[#080808] p-3 sm:mt-10">
+            </SpaLink>
+            <SpaLink
+              route={{ page: 'product', slug: PRODUCTS[5].slug }}
+              onNavigate={onNavigate}
+              className="group block border border-[#C5A05B]/15 bg-[#080808] p-3 transition-colors hover:border-[#C5A05B]/45 sm:mt-10"
+            >
               <BottleVisual
                 src={PRODUCTS[5].image}
                 alt={PRODUCTS[5].imageAlt}
                 title={PRODUCTS[5].name}
                 edition={PRODUCTS[5].edition}
                 aspectClass="aspect-[3/4]"
+                imgClassName="group-hover:scale-[1.03]"
               />
-              <p className="mt-3 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
-                Matte Ceramic · The Obsidian Edition
+              <p className="mt-3 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase transition-colors group-hover:text-[#EEE9DC]">
+                Matte Ceramic · {PRODUCTS[5].edition}
               </p>
-            </div>
+            </SpaLink>
           </div>
         </div>
       </section>
@@ -364,14 +385,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Editorial Perspectives
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'journal' })}
-              className="group inline-flex cursor-pointer items-center gap-2 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+            <SpaLink
+              route={{ page: 'journal' }}
+              onNavigate={onNavigate}
+              className="group inline-flex items-center gap-2 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
             >
-              <span>All Dispatches</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </button>
+              <span>Read All Journal Guides</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </SpaLink>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
@@ -380,10 +404,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={article.slug}
                 className="group flex flex-col border border-[#C5A05B]/12 bg-[#111111] transition-colors duration-300 hover:border-[#C5A05B]/35"
               >
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'article', slug: article.slug })}
-                  className="flex h-full cursor-pointer flex-col text-left"
+                <SpaLink
+                  route={{ page: 'article', slug: article.slug }}
+                  onNavigate={onNavigate}
+                  className="flex h-full flex-col text-left"
                 >
                   <BottleVisual
                     src={article.image}
@@ -407,10 +431,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </p>
                     </div>
                     <span className="mt-6 inline-flex items-center gap-2 text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
-                      Read Article <ArrowRight className="h-3 w-3" />
+                      Read Full Guide <ArrowRight className="h-3 w-3" aria-hidden="true" />
                     </span>
                   </div>
-                </button>
+                </SpaLink>
               </article>
             ))}
           </div>

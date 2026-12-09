@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { LEGAL_DOCUMENTS, type LegalDocId, type PageRoute } from '../data/siteConfig';
+import { SpaLink } from '../components/SpaLink';
 
 interface LegalPageProps {
   docId: LegalDocId;
@@ -20,36 +21,40 @@ export function LegalPage({ docId, onNavigate }: LegalPageProps) {
     <div className="bg-[#080808] pt-24 pb-24 text-[#EEE9DC] lg:pt-32">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <div className="border-b border-[#C5A05B]/15 pb-6">
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'home' })}
-            className="group inline-flex cursor-pointer items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+          <SpaLink
+            route={{ page: 'home' }}
+            onNavigate={onNavigate}
+            className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Return to Home</span>
-          </button>
+            <ArrowLeft
+              className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
+            <span>Return to The House of VARELION</span>
+          </SpaLink>
         </div>
 
         {/* Document Switcher */}
-        <div className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label="Legal Documents" className="mt-8 flex flex-wrap gap-2">
           {DOC_TABS.map((tab) => {
             const active = tab.id === doc.id;
             return (
-              <button
+              <SpaLink
                 key={tab.id}
-                type="button"
-                onClick={() => onNavigate({ page: 'legal', doc: tab.id })}
-                className={`cursor-pointer border px-4 py-2 text-xs tracking-[0.15em] whitespace-nowrap uppercase transition-colors ${
+                route={{ page: 'legal', doc: tab.id }}
+                onNavigate={onNavigate}
+                aria-current={active ? 'page' : undefined}
+                className={`border px-4 py-2 text-xs tracking-[0.15em] whitespace-nowrap uppercase transition-colors ${
                   active
                     ? 'border-[#C5A05B] bg-[#C5A05B] font-medium text-[#080808]'
                     : 'border-[#EEE9DC]/15 text-[#EEE9DC]/70 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
                 }`}
               >
                 {tab.label}
-              </button>
+              </SpaLink>
             );
           })}
-        </div>
+        </nav>
 
         <header className="mt-10 border-b border-[#C5A05B]/15 pb-8">
           <p className="text-xs tracking-[0.24em] text-[#C5A05B] uppercase">

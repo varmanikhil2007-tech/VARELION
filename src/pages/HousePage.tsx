@@ -4,6 +4,7 @@ import type { PageRoute } from '../data/siteConfig';
 import { PRODUCTS } from '../data/products';
 import { VarelionCrest } from '../components/VarelionCrest';
 import { BottleVisual } from '../components/BottleVisual';
+import { SpaLink } from '../components/SpaLink';
 
 interface HousePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -83,7 +84,10 @@ export function HousePage({ onNavigate }: HousePageProps) {
       <section className="mx-auto mt-24 max-w-7xl px-6 sm:px-8 lg:mt-32 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 border border-[#C5A05B]/15 bg-[#111111] p-8 sm:p-12 lg:grid-cols-12 lg:p-16">
           <div className="flex flex-col items-center justify-center border border-[#C5A05B]/20 bg-[#080808] px-8 py-14 lg:col-span-5">
-            <VarelionCrest size={128} />
+            <VarelionCrest
+              size={128}
+              ariaLabel="The House of VARELION heraldic shield crest with interlocking V monogram in antique champagne gold"
+            />
             <div className="mt-8 h-px w-16 bg-[#C5A05B]/45" aria-hidden="true" />
             <p className="mt-5 font-serif text-2xl tracking-[0.28em] text-[#EEE9DC]">
               VARELION
@@ -136,6 +140,20 @@ export function HousePage({ onNavigate }: HousePageProps) {
                 </p>
               </div>
             </div>
+
+            <div className="mt-6">
+              <SpaLink
+                route={{ page: 'article', slug: 'varelion-crest-design' }}
+                onNavigate={onNavigate}
+                className="group inline-flex items-center gap-2 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+              >
+                <span>Read Anatomy of the VARELION Crest</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </SpaLink>
+            </div>
           </div>
         </div>
       </section>
@@ -175,38 +193,53 @@ export function HousePage({ onNavigate }: HousePageProps) {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-5">
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'collection' })}
-                className="group inline-flex cursor-pointer items-center gap-2.5 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <SpaLink
+                route={{ page: 'collection' }}
+                onNavigate={onNavigate}
+                className="group inline-flex items-center gap-2.5 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
               >
-                <span>Explore the Collection</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'craftsmanship' })}
-                className="inline-flex cursor-pointer items-center border border-[#C5A05B]/40 px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+                <span>Explore the Spirits Collection</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </SpaLink>
+              <SpaLink
+                route={{ page: 'craftsmanship' }}
+                onNavigate={onNavigate}
+                className="inline-flex items-center border border-[#C5A05B]/40 px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
               >
-                Our Craftsmanship
-              </button>
+                Review Craftsmanship Standards
+              </SpaLink>
+              <SpaLink
+                route={{ page: 'article', slug: 'premium-spirits-brand-packaging' }}
+                onNavigate={onNavigate}
+                className="border-b border-[#C5A05B]/50 pb-0.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors hover:border-[#EEE9DC] hover:text-[#EEE9DC]"
+              >
+                Read: What Defines a Premium Spirits Brand?
+              </SpaLink>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="border border-[#C5A05B]/15 bg-[#111111] p-4">
+            <SpaLink
+              route={{ page: 'product', slug: PRODUCTS[0].slug }}
+              onNavigate={onNavigate}
+              className="group block border border-[#C5A05B]/15 bg-[#111111] p-4 transition-colors hover:border-[#C5A05B]/45"
+            >
               <BottleVisual
                 src={PRODUCTS[0].image}
                 alt={PRODUCTS[0].imageAlt}
                 title={PRODUCTS[0].name}
                 edition={PRODUCTS[0].edition}
                 aspectClass="aspect-[3/4]"
+                imgClassName="group-hover:scale-[1.03]"
               />
-              <p className="mt-3 text-xs text-[#EEE9DC]/55">
-                Architectural clarity — VARELION Vodka, The Crystal Edition.
+              <p className="mt-3 text-xs text-[#EEE9DC]/65 transition-colors group-hover:text-[#C5A05B]">
+                Architectural clarity — Inspect VARELION Vodka, The Crystal Edition.
               </p>
-            </div>
+            </SpaLink>
           </div>
         </div>
       </section>

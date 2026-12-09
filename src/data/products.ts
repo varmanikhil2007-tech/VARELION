@@ -1,3 +1,5 @@
+import { BOTTLE_IMAGES } from '../assets/images';
+
 export type ProductCategory = 'Vodka' | 'Whisky' | 'Rum' | 'Gin' | 'House Reserve';
 
 export interface ProductSpecification {
@@ -56,9 +58,9 @@ export const PRODUCTS: ProductExpression[] = [
       'An architectural study in clarity and restraint — housed in crystal-clear heavy glass with an obsidian face and champagne-gold crest.',
     editorialNarrative:
       'Conceived around the discipline of negative space, The Crystal Edition strips away visual excess in favour of optical purity and structural weight. Every proportion — from the heavy sculpted base to the matte obsidian plaque — reflects a measured, contemporary interpretation of luxury vodka presentation.',
-    image: '/src/assets/images/varelion_vodka_crystal_1796785354674.jpg',
+    image: BOTTLE_IMAGES.vodka,
     imageAlt:
-      'VARELION Vodka The Crystal Edition studio bottle photography showing clear heavy glass, obsidian label, and antique champagne-gold V shield crest',
+      'VARELION Vodka The Crystal Edition clear extra-flint glass bottle with a heavy sculpted base, matte obsidian label, and antique champagne-gold V shield crest',
     accentHex: '#C5A05B',
     visualDirection: [
       'Crystal-clear extra-flint architectural glass bottle',
@@ -101,9 +103,9 @@ export const PRODUCTS: ProductExpression[] = [
       'A commanding square-shouldered vessel framing luminous amber spirit, crowned with an embossed heraldic crest and weighted metallic closure.',
     editorialNarrative:
       'The Royal Reserve embodies architectural authority. Its broad-shouldered glass geometry creates a quiet frame for the deep amber hues within, anchored by an obsidian-and-champagne-gold plaque and a substantial brushed metallic stopper engineered for unhurried ritual.',
-    image: '/src/assets/images/varelion_whisky_royal_1796785356197.jpg',
+    image: BOTTLE_IMAGES.whisky,
     imageAlt:
-      'VARELION Whisky The Royal Reserve studio photography of a heavy square-shouldered crystal decanter with amber liquid and antique-gold crest',
+      'VARELION Whisky The Royal Reserve heavy square-shouldered crystal decanter filled with deep amber spirit, obsidian-and-gold label, and brushed metallic stopper',
     accentHex: '#C5A05B',
     visualDirection: [
       'Deep amber liquid visibility through thick crystal walls',
@@ -146,9 +148,9 @@ export const PRODUCTS: ProductExpression[] = [
       'Sculpted fluted glass filled with rich mahogany-amber spirit, finished in muted bronze metalwork and an embossed shoulder medallion.',
     editorialNarrative:
       'Designed to catch low architectural light along its curved glass fluting, The Imperial Reserve balances sculptural presence with understated warmth. Muted bronze accents and a recessed V monogram medallion lend a tactile weight suited to lingering evening hospitality.',
-    image: '/src/assets/images/varelion_rum_imperial_1796785358069.jpg',
+    image: BOTTLE_IMAGES.rum,
     imageAlt:
-      'VARELION Rum The Imperial Reserve sculpted fluted glass bottle with rich amber rum, bronze V medallion, and dark obsidian closure',
+      'VARELION Rum The Imperial Reserve curved-fluted heavy glass bottle holding mahogany-amber spirit, finished with an embossed bronze V medallion and obsidian cap',
     accentHex: '#80633C',
     visualDirection: [
       'Rich mahogany-amber liquid illuminated by glass ribs',
@@ -191,9 +193,9 @@ export const PRODUCTS: ProductExpression[] = [
       'Deep emerald-green architectural glass etched with fine antique-gold botanical linework and framed by a slender vertical obsidian label.',
     editorialNarrative:
       'The Botanical Edition introduces VARELION’s signature deep emerald hue to the collection. Faceted emerald glass shields delicate botanical character while fine gold engraving and a disciplined vertical label convey poised contemporary elegance.',
-    image: '/src/assets/images/varelion_gin_botanical_1796785359005.jpg',
+    image: BOTTLE_IMAGES.gin,
     imageAlt:
-      'VARELION Gin The Botanical Edition deep emerald-green glass bottle with fine antique-gold botanical etching and slender vertical obsidian label',
+      'VARELION Gin The Botanical Edition deep emerald-green faceted glass bottle with fine antique-gold botanical linework and a slender vertical obsidian label',
     accentHex: '#263A32',
     visualDirection: [
       'Deep emerald-green faceted apothecary glass',
@@ -236,9 +238,9 @@ export const PRODUCTS: ProductExpression[] = [
       'A multi-faceted crystal decanter showcasing burnished copper-amber spirit beneath a sculpted obsidian collar and antique-gold crest medallion.',
     editorialNarrative:
       'Created as an elevated House Reserve showcase beyond the core quartet, The Sovereign Edition pairs jewel-cut crystal faceting with a restrained metal crest plate and weighted crystal-and-gold stopper — celebrating proportion, permanence, and quiet ceremony.',
-    image: '/src/assets/images/varelion_brandy_sovereign_1796785359462.jpg',
+    image: BOTTLE_IMAGES.brandy,
     imageAlt:
-      'VARELION Brandy The Sovereign Edition multi-faceted crystal decanter with burnished amber liquid, obsidian collar, and gold V heraldic medallion',
+      'VARELION Brandy The Sovereign Edition multi-faceted heavy crystal decanter showcasing burnished copper-amber spirit beneath an obsidian collar and gold V crest',
     accentHex: '#C5A05B',
     visualDirection: [
       'Multi-faceted heavy architectural crystal decanter',
@@ -281,9 +283,9 @@ export const PRODUCTS: ProductExpression[] = [
       'A matte obsidian-black fluted ceramic vessel traced in fine champagne-gold inlay and anchored by a sculptural brushed bronze stopper.',
     editorialNarrative:
       'An architectural counterpoint to clear crystal, The Obsidian Edition explores tactile opacity. Its vertically fluted matte black ceramic body protects the spirit from light while narrow antique-gold inlays and a central V shield distill the VARELION visual code to pure geometry.',
-    image: '/src/assets/images/varelion_agave_obsidian_1796785360600.jpg',
+    image: BOTTLE_IMAGES.agave,
     imageAlt:
-      'VARELION Agave Spirit The Obsidian Edition matte obsidian-black fluted ceramic vessel with gold inlay lines and embossed V shield crest',
+      'VARELION Agave Spirit The Obsidian Edition vertically fluted matte black ceramic vessel accented with champagne-gold inlays and a brushed bronze geometric stopper',
     accentHex: '#80633C',
     visualDirection: [
       'Velvety matte obsidian-black fluted ceramic vessel',

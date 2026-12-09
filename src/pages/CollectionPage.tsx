@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { PRODUCTS, type ProductCategory } from '../data/products';
 import type { PageRoute } from '../data/siteConfig';
 import { BottleVisual } from '../components/BottleVisual';
+import { SpaLink } from '../components/SpaLink';
 
 interface CollectionPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -102,10 +103,11 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                 <div
                   className={`lg:col-span-5 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => onNavigate({ page: 'product', slug: product.slug })}
-                    className="group block w-full cursor-pointer border border-[#C5A05B]/20 bg-[#111111] p-3 transition-colors duration-300 hover:border-[#C5A05B]/55"
+                  <SpaLink
+                    route={{ page: 'product', slug: product.slug }}
+                    onNavigate={onNavigate}
+                    aria-label={`Inspect ${product.name} — ${product.edition}`}
+                    className="group block w-full border border-[#C5A05B]/20 bg-[#111111] p-3 transition-colors duration-300 hover:border-[#C5A05B]/55"
                   >
                     <BottleVisual
                       src={product.image}
@@ -114,8 +116,9 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                       edition={product.edition}
                       aspectClass="aspect-[3/4]"
                       imgClassName="group-hover:scale-[1.03]"
+                      priority={index === 0}
                     />
-                  </button>
+                  </SpaLink>
                 </div>
 
                 {/* Product Editorial Details */}
@@ -164,14 +167,17 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                   </div>
 
                   <div className="mt-8 flex flex-wrap items-center gap-6">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate({ page: 'product', slug: product.slug })}
-                      className="group inline-flex cursor-pointer items-center gap-3 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+                    <SpaLink
+                      route={{ page: 'product', slug: product.slug }}
+                      onNavigate={onNavigate}
+                      className="group inline-flex items-center gap-3 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
                     >
-                      <span>View Edition Dossier</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </button>
+                      <span>Explore {product.name}</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </SpaLink>
 
                     <span className="text-xs text-[#EEE9DC]/50">
                       Personality: {product.personality}
@@ -183,7 +189,7 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
           })}
         </div>
 
-        {/* Responsible Showcase Note */}
+        {/* Curated Reading & Responsible Showcase Note */}
         <div className="mt-20 border border-[#C5A05B]/20 bg-[#111111] p-7 text-center">
           <p className="text-xs tracking-[0.22em] text-[#C5A05B] uppercase">
             Presentation & Licensing Notice
@@ -194,6 +200,29 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
             production partner sign-off. No online retail checkout or alcohol delivery is
             offered on this website.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-[#C5A05B]/15 pt-5 text-xs">
+            <SpaLink
+              route={{ page: 'article', slug: 'vodka-whisky-rum-gin-guide' }}
+              onNavigate={onNavigate}
+              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+            >
+              Guide: Vodka, Whisky, Rum & Gin Categories
+            </SpaLink>
+            <SpaLink
+              route={{ page: 'article', slug: 'premium-spirits-brand-packaging' }}
+              onNavigate={onNavigate}
+              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+            >
+              Essay: Luxury Spirits Packaging & Identity
+            </SpaLink>
+            <SpaLink
+              route={{ page: 'craftsmanship' }}
+              onNavigate={onNavigate}
+              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+            >
+              VARELION Craftsmanship Standards
+            </SpaLink>
+          </div>
         </div>
       </section>
     </div>

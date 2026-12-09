@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BOTTLE_IMAGE_DIMENSIONS } from '../assets/images';
 import { VarelionCrest } from './VarelionCrest';
 
 interface BottleVisualProps {
@@ -9,11 +10,12 @@ interface BottleVisualProps {
   aspectClass?: string;
   imgClassName?: string;
   priority?: boolean;
+  decorative?: boolean;
 }
 
 /**
- * Studio bottle photography container with seamless obsidian vignette blending
- * and a styled architectural fallback complying with the Zero-Broken-Image Policy.
+ * Studio bottle photography container with seamless obsidian vignette blending,
+ * explicit dimensions for zero layout shift, and an architectural fallback.
  */
 export function BottleVisual({
   src,
@@ -23,6 +25,7 @@ export function BottleVisual({
   aspectClass = 'aspect-[3/4]',
   imgClassName = '',
   priority = false,
+  decorative = false,
 }: BottleVisualProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -34,9 +37,13 @@ export function BottleVisual({
         <>
           <img
             src={src}
-            alt={alt}
-            referrerPolicy="no-referrer"
+            alt={decorative ? '' : alt}
+            aria-hidden={decorative ? true : undefined}
+            width={BOTTLE_IMAGE_DIMENSIONS.width}
+            height={BOTTLE_IMAGE_DIMENSIONS.height}
             loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'sync' : 'async'}
+            fetchPriority={priority ? 'high' : 'auto'}
             onError={() => setHasError(true)}
             className={`h-full w-full object-cover object-center transition-transform duration-700 ease-out ${imgClassName}`}
           />
@@ -57,7 +64,7 @@ export function BottleVisual({
               {edition}
             </p>
           )}
-          <div className="mt-6 h-px w-12 bg-[#C5A05B]/40" />
+          <div className="mt-6 h-px w-12 bg-[#C5A05B]/40" aria-hidden="true" />
           <p className="mt-4 text-xs text-[#EEE9DC]/55">
             Official Vessel Photography Placeholder
           </p>

@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
 import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
-import { SITE_BRAND } from '../data/siteConfig';
+import { SITE_BRAND, type PageRoute } from '../data/siteConfig';
+import { SpaLink } from '../components/SpaLink';
 
 const ENQUIRY_TYPES = [
   'General Enquiry',
@@ -89,7 +90,11 @@ const INITIAL_FORM: FormValues = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function ContactPage() {
+interface ContactPageProps {
+  onNavigate?: (route: PageRoute) => void;
+}
+
+export function ContactPage({ onNavigate }: ContactPageProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -260,6 +265,31 @@ export function ContactPage() {
                 {SITE_BRAND.contactPlaceholders.headquarters}.{' '}
                 {SITE_BRAND.contactPlaceholders.corporateEntity}.
               </p>
+              {onNavigate && (
+                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#C5A05B]/15 pt-4 text-xs">
+                  <SpaLink
+                    route={{ page: 'collection' }}
+                    onNavigate={onNavigate}
+                    className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+                  >
+                    Explore the Spirits Collection
+                  </SpaLink>
+                  <SpaLink
+                    route={{ page: 'craftsmanship' }}
+                    onNavigate={onNavigate}
+                    className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+                  >
+                    Craftsmanship Standards
+                  </SpaLink>
+                  <SpaLink
+                    route={{ page: 'house' }}
+                    onNavigate={onNavigate}
+                    className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+                  >
+                    The House Philosophy
+                  </SpaLink>
+                </div>
+              )}
             </div>
           </div>
 
@@ -280,7 +310,10 @@ export function ContactPage() {
                   className="mt-6 border border-[#C5A05B]/45 bg-[#263A32]/35 p-5"
                 >
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C5A05B]" />
+                    <CheckCircle2
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#C5A05B]"
+                      aria-hidden="true"
+                    />
                     <div className="space-y-1.5">
                       <p className="text-sm font-medium text-[#EEE9DC]">
                         {result.message}
@@ -303,7 +336,10 @@ export function ContactPage() {
                   className="mt-6 border border-red-400/40 bg-red-950/35 p-5"
                 >
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-300" />
+                    <AlertCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-red-300"
+                      aria-hidden="true"
+                    />
                     <p className="text-sm leading-relaxed text-red-100">{serverError}</p>
                   </div>
                 </div>
@@ -491,7 +527,7 @@ export function ContactPage() {
                     disabled={isSubmitting}
                     className="inline-flex cursor-pointer items-center gap-2.5 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{isSubmitting ? 'Submitting…' : 'Submit Enquiry'}</span>
                   </button>
                 </div>

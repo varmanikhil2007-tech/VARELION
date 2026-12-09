@@ -130,6 +130,7 @@ export function AgeGateModal({
                 href={jurisdiction.resourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Visit ${jurisdiction.resourceLabel} responsible drinking guidance (opens in a new tab)`}
                 className="inline-flex border border-[#C5A05B] px-6 py-3 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
               >
                 Visit {jurisdiction.resourceLabel}

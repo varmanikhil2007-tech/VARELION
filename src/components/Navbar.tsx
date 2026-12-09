@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import type { PageRoute } from '../data/siteConfig';
 import { VarelionCrest } from './VarelionCrest';
+import { SpaLink } from './SpaLink';
 
 interface NavbarProps {
   currentRoute: PageRoute;
@@ -42,10 +43,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  const handleNavClick = (route: PageRoute) => {
-    setMobileOpen(false);
-    onNavigate(route);
-  };
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <>
@@ -58,10 +56,11 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:h-20 sm:px-8 lg:px-12">
           {/* Zone 1: Single-line Brand Wordmark + Crest */}
-          <button
-            type="button"
-            onClick={() => handleNavClick({ page: 'home' })}
-            className="group flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap text-left"
+          <SpaLink
+            route={{ page: 'home' }}
+            onNavigate={onNavigate}
+            onAfterNavigate={closeMobile}
+            className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-left"
             aria-label="VARELION — Return to Home"
           >
             <VarelionCrest
@@ -71,7 +70,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             <span className="font-serif text-xl font-medium tracking-[0.26em] text-[#EEE9DC] transition-colors duration-200 group-hover:text-[#C5A05B] sm:text-2xl">
               VARELION
             </span>
-          </button>
+          </SpaLink>
 
           {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav
@@ -81,12 +80,13 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             {NAV_ITEMS.map((item) => {
               const isActive = item.matchPages.includes(currentRoute.page);
               return (
-                <button
+                <SpaLink
                   key={item.label}
-                  type="button"
-                  onClick={() => handleNavClick(item.route)}
+                  route={item.route}
+                  onNavigate={onNavigate}
+                  onAfterNavigate={closeMobile}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative shrink-0 cursor-pointer py-1.5 text-[11px] font-medium tracking-[0.22em] whitespace-nowrap transition-colors duration-200 ${
+                  className={`group relative shrink-0 py-1.5 text-[11px] font-medium tracking-[0.22em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
                       ? 'text-[#C5A05B]'
                       : 'text-[#EEE9DC]/80 hover:text-[#C5A05B]'
@@ -94,17 +94,17 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 >
                   {item.label}
                   <span
-                    className={`absolute right-0 bottom-0 left-0 h-px bg-[#C5A05B] transition-transform duration-300 origin-left ${
+                    className={`absolute right-0 bottom-0 left-0 h-px origin-left bg-[#C5A05B] transition-transform duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                     aria-hidden="true"
                   />
-                </button>
+                </SpaLink>
               );
             })}
           </nav>
 
-          {/* Zone 3: Mobile Menu Affordance (Desktop remains uncluttered 2-column symmetry per brief) */}
+          {/* Zone 3: Mobile Menu Affordance */}
           <div className="flex shrink-0 items-center lg:hidden">
             <button
               type="button"
@@ -113,7 +113,11 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -134,22 +138,30 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 {NAV_ITEMS.map((item, idx) => {
                   const isActive = item.matchPages.includes(currentRoute.page);
                   return (
-                    <motion.button
+                    <motion.div
                       key={item.label}
-                      type="button"
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: idx * 0.04 }}
-                      onClick={() => handleNavClick(item.route)}
-                      className={`flex cursor-pointer items-center justify-between border-b border-[#C5A05B]/15 py-5 text-left text-sm tracking-[0.24em] transition-colors ${
-                        isActive ? 'text-[#C5A05B]' : 'text-[#EEE9DC]/85 hover:text-[#C5A05B]'
-                      }`}
                     >
-                      <span>{item.label}</span>
-                      <span className="font-serif text-xs tracking-normal text-[#80633C]">
-                        0{idx + 1}
-                      </span>
-                    </motion.button>
+                      <SpaLink
+                        route={item.route}
+                        onNavigate={onNavigate}
+                        onAfterNavigate={closeMobile}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex items-center justify-between border-b border-[#C5A05B]/15 py-5 text-left text-sm tracking-[0.24em] transition-colors ${
+                          isActive ? 'text-[#C5A05B]' : 'text-[#EEE9DC]/85 hover:text-[#C5A05B]'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span
+                          className="font-serif text-xs tracking-normal text-[#80633C]"
+                          aria-hidden="true"
+                        >
+                          0{idx + 1}
+                        </span>
+                      </SpaLink>
+                    </motion.div>
                   );
                 })}
               </nav>

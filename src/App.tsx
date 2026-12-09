@@ -230,6 +230,32 @@ export default function App() {
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
+    // Sync dynamic OpenGraph & Twitter image metadata for product and article pages
+    let activeImage: string | undefined;
+    let activeImageAlt: string | undefined;
+    if (route.page === 'product') {
+      const product = getProductBySlug(route.slug);
+      if (product) {
+        activeImage = product.image;
+        activeImageAlt = product.imageAlt;
+      }
+    } else if (route.page === 'article') {
+      const article = getArticleBySlug(route.slug);
+      if (article) {
+        activeImage = article.image;
+        activeImageAlt = article.imageAlt;
+      }
+    }
+
+    if (activeImage) {
+      const absoluteImageUrl = new URL(activeImage, window.location.origin).toString();
+      setMeta('meta[property="og:image"]', absoluteImageUrl, ['property', 'og:image']);
+      setMeta('meta[name="twitter:image"]', absoluteImageUrl, ['name', 'twitter:image']);
+      if (activeImageAlt) {
+        setMeta('meta[property="og:image:alt"]', activeImageAlt, ['property', 'og:image:alt']);
+      }
+    }
+
     // Inject Schema.org Product structured data on dedicated product dossier routes
     const existingProductLd = document.getElementById('varelion-product-jsonld');
     if (existingProductLd) existingProductLd.remove();
@@ -245,13 +271,13 @@ export default function App() {
           '@type': 'Product',
           name: `${product.name} — ${product.edition}`,
           category: product.category,
-          description: product.shortDescription,
+          description: product.seoDescription,
           brand: {
             '@type': 'Brand',
             name: 'VARELION',
           },
           url: canonicalUrl,
-          image: `${window.location.origin}${product.image}`,
+          image: new URL(product.image, window.location.origin).toString(),
         });
         document.head.appendChild(script);
       }
@@ -323,7 +349,7 @@ export default function App() {
                 {route.page === 'article' && (
                   <JournalPage articleSlug={route.slug} onNavigate={navigate} />
                 )}
-                {route.page === 'contact' && <ContactPage />}
+                {route.page === 'contact' && <ContactPage onNavigate={navigate} />}
                 {route.page === 'legal' && (
                   <LegalPage docId={route.doc} onNavigate={navigate} />
                 )}

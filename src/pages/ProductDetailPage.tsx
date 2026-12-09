@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PRODUCTS, getProductBySlug } from '../data/products';
 import type { JurisdictionConfig, PageRoute } from '../data/siteConfig';
 import { BottleVisual } from '../components/BottleVisual';
+import { SpaLink } from '../components/SpaLink';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -20,19 +21,64 @@ export function ProductDetailPage({
   const prevProduct = PRODUCTS[(currentIndex - 1 + PRODUCTS.length) % PRODUCTS.length];
   const nextProduct = PRODUCTS[(currentIndex + 1) % PRODUCTS.length];
 
+  const relatedGuides: { label: string; description: string; route: PageRoute }[] =
+    product.collectionTier === 'Core Four'
+      ? [
+          {
+            label: 'Vodka, Whisky, Rum & Gin Categories Guide',
+            description: `Explore how ${product.category.toLowerCase()} compares across raw materials, distillation, maturation, and service.`,
+            route: { page: 'article', slug: 'vodka-whisky-rum-gin-guide' },
+          },
+          {
+            label: 'The Art of Luxury Spirits Craftsmanship',
+            description:
+              'Understand distillation cuts, agricultural quality, and disciplined finishing standards.',
+            route: { page: 'article', slug: 'luxury-spirits-craftsmanship-quality' },
+          },
+          {
+            label: 'VARELION Craftsmanship Standards',
+            description:
+              'Review our six-stage governance from ingredient traceability to closure engineering.',
+            route: { page: 'craftsmanship' },
+          },
+        ]
+      : [
+          {
+            label: 'Luxury Spirits Packaging Design & Identity',
+            description:
+              'Compare heavy crystal decanters, emerald glass, and matte ceramic reserve vessels.',
+            route: { page: 'article', slug: 'premium-spirits-brand-packaging' },
+          },
+          {
+            label: 'The Art of Luxury Spirits Craftsmanship',
+            description:
+              'Explore how raw materials, distillation discipline, and resting shape fine spirits.',
+            route: { page: 'article', slug: 'luxury-spirits-craftsmanship-quality' },
+          },
+          {
+            label: 'VARELION Craftsmanship Standards',
+            description:
+              'Inspect our six-stage architectural bottle design and quality control framework.',
+            route: { page: 'craftsmanship' },
+          },
+        ];
+
   return (
     <div className="bg-[#080808] pt-24 pb-24 text-[#EEE9DC] lg:pt-32">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Back Navigation */}
         <div className="border-b border-[#C5A05B]/15 pb-6">
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'collection' })}
-            className="group inline-flex cursor-pointer items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+          <SpaLink
+            route={{ page: 'collection' }}
+            onNavigate={onNavigate}
+            className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft
+              className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
             <span>Back to The Collection</span>
-          </button>
+          </SpaLink>
         </div>
 
         {/* Main Product Split */}
@@ -100,13 +146,13 @@ export function ProductDetailPage({
                   {product.personality}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'contact' })}
-                className="cursor-pointer border border-[#C5A05B] px-5 py-2.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
+              <SpaLink
+                route={{ page: 'contact' }}
+                onNavigate={onNavigate}
+                className="border border-[#C5A05B] px-5 py-2.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
               >
                 Trade & Distribution Enquiry
-              </button>
+              </SpaLink>
             </div>
 
             {/* Verified Product Specifications Table (Editable Placeholders Clearly Marked) */}
@@ -208,15 +254,57 @@ export function ProductDetailPage({
           </div>
         </motion.div>
 
+        {/* Related Editorial Guides & Craftsmanship Cross-Links */}
+        <section
+          aria-labelledby="related-reading-heading"
+          className="mt-20 border-t border-[#C5A05B]/15 pt-12"
+        >
+          <p className="text-xs tracking-[0.24em] text-[#C5A05B] uppercase">
+            Related Journal & House Standards
+          </p>
+          <h2
+            id="related-reading-heading"
+            className="mt-2 font-serif text-2xl font-normal tracking-[0.03em] text-[#EEE9DC] sm:text-3xl"
+          >
+            Continue Exploring {product.category} Craft & Design
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {relatedGuides.map((guide) => (
+              <SpaLink
+                key={guide.label}
+                route={guide.route}
+                onNavigate={onNavigate}
+                className="group flex flex-col justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 transition-colors hover:border-[#C5A05B]/45"
+              >
+                <div>
+                  <h3 className="font-serif text-xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
+                    {guide.label}
+                  </h3>
+                  <p className="mt-2.5 text-xs leading-relaxed font-light text-[#EEE9DC]/65">
+                    {guide.description}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
+                  Read More{' '}
+                  <ArrowRight
+                    className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </SpaLink>
+            ))}
+          </div>
+        </section>
+
         {/* Next / Previous Edition Footer Navigation */}
         <nav
           aria-label="Adjacent Collection Editions"
-          className="mt-20 grid grid-cols-1 gap-6 border-t border-[#C5A05B]/15 pt-10 sm:grid-cols-2"
+          className="mt-14 grid grid-cols-1 gap-6 border-t border-[#C5A05B]/15 pt-10 sm:grid-cols-2"
         >
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'product', slug: prevProduct.slug })}
-            className="group flex cursor-pointer items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-left transition-colors hover:border-[#C5A05B]/45"
+          <SpaLink
+            route={{ page: 'product', slug: prevProduct.slug }}
+            onNavigate={onNavigate}
+            className="group flex items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-left transition-colors hover:border-[#C5A05B]/45"
           >
             <div>
               <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
@@ -227,15 +315,21 @@ export function ProductDetailPage({
               </p>
               <p className="text-xs text-[#EEE9DC]/55">{prevProduct.edition}</p>
             </div>
-            <ArrowLeft className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:-translate-x-1" />
-          </button>
+            <ArrowLeft
+              className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
+          </SpaLink>
 
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'product', slug: nextProduct.slug })}
-            className="group flex cursor-pointer items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-right transition-colors hover:border-[#C5A05B]/45"
+          <SpaLink
+            route={{ page: 'product', slug: nextProduct.slug }}
+            onNavigate={onNavigate}
+            className="group flex items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-right transition-colors hover:border-[#C5A05B]/45"
           >
-            <ArrowRight className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:translate-x-1" />
+            <ArrowRight
+              className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
             <div>
               <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
                 Next Edition
@@ -245,7 +339,7 @@ export function ProductDetailPage({
               </p>
               <p className="text-xs text-[#EEE9DC]/55">{nextProduct.edition}</p>
             </div>
-          </button>
+          </SpaLink>
         </nav>
       </div>
     </div>

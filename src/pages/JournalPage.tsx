@@ -83,6 +83,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
       '@type': 'Article',
       headline: activeArticle.title,
       description: activeArticle.seoDescription,
+      image: new URL(activeArticle.image, window.location.origin).toString(),
       articleSection: activeArticle.category,
       wordCount: activeArticle.wordCount,
       keywords: kwEntry
@@ -132,7 +133,10 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
               onClick={(e) => handleSpaLinkClick(e, { page: 'journal' }, onNavigate)}
               className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeft
+                className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
               <span>Back to The Journal</span>
             </a>
 
@@ -310,7 +314,11 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                       </p>
                     </div>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
-                      Explore <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                      Visit Page{' '}
+                      <ArrowRight
+                        className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </span>
                   </a>
                 ))}
@@ -342,7 +350,11 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                     </h3>
                   </div>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
-                    Read More <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                    Read Full Guide{' '}
+                    <ArrowRight
+                      className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </span>
                 </a>
               ))}
@@ -435,8 +447,11 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                   {featuredArticle.dateLabel} · {featuredArticle.readTime}
                 </span>
                 <span className="inline-flex items-center gap-2 tracking-[0.18em] whitespace-nowrap text-[#C5A05B] uppercase">
-                  Read More{' '}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  Read Full Guide{' '}
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </div>
@@ -516,8 +531,11 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                     <div className="mt-6 flex items-center justify-between border-t border-[#C5A05B]/10 pt-4 text-[11px] tracking-[0.16em] uppercase">
                       <span className="text-[#EEE9DC]/45">{article.dateLabel}</span>
                       <span className="inline-flex items-center gap-1.5 text-[#C5A05B]">
-                        Read More{' '}
-                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                        Read Article{' '}
+                        <ArrowRight
+                          className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
                       </span>
                     </div>
                   </div>

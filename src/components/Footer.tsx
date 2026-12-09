@@ -1,6 +1,7 @@
 import type { JurisdictionConfig, LegalDocId, PageRoute } from '../data/siteConfig';
 import { SITE_BRAND } from '../data/siteConfig';
 import { VarelionCrest } from './VarelionCrest';
+import { SpaLink } from './SpaLink';
 
 interface FooterProps {
   jurisdiction: JurisdictionConfig;
@@ -32,10 +33,11 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
         <div className="grid grid-cols-1 gap-12 pb-16 lg:grid-cols-12 lg:gap-10">
           {/* Column 1: Crest & Brand Statement */}
           <div className="lg:col-span-4">
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'home' })}
-              className="group flex cursor-pointer items-center gap-3.5 text-left"
+            <SpaLink
+              route={{ page: 'home' }}
+              onNavigate={onNavigate}
+              aria-label="The House of VARELION — Home"
+              className="group inline-flex items-center gap-3.5 text-left"
             >
               <VarelionCrest size={42} />
               <div>
@@ -46,7 +48,7 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
                   {SITE_BRAND.fullName}
                 </p>
               </div>
-            </button>
+            </SpaLink>
 
             <p className="mt-6 font-serif text-lg tracking-[0.14em] text-[#C5A05B]">
               {SITE_BRAND.tagline}
@@ -58,44 +60,44 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
           </div>
 
           {/* Column 2: Navigation */}
-          <div className="lg:col-span-2">
+          <nav aria-label="Footer Navigation" className="lg:col-span-2">
             <h2 className="font-sans text-xs font-medium tracking-[0.22em] text-[#C5A05B] uppercase">
               Navigation
             </h2>
             <ul className="mt-5 space-y-3">
               {HOUSE_LINKS.map((link) => (
                 <li key={link.label}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(link.route)}
-                    className="cursor-pointer text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B]"
+                  <SpaLink
+                    route={link.route}
+                    onNavigate={onNavigate}
+                    className="text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B]"
                   >
                     {link.label}
-                  </button>
+                  </SpaLink>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Column 3: Legal & Standards */}
-          <div className="lg:col-span-3">
+          <nav aria-label="Legal and Governance" className="lg:col-span-3">
             <h2 className="font-sans text-xs font-medium tracking-[0.22em] text-[#C5A05B] uppercase">
               Legal & Governance
             </h2>
             <ul className="mt-5 space-y-3">
               {LEGAL_LINKS.map((item) => (
                 <li key={item.doc}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate({ page: 'legal', doc: item.doc })}
-                    className="cursor-pointer text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B]"
+                  <SpaLink
+                    route={{ page: 'legal', doc: item.doc }}
+                    onNavigate={onNavigate}
+                    className="text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B]"
                   >
                     {item.label}
-                  </button>
+                  </SpaLink>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Column 4: Contact & Configurable Social Placeholders */}
           <div className="lg:col-span-3">
@@ -109,13 +111,13 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
               <p className="break-words text-xs text-[#EEE9DC]/55">
                 {SITE_BRAND.contactPlaceholders.generalEmail}
               </p>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'contact' })}
-                className="mt-1 inline-block cursor-pointer border-b border-[#C5A05B]/50 pb-0.5 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#EEE9DC]"
+              <SpaLink
+                route={{ page: 'contact' }}
+                onNavigate={onNavigate}
+                className="mt-1 inline-block border-b border-[#C5A05B]/50 pb-0.5 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#EEE9DC]"
               >
-                Open Enquiry Desk
-              </button>
+                Contact Trade & Media Desk
+              </SpaLink>
             </div>
 
             <div className="mt-7">
@@ -125,14 +127,15 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#EEE9DC]/65">
                 {SITE_BRAND.socialPlaceholders.map((social, index) => (
                   <span key={social.label} className="inline-flex items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate({ page: 'contact' })}
+                    <SpaLink
+                      route={{ page: 'contact' }}
+                      onNavigate={onNavigate}
                       title={`${social.label} (${social.handle}) — Configurable placeholder link`}
-                      className="cursor-pointer transition-colors hover:text-[#C5A05B]"
+                      aria-label={`${social.label} channel placeholder — open VARELION Contact Desk`}
+                      className="transition-colors hover:text-[#C5A05B]"
                     >
                       {social.label}
-                    </button>
+                    </SpaLink>
                     {index < SITE_BRAND.socialPlaceholders.length - 1 && (
                       <span className="text-[#80633C]/60" aria-hidden="true">
                         ·
@@ -161,6 +164,7 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
                 href={jurisdiction.resourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${jurisdiction.resourceLabel} responsible drinking guidance (opens in a new tab)`}
                 className="text-[#EEE9DC]/70 underline decoration-[#80633C] underline-offset-4 transition-colors hover:text-[#C5A05B]"
               >
                 {jurisdiction.resourceLabel}

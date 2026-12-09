@@ -1,3 +1,4 @@
+import { BOTTLE_IMAGES } from '../assets/images';
 import type { PageRoute } from './siteConfig';
 
 export type JournalCategory =
@@ -67,9 +68,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     isLongFormGuide: true,
     excerpt:
       'What separates an exceptional luxury spirit from ordinary commercial production? An in-depth editorial guide to raw materials, distillation cuts, maturation discipline, and transparent house standards.',
-    image: '/src/assets/images/varelion_whisky_royal_1796785356197.jpg',
+    image: BOTTLE_IMAGES.whisky,
     imageAlt:
-      'VARELION Whisky The Royal Reserve heavy square-shouldered decanter photographed on dark basalt stone',
+      'VARELION Whisky The Royal Reserve heavy square-shouldered crystal decanter holding amber spirit on dark stone, illustrating luxury spirits craftsmanship',
     editorialNotice:
       'Editorial Education Guide — This essay discusses established international principles of luxury spirits craftsmanship. Specific VARELION liquid specifications, ingredients, and production partners remain subject to confirmed House release.',
     introParagraphs: [
@@ -192,7 +193,17 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
               [
                 'Before any luxury expression is released, careful blending and quality governance verify stability across clarity, alcohol integration, and closure seal integrity. Filtration decisions—whether gentle barrier filtration or light chill filtration—are calibrated to preserve natural texture while ensuring visual brilliance in the glass. Visitors exploring ',
                 { label: 'the VARELION Collection', route: { page: 'collection' } },
-                ' can inspect how each expression pairs its category character with dedicated vessel architecture.',
+                '—including aged-category presentations such as ',
+                {
+                  label: 'VARELION Whisky — The Royal Reserve',
+                  route: { page: 'product', slug: 'whisky-royal-reserve' },
+                },
+                ' and ',
+                {
+                  label: 'VARELION Brandy — The Sovereign Edition',
+                  route: { page: 'product', slug: 'brandy-sovereign-edition' },
+                },
+                '—can inspect how each expression pairs its category character with dedicated vessel architecture.',
               ],
             ],
           },
@@ -267,9 +278,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     isLongFormGuide: true,
     excerpt:
       'From the crystalline precision of vodka and oak-aged depth of whisky to expressive sugarcane rum and aromatic botanical gin, understand what defines each major spirit category.',
-    image: '/src/assets/images/varelion_gin_botanical_1796785359005.jpg',
+    image: BOTTLE_IMAGES.gin,
     imageAlt:
-      'VARELION Gin The Botanical Edition emerald-green architectural glass bottle with fine gold botanical engraving',
+      'VARELION Gin The Botanical Edition deep emerald faceted glass bottle with antique-gold botanical engraving and slender obsidian label',
     editorialNotice:
       'Editorial Education Guide — This article provides general spirits education across the four classic categories. Verified specifications for individual VARELION editions are clearly marked as pending confirmation on each product dossier.',
     introParagraphs: [
@@ -492,9 +503,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     isLongFormGuide: true,
     excerpt:
       'Long before a closure is lifted, structural glass weight, typographic restraint, and coherent identity signal whether a spirits house is built to endure. Here is how true luxury brands stand apart.',
-    image: '/src/assets/images/varelion_agave_obsidian_1796785360600.jpg',
+    image: BOTTLE_IMAGES.agave,
     imageAlt:
-      'VARELION Agave Spirit The Obsidian Edition matte fluted black ceramic vessel with antique gold inlay and heraldic V shield',
+      'VARELION Agave Spirit The Obsidian Edition fluted matte black ceramic bottle with champagne-gold inlays and embossed V shield, illustrating luxury spirits packaging',
     editorialNotice:
       'Editorial Design Essay — Explores international luxury spirits branding and industrial packaging craft. Brand facts, corporate registration, and confirmed production specifications for VARELION remain clearly marked until officially published.',
     introParagraphs: [
@@ -523,10 +534,25 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
               [
                 'Material selection reflects both aesthetic intent and functional stewardship. Extra-flint crystal-clear glass eliminates green iron cast so pure spirits and luminous amber hues appear crisp and true—exemplified by architectural silhouettes such as ',
                 {
-                  label: 'The Crystal Edition Vodka',
+                  label: 'VARELION Vodka — The Crystal Edition',
                   route: { page: 'product', slug: 'vodka-crystal-edition' },
                 },
-                ' and faceted reserve crystal decanters. Deeply pigmented emerald glass introduces botanical dignity while softening ultraviolet light exposure, whereas opaque matte ceramic vessels provide total light protection alongside a velvety, sculptural touch rarely found on standard shelves.',
+                ' and faceted reserve decanters like ',
+                {
+                  label: 'VARELION Brandy — The Sovereign Edition',
+                  route: { page: 'product', slug: 'brandy-sovereign-edition' },
+                },
+                '. Deeply pigmented emerald glass—seen on ',
+                {
+                  label: 'VARELION Gin — The Botanical Edition',
+                  route: { page: 'product', slug: 'gin-botanical-edition' },
+                },
+                '—introduces botanical dignity while softening ultraviolet light exposure, whereas opaque matte ceramic vessels such as ',
+                {
+                  label: 'VARELION Agave Spirit — The Obsidian Edition',
+                  route: { page: 'product', slug: 'agave-obsidian-edition' },
+                },
+                ' provide total light protection alongside a velvety, sculptural touch rarely found on standard shelves.',
               ],
             ],
           },
@@ -694,8 +720,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     wordCount: 380,
     excerpt:
       'An introduction to the architectural discipline, visual codes, and long-term vision shaping VARELION as an international luxury spirits house.',
-    image: '/src/assets/images/varelion_vodka_crystal_1796785354674.jpg',
-    imageAlt: 'VARELION Vodka The Crystal Edition studio bottle photography on basalt stone',
+    image: BOTTLE_IMAGES.vodka,
+    imageAlt:
+      'VARELION Vodka The Crystal Edition heavy clear glass bottle with matte obsidian label and gold V crest resting on dark stone',
     editorialNotice:
       'Placeholder Editorial Entry — Replace with official launch date, leadership statement, and verified market release schedule when confirmed.',
     introParagraphs: [
@@ -748,9 +775,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     wordCount: 340,
     excerpt:
       'A closer look at the geometric balance behind the VARELION emblem—uniting modern architectural lines with timeless heraldic poise.',
-    image: '/src/assets/images/varelion_brandy_sovereign_1796785359462.jpg',
+    image: BOTTLE_IMAGES.brandy,
     imageAlt:
-      'VARELION Brandy The Sovereign Edition crystal decanter featuring the gold V shield medallion',
+      'VARELION Brandy The Sovereign Edition faceted crystal decanter showcasing the cast antique-gold heraldic V shield medallion',
     editorialNotice:
       'Placeholder Editorial Entry — Editable brand identity note ready for expansion with official creative director commentary.',
     introParagraphs: [

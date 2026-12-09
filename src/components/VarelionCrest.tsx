@@ -2,17 +2,22 @@ interface VarelionCrestProps {
   className?: string;
   size?: number;
   variant?: 'full' | 'monogram';
+  ariaLabel?: string;
 }
 
 /**
  * Original custom heraldic shield incorporating an architectural interlocking V monogram.
- * Clean geometric vector — never imitates third-party luxury marks or royal coats of arms.
+ * Decorative by default (aria-hidden) when paired with adjacent wordmark text;
+ * pass ariaLabel when displayed as standalone meaningful artwork.
  */
 export function VarelionCrest({
   className = '',
   size = 48,
   variant = 'full',
+  ariaLabel,
 }: VarelionCrestProps) {
+  const isMeaningful = Boolean(ariaLabel);
+
   if (variant === 'monogram') {
     return (
       <svg
@@ -22,8 +27,11 @@ export function VarelionCrest({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={className}
-        aria-hidden="true"
+        role={isMeaningful ? 'img' : undefined}
+        aria-label={ariaLabel}
+        aria-hidden={isMeaningful ? undefined : true}
       >
+        {ariaLabel && <title>{ariaLabel}</title>}
         <path
           d="M14 15L32 51L50 15"
           stroke="#C5A05B"
@@ -56,8 +64,11 @@ export function VarelionCrest({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-hidden="true"
+      role={isMeaningful ? 'img' : undefined}
+      aria-label={ariaLabel}
+      aria-hidden={isMeaningful ? undefined : true}
     >
+      {ariaLabel && <title>{ariaLabel}</title>}
       {/* Subtle architectural apex diamond */}
       <path
         d="M40 3L43.5 7.5L40 12L36.5 7.5L40 3Z"
