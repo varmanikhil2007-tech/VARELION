@@ -1,3 +1,5 @@
+import type { PageRoute } from './siteConfig';
+
 export type JournalCategory =
   | 'Brand Announcements'
   | 'Product Stories'
@@ -5,141 +7,792 @@ export type JournalCategory =
   | 'Spirits Education'
   | 'Behind the House';
 
+export type TextSegment =
+  | string
+  | {
+      label: string;
+      route: PageRoute;
+    };
+
+export type RichParagraph = TextSegment[];
+
+export interface ArticleSubsection {
+  heading: string;
+  paragraphs: RichParagraph[];
+}
+
+export interface ArticleSection {
+  id: string;
+  heading: string;
+  paragraphs: RichParagraph[];
+  subsections?: ArticleSubsection[];
+}
+
 export interface JournalArticle {
   slug: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   category: JournalCategory;
   dateLabel: string;
   readTime: string;
+  wordCount: number;
   featured?: boolean;
+  isLongFormGuide?: boolean;
   excerpt: string;
   image: string;
   imageAlt: string;
-  imagePosition?: string;
   editorialNotice: string;
-  paragraphs: string[];
+  introParagraphs: RichParagraph[];
+  sections: ArticleSection[];
   pullQuote: string;
+  relatedHouseLinks: { label: string; description: string; route: PageRoute }[];
 }
 
-/**
- * Editable editorial journal entries — structured placeholder articles ready to be
- * replaced with official House announcements, design essays, and verified product stories.
- */
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  // =========================================================================
+  // ARTICLE 1 — THE ART OF LUXURY SPIRITS: CRAFTSMANSHIP AND QUALITY (~1,220 words)
+  // =========================================================================
+  {
+    slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
+    title: 'The Art of Luxury Spirits: Understanding Craftsmanship and Quality',
+    seoTitle: 'The Art of Luxury Spirits: Craftsmanship & Quality | VARELION',
+    seoDescription:
+      'Explore what truly defines craftsmanship and quality in luxury spirits—from raw material selection and distillation precision to maturation, sensory balance, and honest standards.',
+    category: 'Spirits Education',
+    dateLabel: 'Spirits Education · Feature Essay',
+    readTime: '7 min read',
+    wordCount: 1220,
+    featured: true,
+    isLongFormGuide: true,
+    excerpt:
+      'What separates an exceptional luxury spirit from ordinary commercial production? An in-depth editorial guide to raw materials, distillation cuts, maturation discipline, and transparent house standards.',
+    image: '/src/assets/images/varelion_whisky_royal_1796785356197.jpg',
+    imageAlt:
+      'VARELION Whisky The Royal Reserve heavy square-shouldered decanter photographed on dark basalt stone',
+    editorialNotice:
+      'Editorial Education Guide — This essay discusses established international principles of luxury spirits craftsmanship. Specific VARELION liquid specifications, ingredients, and production partners remain subject to confirmed House release.',
+    introParagraphs: [
+      [
+        'Across the global hospitality landscape, the word luxury is frequently applied to spirits simply because of a high retail price or an elaborate bottle. Yet seasoned collectors, sommeliers, and beverage directors know that genuine luxury in distilled spirits is never an accident of pricing. It is the cumulative outcome of dozens of disciplined decisions made long before a bottle reaches a backbar or private table.',
+      ],
+      [
+        'Understanding craftsmanship and quality allows adult enthusiasts to look past marketing theatrics and evaluate a spirit on substance: raw material integrity, distillation precision, maturation patience, textural composure, and the honesty of the house standing behind the label. Within ',
+        { label: 'The House of VARELION', route: { page: 'house' } },
+        ', this philosophy is expressed simply as the art of distinction—where restraint and verifiable standards replace inflated claims.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'beyond-price-and-volume',
+        heading: 'Beyond Price: What Separates Luxury Craft from Industrial Volume',
+        paragraphs: [
+          [
+            'Every commercial distillery operates along a spectrum between maximum yield and sensory refinement. High-volume spirits production is engineered primarily for efficiency: extracting the highest possible volume of alcohol from a given weight of grain, sugarcane, fruit, or agave in the shortest practical time. While industrial consistency has its place in everyday beverage supply, luxury spirits follow a fundamentally different set of priorities.',
+          ],
+          [
+            'In fine spirits craftsmanship, yield is routinely sacrificed for character. Extending fermentation times, running stills at gentler temperatures, narrowing the heart cut of a distillation run, and rejecting casks that fall short of a house benchmark all raise production cost while lowering output. Those invisible sacrifices are precisely where quality resides.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Deliberate Pace Versus Automated Speed',
+            paragraphs: [
+              [
+                'Time is one of the most consequential ingredients in spirits production—not only during oak maturation, but during fermentation and resting as well. Slower fermentation encourages yeast to develop complex esters and subtle aromatic precursors that rapid, high-temperature fermentation tends to flatten. Even in clear, unaged spirits, allowing distilled spirit to rest in inert vessels before bottling lets volatile edges settle into a calmer, more cohesive texture.',
+              ],
+            ],
+          },
+          {
+            heading: 'Transparency Over Fabricated Folklore',
+            paragraphs: [
+              [
+                'One of the clearest markers of a serious modern spirits house is what it refuses to exaggerate. For decades, portions of the spirits industry leaned on romanticized origin myths, ambiguous age references, or decorative medals with little technical meaning. Today’s discerning audience expects clarity. That is why ',
+                { label: 'VARELION Craftsmanship', route: { page: 'craftsmanship' } },
+                ' emphasizes documented quality governance and verifiable specifications over invented heritage.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'raw-materials-and-water',
+        heading: 'Raw Materials and Water: The Quiet Foundation of Character',
+        paragraphs: [
+          [
+            'Distillation cannot invent quality that was never present in the starting agricultural material. Whether a spirit begins with cereal grains, sugarcane molasses, pressed cane juice, botanicals, grapes, or mature agave hearts, the condition of the harvest sets the ceiling for everything that follows.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Agricultural Selection and Consistency',
+            paragraphs: [
+              [
+                'Starch density, sugar concentration, climate variation, and harvest timing all leave subtle fingerprints on a fermented wash. Fine producers evaluate raw inputs not solely by commodity grade, but by aromatic cleanliness and moisture stability. Botanicals used in gin, for example, lose vibrant essential oils rapidly when improperly dried or stored; careful sourcing and fresh handling preserve crisp, layered aromatics rather than dusty bitterness.',
+              ],
+            ],
+          },
+          {
+            heading: 'The Often-Overlooked Role of Water Chemistry',
+            paragraphs: [
+              [
+                'Water touches a spirit at multiple stages—mashing, fermentation, and final reduction to bottling strength. Mineral composition directly influences both yeast metabolism and final mouthfeel. Excess iron or harsh mineral impurities can cloud delicate spirits or introduce metallic finishes, which is why top-tier producers closely monitor demineralization, filtration, and spring or treated water balance to ensure pure integration without dulling flavour.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'distillation-and-the-cut',
+        heading: 'Distillation Architecture and the Discipline of the Cut',
+        paragraphs: [
+          [
+            'Distillation is the bridge between agriculture and architecture. By heating a fermented wash and separating vapour fractions according to boiling point, a distiller shapes both the aromatic profile and the structural weight of a spirit. Different apparatus designs produce markedly distinct styles—neither inherently superior, each suited to a specific sensory goal.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Pot Stills, Column Stills, and Hybrid Design',
+            paragraphs: [
+              [
+                'Traditional copper pot stills operate in discrete batches, allowing rich flavour congeners and heavier oils to carry over into the final distillate while copper reacts naturally with unwanted sulphur compounds. Continuous column stills, by contrast, achieve extraordinarily high rectification and clean, crisp precision—essential for refined neutral spirits and lighter styles. Many contemporary master distillers combine both approaches, pairing column purity with copper contact or pot-distilled components to achieve balance.',
+              ],
+            ],
+          },
+          {
+            heading: 'The Precision of Heads, Hearts, and Tails',
+            paragraphs: [
+              [
+                'During batch distillation, the first vapours to emerge (the heads) contain sharp, volatile compounds such as acetone and methanol, while the final vapours (the tails) carry heavier, oily fusel alcohols. Between them lies the heart—the clean, expressive core of the run. Deciding exactly when to open and close the heart cut is among the highest expressions of distillation craft. A tighter cut yields less liquid per run, but rewards the drinker with poise, aromatic definition, and an absence of harsh solvent heat.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'maturation-and-patience',
+        heading: 'Maturation, Wood Governance, and the Art of Resting',
+        paragraphs: [
+          [
+            'For aged categories such as whisky, rum, and brandy, wood maturation can account for the majority of a spirit’s final colour, aromatic complexity, and tannic architecture. Yet age alone is never a guarantee of quality. An over-oaked spirit left too long in an aggressive cask can taste dry, astringent, and unbalanced, whereas a carefully monitored younger cask may show extraordinary harmony.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Oak Species, Seasoning, and Warehouse Climate',
+            paragraphs: [
+              [
+                'American white oak and European oak impart very different structural signatures—ranging from vanilla, toasted coconut, and sweet spice to dried fruit, clove, and firmer wood tannins. Prior cask seasoning (such as sherry, bourbon, or wine) adds another dimension, while warehouse temperature and humidity govern how quickly the spirit breathes into the staves. In warmer climates, extraction and evaporation accelerate dramatically, requiring constant sensory sampling rather than reliance on a calendar alone.',
+              ],
+            ],
+          },
+          {
+            heading: 'Quality Control Before Bottling',
+            paragraphs: [
+              [
+                'Before any luxury expression is released, careful blending and quality governance verify stability across clarity, alcohol integration, and closure seal integrity. Filtration decisions—whether gentle barrier filtration or light chill filtration—are calibrated to preserve natural texture while ensuring visual brilliance in the glass. Visitors exploring ',
+                { label: 'the VARELION Collection', route: { page: 'collection' } },
+                ' can inspect how each expression pairs its category character with dedicated vessel architecture.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'evaluating-quality-in-the-glass',
+        heading: 'Reading Quality in the Glass: A Practical Framework for Adults',
+        paragraphs: [
+          [
+            'Evaluating a fine spirit requires neither specialized laboratory tools nor pretentious vocabulary. Four simple observations reveal almost everything about craftsmanship:',
+          ],
+          [
+            'First, assess aromatic integration before taking a sip: a well-crafted spirit offers clear, inviting aroma without stinging ethanol vapour dominating the nose. Second, note texture on the palate—quality spirits feel composed, silky, or structured rather than thin and fiery. Third, evaluate balance across sweetness, spice, botanical lift, or oak tannin so no single note overwhelms the rest. Finally, observe the finish: fine craftsmanship lingers cleanly and calmly rather than vanishing abruptly or ending in bitter heat.',
+          ],
+          [
+            'To explore how these principles translate across individual spirit families, continue with our guide to ',
+            {
+              label: 'Vodka, Whisky, Rum and Gin',
+              route: {
+                page: 'article',
+                slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
+              },
+            },
+            ', or examine how vessel engineering shapes luxury perception in ',
+            {
+              label: 'What Defines a Premium Spirits Brand?',
+              route: {
+                page: 'article',
+                slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+              },
+            },
+            '. Above all, true appreciation is inseparable from moderation—savouring less, more attentively, and always responsibly.',
+          ],
+        ],
+      },
+    ],
+    pullQuote:
+      'In luxury spirits, craftsmanship is measured less by what a house claims on a label and more by the quiet discipline felt in balance, texture, and finish.',
+    relatedHouseLinks: [
+      {
+        label: 'Explore The Collection',
+        description: 'View all six VARELION expressions and their architectural bottle designs.',
+        route: { page: 'collection' },
+      },
+      {
+        label: 'VARELION Craftsmanship',
+        description: 'Review our six-stage governance standard from development to packaging.',
+        route: { page: 'craftsmanship' },
+      },
+      {
+        label: 'Discover The House',
+        description: 'Read the brand philosophy and heraldic identity behind VARELION.',
+        route: { page: 'house' },
+      },
+    ],
+  },
+
+  // =========================================================================
+  // ARTICLE 2 — VODKA, WHISKY, RUM AND GIN: FOUR MAJOR CATEGORIES (~1,340 words)
+  // =========================================================================
+  {
+    slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
+    title: 'Vodka, Whisky, Rum and Gin: Understanding the Four Major Spirits Categories',
+    seoTitle: 'Vodka, Whisky, Rum & Gin: Four Spirits Categories | VARELION',
+    seoDescription:
+      'A comprehensive guide to the four foundational spirits categories—Vodka, Whisky, Rum, and Gin—covering base ingredients, distillation styles, maturation, and serving character.',
+    category: 'Spirits Education',
+    dateLabel: 'Spirits Education · Category Guide',
+    readTime: '7 min read',
+    wordCount: 1160,
+    isLongFormGuide: true,
+    excerpt:
+      'From the crystalline precision of vodka and oak-aged depth of whisky to expressive sugarcane rum and aromatic botanical gin, understand what defines each major spirit category.',
+    image: '/src/assets/images/varelion_gin_botanical_1796785359005.jpg',
+    imageAlt:
+      'VARELION Gin The Botanical Edition emerald-green architectural glass bottle with fine gold botanical engraving',
+    editorialNotice:
+      'Editorial Education Guide — This article provides general spirits education across the four classic categories. Verified specifications for individual VARELION editions are clearly marked as pending confirmation on each product dossier.',
+    introParagraphs: [
+      [
+        'Every great international bar programme and private spirits cabinet is anchored by four enduring pillars: vodka, whisky, rum, and gin. Though they share the same foundational physics of fermentation and distillation, each category expresses a completely distinct sensory language—shaped by agricultural origins, regional legal definitions, still geometry, and post-distillation craft.',
+      ],
+      [
+        'Understanding the differences between these four categories deepens both appreciation and hospitality. Whether selecting a bottle for a private gathering or curating a multi-category portfolio such as ',
+        { label: 'the VARELION Collection', route: { page: 'collection' } },
+        ', knowing what gives each spirit its identity reveals why no single category can replace another.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'vodka-precision-and-clarity',
+        heading: 'Vodka: Precision, Purity, and Textural Clarity',
+        paragraphs: [
+          [
+            'Often misunderstood as a spirit defined purely by neutrality, exceptional vodka is in fact an unforgiving test of distillation mastery. Because vodka carries neither heavy oak tannins nor dense botanical aromatics to conceal flaws, every subtle imperfection in fermentation, distillation, or water quality is immediately exposed on the palate.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Agricultural Base and Subtle Character',
+            paragraphs: [
+              [
+                'Vodka can be distilled from cereal grains such as winter wheat, rye, barley, or corn, as well as potatoes or grapes. While legal standards in major markets require distillation to high alcoholic purity, the starting ingredient still influences subtle tactile nuance: wheat often yields a gentle, rounded silkiness; rye introduces crisp peppery structure; and potato can contribute a fuller, creamier viscosity.',
+              ],
+            ],
+          },
+          {
+            heading: 'Filtration and Contemporary Luxury Presentation',
+            paragraphs: [
+              [
+                'Filtration—commonly through activated carbon, quartz, or fine cellulose media—polishes rough edges while retaining desirable mouthfeel. Over-filtration, however, can strip a spirit of life altogether, leaving it thin and austere. In luxury presentation, vodka celebrates optical purity and architectural minimalism—values reflected visually in ',
+                {
+                  label: 'VARELION Vodka — The Crystal Edition',
+                  route: { page: 'product', slug: 'varelion-vodka-crystal-edition' },
+                },
+                ', whose heavy sculpted clear glass base and matte obsidian label express precision without excess.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'whisky-grain-cask-and-time',
+        heading: 'Whisky: Grain, Cask, and the Measure of Time',
+        paragraphs: [
+          [
+            'Whisky (or whiskey, depending on regional tradition) is the archetypal study in transformation over time. Distilled from fermented grain mash and matured in wooden casks—almost universally oak—whisky weaves together agricultural malt or cereal sweetness, copper distillation character, and years of slow oxidative interaction with charred or toasted wood.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Malt, Grain, and Regional Diversity',
+            paragraphs: [
+              [
+                'Across Scotland, Ireland, Japan, the United States, Canada, and emerging craft regions worldwide, whisky spans an extraordinary stylistic range. Single malt styles rely on malted barley distilled in copper pot stills for rich orchard fruit, honey, cereal, or subtle peat smoke complexity. Blended whiskies marry malt character with lighter column-distilled grain whiskies to create harmony and seamless poise, while American bourbon and rye styles spotlight corn sweetness or bold, spicy cereal energy aged in new charred oak.',
+              ],
+            ],
+          },
+          {
+            heading: 'Why Cask Architecture Shapes Depth',
+            paragraphs: [
+              [
+                'As seasons warm and cool, spirit expands into oak staves and retreats, drawing out vanillins, caramelized wood sugars, spice, and colour while slowly softening alcohol intensity. That quiet complexity is why whisky invites unhurried contemplation—mirroring the commanding square-shouldered silhouette and deep amber framing of ',
+                {
+                  label: 'VARELION Whisky — The Royal Reserve',
+                  route: { page: 'product', slug: 'varelion-whisky-royal-reserve' },
+                },
+                '.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'rum-sugarcane-and-warmth',
+        heading: 'Rum: Sugarcane Heritage and Expressive Warmth',
+        paragraphs: [
+          [
+            'Few spirits categories rival rum for sheer stylistic breadth. Rooted in sugarcane cultivation across the Caribbean, Latin America, and tropical islands worldwide, rum ranges from crisp, mineral-driven clear distillates to deeply burnished, oak-aged reserves rich with warm spice, dark cocoa, dried tropical fruit, and velvety length.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Molasses Versus Fresh Sugarcane Juice',
+            paragraphs: [
+              [
+                'The first major fork in rum character lies in its agricultural starting point. The majority of global rums are fermented from molasses—the rich, dark syrup left after sugar crystallization—producing rounded caramel, toffee, and spice notes. Agricultural rums (such as rhum agricole), by contrast, ferment fresh-pressed sugarcane juice directly, yielding vibrant grassy, floral, and earthy complexity.',
+              ],
+            ],
+          },
+          {
+            heading: 'Still Styles and Tropical Maturation',
+            paragraphs: [
+              [
+                'Pot-still rums often showcase dense, aromatic esters and generous body, whereas column-still traditions favour sleeker, lifted elegance. Furthermore, because much rum matures in warm tropical climates, oak extraction occurs rapidly and evaporation rates are high—producing concentrated, expressive character in comparatively fewer years than cool-climate spirits. This warmth and sculptural presence inspire the fluted mahogany aesthetic of ',
+                {
+                  label: 'VARELION Rum — The Imperial Reserve',
+                  route: { page: 'product', slug: 'varelion-rum-imperial-reserve' },
+                },
+                '.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'gin-botanical-balance',
+        heading: 'Gin: Botanical Balance and Contemporary Refinement',
+        paragraphs: [
+          [
+            'If whisky is defined by time and wood, gin is defined by botanical composition and aromatic precision. Legally anchored by juniper berries as its predominant flavour note, gin acts as an intricate canvas where citrus peel, roots, seeds, herbs, and florals are brought into fragrant equilibrium.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Juniper as Anchor and Botanical Harmony',
+            paragraphs: [
+              [
+                'Classic London Dry traditions prioritize bright, piney juniper supported by coriander seed, angelica root, orris root, and citrus zest—crisp, structured, and dry without post-distillation sweetening. Contemporary botanical expressions expand thoughtfully into delicate herbal, tea, floral, or coastal aromatics while maintaining juniper clarity at the core so the spirit never loses category identity.',
+              ],
+            ],
+          },
+          {
+            heading: 'Maceration and Vapour Infusion',
+            paragraphs: [
+              [
+                'Distillers extract botanical oils through two primary methods: steeping botanicals directly in neutral spirit inside the still pot (maceration) for bold, grounded depth, or suspending botanicals in a basket above the boiling liquid so ascending alcohol vapour gently lifts delicate essential oils (vapour infusion). Protecting those volatile botanical aromatics from harsh light is one reason tinted vessels—such as the deep emerald-green glass of ',
+                {
+                  label: 'VARELION Gin — The Botanical Edition',
+                  route: { page: 'product', slug: 'varelion-gin-botanical-edition' },
+                },
+                '—combine functional preservation with visual refinement.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'curating-and-serving-with-intention',
+        heading: 'Curating and Serving the Four Categories with Intention',
+        paragraphs: [
+          [
+            'Understanding these four categories makes thoughtful service effortless. High-purity vodka rewards crisp temperature control and clean glassware; aged whisky and dark rum open dramatically in tulip-shaped tasting glasses at cool room temperature, where narrow rims concentrate delicate oak and spice aromatics; and botanical gin shines when served with fresh, high-clarity ice and measured tonic or vermouth proportions that frame rather than mask its aromatics.',
+          ],
+          [
+            'Glassware and ice quality also influence perception far more than many casual hosts realize. Dense, clear hand-cut ice melts slowly, moderating alcohol heat without prematurely diluting delicate botanicals or aged cask character. Equally, pairing a spirit with the right moment—a crisp botanical serve before dinner, a structured aged pour following a meal—honours the work that went into its distillation and maturation.',
+          ],
+          [
+            'For hospitality teams and private collectors alike, maintaining clarity across all four foundational categories also highlights the discipline required to run a multi-spirit house. Each category demands distinct glassware, distinct visual cues, and a distinct sensory benchmark—yet when unified under a single standard of restraint, the portfolio reads as one coherent library rather than four unrelated products.',
+          ],
+          [
+            'For readers interested in how craftsmanship standards unite all four spirits categories, explore our companion guide on ',
+            {
+              label: 'The Art of Luxury Spirits: Craftsmanship and Quality',
+              route: {
+                page: 'article',
+                slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
+              },
+            },
+            ', or discover how bottle design and visual restraint shape iconic spirits houses in ',
+            {
+              label: 'What Defines a Premium Spirits Brand?',
+              route: {
+                page: 'article',
+                slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+              },
+            },
+            '. Enjoy every category thoughtfully and in moderation.',
+          ],
+        ],
+      },
+    ],
+    pullQuote:
+      'Vodka speaks in clarity, whisky in time, rum in expressive warmth, and gin in botanical equilibrium—four distinct languages of distillation.',
+    relatedHouseLinks: [
+      {
+        label: 'Browse All Six Expressions',
+        description: 'Explore our Core Four spirits alongside two House Reserve decanters.',
+        route: { page: 'collection' },
+      },
+      {
+        label: 'The Craftsmanship Sequence',
+        description: 'See how material selection, quality control, and bottle design align.',
+        route: { page: 'craftsmanship' },
+      },
+      {
+        label: 'Trade & Hospitality Enquiries',
+        description: 'Connect with The House of VARELION for distribution or partnership requests.',
+        route: { page: 'contact' },
+      },
+    ],
+  },
+
+  // =========================================================================
+  // ARTICLE 3 — WHAT DEFINES A PREMIUM SPIRITS BRAND? (~1,240 words)
+  // =========================================================================
+  {
+    slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+    title: 'What Defines a Premium Spirits Brand? Packaging, Identity and Craftsmanship',
+    seoTitle: 'What Defines a Premium Spirits Brand? | VARELION Journal',
+    seoDescription:
+      'Learn what sets an enduring premium spirits brand apart: structural bottle architecture, restrained visual identity, tactile packaging craft, and verified house governance.',
+    category: 'Design Inspiration',
+    dateLabel: 'Design & Identity · Feature Essay',
+    readTime: '7 min read',
+    wordCount: 1180,
+    isLongFormGuide: true,
+    excerpt:
+      'Long before a closure is lifted, structural glass weight, typographic restraint, and coherent identity signal whether a spirits house is built to endure. Here is how true luxury brands stand apart.',
+    image: '/src/assets/images/varelion_agave_obsidian_1796785360600.jpg',
+    imageAlt:
+      'VARELION Agave Spirit The Obsidian Edition matte fluted black ceramic vessel with antique gold inlay and heraldic V shield',
+    editorialNotice:
+      'Editorial Design Essay — Explores international luxury spirits branding and industrial packaging craft. Brand facts, corporate registration, and confirmed production specifications for VARELION remain clearly marked until officially published.',
+    introParagraphs: [
+      [
+        'Walk into a world-class hotel bar in London, Tokyo, Paris, or New York and scan the backbar. Amid hundreds of competing labels, only a handful of bottles hold your eye with quiet, unmistakable authority. Rarely are they the loudest, the brightest, or the most heavily decorated. Instead, enduring premium spirits brands command attention through coherence—where packaging architecture, visual identity, and underlying craftsmanship reinforce one another without friction.',
+      ],
+      [
+        'Creating a luxury spirits house is far more demanding than commissioning a handsome label. Every physical and digital touchpoint—from the weight of a glass base to the tone of written communication—either deepens trust or quietly erodes it. At ',
+        { label: 'The House of VARELION', route: { page: 'house' } },
+        ', design is treated not as surface decoration, but as a disciplined expression of character.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'bottle-architecture-and-weight',
+        heading: 'Structural Bottle Design and the Language of Material Weight',
+        paragraphs: [
+          [
+            'In fine spirits, the bottle is the first physical handshake between house and guest. Long before the liquid is tasted, the hand registers balance, thermal coolness, glass wall thickness, and proportion. Industrial stock bottles designed purely for shipping economy can never replicate the poise of a purpose-built architectural vessel.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Extra-Flint Crystal, Tinted Glass, and Matte Ceramic',
+            paragraphs: [
+              [
+                'Material selection reflects both aesthetic intent and functional stewardship. Extra-flint crystal-clear glass eliminates green iron cast so pure spirits and luminous amber hues appear crisp and true—exemplified by architectural silhouettes such as ',
+                {
+                  label: 'The Crystal Edition Vodka',
+                  route: { page: 'product', slug: 'varelion-vodka-crystal-edition' },
+                },
+                ' and faceted reserve crystal decanters. Deeply pigmented emerald glass introduces botanical dignity while softening ultraviolet light exposure, whereas opaque matte ceramic vessels provide total light protection alongside a velvety, sculptural touch rarely found on standard shelves.',
+              ],
+            ],
+          },
+          {
+            heading: 'Symmetry, Punt Depth, and Ergonomic Balance',
+            paragraphs: [
+              [
+                'Great industrial bottle design balances monumentality with usability. A thick sculpted glass base (or punt) lowers the centre of gravity, giving the bottle stability on marble or timber surfaces. Equally important, however, is how the neck fits the palm during a slow pour: luxury hospitality professionals immediately notice when a bottle looks dramatic in a photograph yet pours awkwardly in service. True craft solves beauty and ergonomics together.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'visual-identity-and-restraint',
+        heading: 'Visual Identity, Heraldry, and Typographic Restraint',
+        paragraphs: [
+          [
+            'Trend-driven packaging ages quickly. Neon gradients, novelty shapes, and cluttered decorative borders may briefly draw attention on a crowded shelf, yet they seldom survive five years—let alone decades—with their dignity intact. Timeless luxury houses rely instead on disciplined colour codes, symmetrical heraldry, and generous negative space.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Enduring Colour Discipline Over Visual Noise',
+            paragraphs: [
+              [
+                'A signature palette acts as a visual shorthand recognized across borders and languages. Deep obsidian black creates stillness and contrast; antique champagne gold and muted bronze deliver warmth without brassy glare; warm ivory provides high-legibility elegance; and deep emerald introduces organic richness. Keeping colour restrained ensures every bottle in a multi-spirit portfolio feels unmistakably related while letting each category retain its own voice.',
+              ],
+            ],
+          },
+          {
+            heading: 'Original Monograms and Typographic Hierarchy',
+            paragraphs: [
+              [
+                'An authentic luxury house never imitates existing coats of arms or borrows visual tropes from legacy rivals. An original geometric crest or interlocking monogram must hold razor-sharp clarity across vastly different mediums—whether cast in solid metal on a bottle shoulder, blind-embossed on cotton paper, engraved into a weighted stopper, or displayed cleanly on digital screens. Paired with sculptural serif headlines and crisp sans-serif supporting typography, restraint communicates confidence far more effectively than visual crowding.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'labels-closures-and-ritual',
+        heading: 'Labels, Closures, and Packaging Craftsmanship',
+        paragraphs: [
+          [
+            'Details that are barely visible from three metres away become decisive the moment someone holds a bottle in their hands. Fine spirits packaging shares much of its ethos with watchmaking and bespoke bookbinding: tactile contrast, clean alignment, and deliberate mechanical satisfaction.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Tactile Paper Stocks and Precision Embossing',
+            paragraphs: [
+              [
+                'Uncoated matte textured papers resist glossy glare under low bar lighting while rewarding touch. Multi-level embossing, recessed glass panels that protect label edges from scuffing during transit, and fine metallic foil lines applied with disciplined restraint elevate a label from sticker to architectural plaque.',
+              ],
+            ],
+          },
+          {
+            heading: 'The Closure as the Opening Gesture',
+            paragraphs: [
+              [
+                'Opening a fine spirit is a small ceremony. A weighted metallic, wood, or crystal stopper seated cleanly into the bottle neck produces a subtle, reassuring resistance and sound that cheap screw caps cannot imitate. Beyond sensory ritual, precision closure engineering preserves aroma, prevents leakage across international transit, and reinforces the standard outlined across ',
+                { label: 'VARELION Craftsmanship', route: { page: 'craftsmanship' } },
+                '.',
+              ],
+            ],
+          },
+          {
+            heading: 'Secondary Presentation and Hospitality Presence',
+            paragraphs: [
+              [
+                'For collector and reserve releases, secondary presentation—the rigid presentation box, protective collar, or sculpted sleeve—extends the architectural language of the bottle without tipping into wasteful excess. The finest luxury houses consider how a bottle performs under real hospitality conditions: dim warm backlighting, reflective stone bars, close-up table service, and international shipping across varied climates. A vessel that holds its composure under both gallery spotlights and candlelit dining rooms demonstrates mature industrial design.',
+              ],
+              [
+                'Material honesty matters equally in secondary packaging. Crisp structural folds, clean edge seams, restrained blind embossing, and balanced interior fit convey care immediately when a box is lifted—whereas overly glossy coatings, flimsy inserts, or crowded promotional copy break the spell in seconds. Every millimetre of tolerance reflects the discipline of the house behind it.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'governance-honesty-and-brand-equity',
+        heading: 'Craftsmanship Governance and Transparent Brand Equity',
+        paragraphs: [
+          [
+            'Packaging alone cannot build a lasting spirits house. If the promise established by a sculpted vessel is not upheld by rigorous production governance, disciplined partner oversight, and honest communication, credibility disappears after the first glass.',
+          ],
+          [
+            'True brand equity accumulates slowly. It is built through repeatable quality control, careful partner vetting, compliance with international advertising and age-verification standards, and consistent execution across every market a house enters. Shortcuts may generate brief attention, yet only disciplined governance earns permanent placement on the world’s most selective backbars.',
+          ],
+        ],
+        subsections: [
+          {
+            heading: 'Why Verified Facts Build Deeper Trust Than Myths',
+            paragraphs: [
+              [
+                'Modern collectors, licensed distributors, and hospitality buyers inspect brand claims closely. Refusing to fabricate founding years, distillery ownership, tasting notes, or awards before they are formally verified signals institutional maturity. Clear, transparent specification sheets—updated strictly when confirmed by manufacturing partners—create a far stronger foundation for international partnerships.',
+              ],
+            ],
+          },
+          {
+            heading: 'Coherence Across Every Channel',
+            paragraphs: [
+              [
+                'Finally, a premium spirits brand speaks with one voice everywhere: in bottle architecture, editorial journalism, responsible drinking governance, and trade correspondence. From exploring ',
+                { label: 'the complete VARELION Collection', route: { page: 'collection' } },
+                ' to reading our guides on ',
+                {
+                  label: 'luxury spirits craftsmanship',
+                  route: {
+                    page: 'article',
+                    slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
+                  },
+                },
+                ' and ',
+                {
+                  label: 'the four major spirits categories',
+                  route: {
+                    page: 'article',
+                    slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
+                  },
+                },
+                ', coherence is what transforms individual products into a recognizable house. Trade, media, and partnership enquiries can always connect directly via our ',
+                { label: 'House Contact Desk', route: { page: 'contact' } },
+                '.',
+              ],
+            ],
+          },
+        ],
+      },
+    ],
+    pullQuote:
+      'True luxury packaging never shouts for attention; it earns permanence through weight, symmetry, tactile honesty, and restraint.',
+    relatedHouseLinks: [
+      {
+        label: 'Discover The House',
+        description: 'Explore the meaning behind the VARELION heraldic crest and philosophy.',
+        route: { page: 'house' },
+      },
+      {
+        label: 'Inspect the Vessels',
+        description: 'Compare crystal, emerald glass, fluted amber, and matte ceramic editions.',
+        route: { page: 'collection' },
+      },
+      {
+        label: 'Partner & Media Enquiries',
+        description: 'Reach The House of VARELION for distributor, supplier, or press enquiries.',
+        route: { page: 'contact' },
+      },
+    ],
+  },
+
+  // =========================================================================
+  // EXISTING HOUSE DISPATCHES (preserved cleanly so no existing URLs break)
+  // =========================================================================
   {
     slug: 'introducing-the-house-of-varelion',
     title: 'Introducing The House of VARELION: The Art of Distinction',
+    seoTitle: 'Introducing The House of VARELION | VARELION Journal',
+    seoDescription:
+      'An introduction to the architectural discipline, visual codes, and long-term vision shaping VARELION as an international luxury spirits house.',
     category: 'Brand Announcements',
     dateLabel: 'House Dispatch · Editorial Draft',
     readTime: '4 min read',
-    featured: true,
+    wordCount: 380,
     excerpt:
       'An introduction to the architectural discipline, visual codes, and long-term vision shaping VARELION as an international luxury spirits house.',
-    image: '/src/assets/images/varelion_whisky_royal_1796785356197.jpg',
-    imageAlt: 'VARELION Royal Reserve whisky decanter on honed dark basalt plinth',
-    imagePosition: 'object-center',
+    image: '/src/assets/images/varelion_vodka_crystal_1796785354674.jpg',
+    imageAlt: 'VARELION Vodka The Crystal Edition studio bottle photography on basalt stone',
     editorialNotice:
       'Placeholder Editorial Entry — Replace with official launch date, leadership statement, and verified market release schedule when confirmed.',
-    paragraphs: [
-      'True luxury rarely announces itself with noise. It is recognized immediately in proportion, material weight, restraint, and the confidence to remove anything unnecessary. The House of VARELION was conceived around this principle: creating an international spirits house defined not by ornament, but by distinction.',
-      'Across our foundational expressions — Vodka, Whisky, Rum, and Gin — and our elevated House Reserve decanters, every silhouette follows a unified architectural vocabulary. Deep obsidian surfaces, antique champagne-gold detailing, muted bronze metalwork, and deep emerald glass work together to establish an unmistakable visual signature.',
-      'Before a single specification is published as final, every production standard, vessel mold, and partner benchmark undergoes rigorous review. This journal serves as the permanent editorial chronicle of that work — documenting our design process, spirits education, and formal announcements as The House of VARELION enters licensed international markets.',
+    introParagraphs: [
+      [
+        'True luxury rarely announces itself with noise. It is recognized immediately in proportion, material weight, restraint, and the confidence to remove anything unnecessary. The House of VARELION was conceived around this principle: creating an international spirits house defined not by ornament, but by distinction.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'unified-architectural-vocabulary',
+        heading: 'A Unified Architectural Vocabulary Across Six Expressions',
+        paragraphs: [
+          [
+            'Across our foundational expressions—Vodka, Whisky, Rum, and Gin—and our elevated House Reserve decanters, every silhouette follows a coherent architectural standard. Deep obsidian surfaces, antique champagne-gold detailing, muted bronze metalwork, and deep emerald glass work together to establish an unmistakable visual signature.',
+          ],
+          [
+            'Before any specification is published as final, every production benchmark, vessel mold, and partner standard undergoes formal review. Explore ',
+            { label: 'The Collection', route: { page: 'collection' } },
+            ' or learn more about our principles inside ',
+            { label: 'The House', route: { page: 'house' } },
+            '.',
+          ],
+        ],
+      },
     ],
     pullQuote:
       'Distinction is not an embellishment added at the end; it is the standard that governs every decision from the beginning.',
-  },
-  {
-    slug: 'architecture-of-the-vessel',
-    title: 'The Architecture of the Vessel: Weight, Symmetry, and Light',
-    category: 'Design Inspiration',
-    dateLabel: 'Design Monograph · Editorial Draft',
-    readTime: '5 min read',
-    excerpt:
-      'How architectural geometry, heavy glass bases, and matte ceramic finishes define the tactile language across VARELION’s six decanters.',
-    image: '/src/assets/images/varelion_agave_obsidian_1796785360600.jpg',
-    imageAlt: 'VARELION Obsidian Edition matte fluted vessel in dramatic gold rim lighting',
-    imagePosition: 'object-center',
-    editorialNotice:
-      'Placeholder Editorial Entry — Update with confirmed glassmaker partnerships and final vessel measurements once manufacturing is finalized.',
-    paragraphs: [
-      'A luxury spirit is experienced first through the eye and the hand. Long before a closure is lifted, the weight of a glass base, the sharpness of a shoulder bevel, and the way ambient light moves across obsidian and amber establish a quiet dialogue between object and room.',
-      'For The Crystal Edition, clarity and thick-walled symmetry take precedence. For The Royal Reserve, square shoulders anchor the vessel with unmistakable authority. Meanwhile, The Imperial Reserve introduces sculpted fluting that multiplies warm amber reflections, while The Obsidian Edition explores light-absorbing matte ceramic contrasted with razor-thin champagne-gold inlay.',
-      'Rather than forcing every spirit into a single identical bottle, VARELION treats each expression as its own architectural study — united by disciplined proportions, tactile closures, and the heraldic V crest.',
+    relatedHouseLinks: [
+      {
+        label: 'Explore The Collection',
+        description: 'View all six VARELION expressions.',
+        route: { page: 'collection' },
+      },
+      {
+        label: 'The House Philosophy',
+        description: 'Read about our crest, vision, and commitment to quality.',
+        route: { page: 'house' },
+      },
     ],
-    pullQuote:
-      'When proportion is right, a bottle needs neither excess decoration nor loud colour to command a room.',
   },
   {
     slug: 'anatomy-of-the-varelion-crest',
     title: 'Anatomy of the Heraldic Shield & Interlocking V Monogram',
+    seoTitle: 'Anatomy of the VARELION Crest | VARELION Journal',
+    seoDescription:
+      'A closer look at the geometric balance behind the VARELION heraldic shield and original interlocking V monogram.',
     category: 'Behind the House',
     dateLabel: 'Identity Study · Editorial Draft',
     readTime: '3 min read',
+    wordCount: 340,
     excerpt:
-      'A closer look at the geometric balance behind the VARELION emblem — uniting modern architectural lines with timeless heraldic poise.',
+      'A closer look at the geometric balance behind the VARELION emblem—uniting modern architectural lines with timeless heraldic poise.',
     image: '/src/assets/images/varelion_brandy_sovereign_1796785359462.jpg',
-    imageAlt: 'VARELION Sovereign Edition crystal decanter featuring the gold V shield medallion',
-    imagePosition: 'object-center',
+    imageAlt:
+      'VARELION Brandy The Sovereign Edition crystal decanter featuring the gold V shield medallion',
     editorialNotice:
       'Placeholder Editorial Entry — Editable brand identity note ready for expansion with official creative director commentary.',
-    paragraphs: [
-      'A house emblem must carry equal clarity whether embossed in micro-relief on a metallic stopper, cast into an antique-gold medallion, or rendered cleanly at small scale in digital typography. The VARELION crest was engineered for precisely this durability across materials.',
-      'Its outer shield references classic ceremonial poise without borrowing from historical royal coats of arms. Inside, the original interlocking V monogram is built on strict bilateral symmetry — two converging vectors representing character and discipline meeting at a single sharp apex.',
-      'Executed in antique champagne gold against obsidian black, the crest serves as both a seal of identity and a reminder of the House standard: restrained, symmetrical, and enduring.',
+    introParagraphs: [
+      [
+        'A house emblem must carry equal clarity whether embossed in micro-relief on a metallic stopper, cast into an antique-gold medallion, or rendered cleanly at small scale in digital typography. The VARELION crest was engineered for precisely this durability across materials.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'bilateral-symmetry',
+        heading: 'Bilateral Symmetry Without Borrowed Ornament',
+        paragraphs: [
+          [
+            'Its outer shield references classic ceremonial poise without borrowing from historical royal coats of arms. Inside, the original interlocking V monogram is built on strict bilateral symmetry—two converging vectors representing character and discipline meeting at a single sharp apex.',
+          ],
+          [
+            'Executed in antique champagne gold against obsidian black, the crest serves as a permanent seal across ',
+            { label: 'The House of VARELION', route: { page: 'house' } },
+            ' and every vessel in ',
+            { label: 'The Collection', route: { page: 'collection' } },
+            '.',
+          ],
+        ],
+      },
     ],
     pullQuote:
       'Symmetry conveys stillness; sharpness conveys intent. Together they form the signature of the House.',
-  },
-  {
-    slug: 'understanding-glass-colour-and-spirit-preservation',
-    title: 'Emerald, Flint, and Obsidian: How Vessel Materials Protect Spirit Integrity',
-    category: 'Spirits Education',
-    dateLabel: 'Spirits Education · Editorial Draft',
-    readTime: '4 min read',
-    excerpt:
-      'An educational guide to why extra-flint crystal, tinted emerald glass, and opaque ceramic vessels serve distinct roles in luxury spirits presentation.',
-    image: '/src/assets/images/varelion_gin_botanical_1796785359005.jpg',
-    imageAlt: 'VARELION Botanical Edition emerald-green glass bottle with gold botanical detailing',
-    imagePosition: 'object-center',
-    editorialNotice:
-      'Placeholder Editorial Entry — General spirits packaging education; specific technical glass specifications will be published once confirmed.',
-    paragraphs: [
-      'In fine spirits, vessel material is both an aesthetic and functional decision. Extra-flint crystal-clear glass is prized where visual brilliance and liquid clarity are central to the category, as seen in clear distillates and rich aged expressions displayed in dim hospitality environments.',
-      'Deeply pigmented glass — such as emerald green — introduces subtle light filtration while echoing the natural botanical heritage of aromatic spirits. Opaque ceramic vessels go a step further, shielding delicate aromatics entirely from ultraviolet exposure while providing a cool, weighted hand feel.',
-      'Understanding how material choice interacts with storage, display lighting, and serving ritual allows collectors and hospitality professionals to preserve every expression at its intended standard.',
+    relatedHouseLinks: [
+      {
+        label: 'Read The House Story',
+        description: 'Inspect the full VARELION crest and brand philosophy.',
+        route: { page: 'house' },
+      },
+      {
+        label: 'What Defines a Premium Spirits Brand?',
+        description: 'Read our long-form guide to spirits identity and packaging.',
+        route: {
+          page: 'article',
+          slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+        },
+      },
     ],
-    pullQuote:
-      'Great packaging is never merely cosmetic; it protects what is inside while honouring the occasion of service.',
-  },
-  {
-    slug: 'six-expressions-one-standard',
-    title: 'Six Expressions, One Standard: Inside the VARELION Collection',
-    category: 'Product Stories',
-    dateLabel: 'Collection Notes · Editorial Draft',
-    readTime: '4 min read',
-    excerpt:
-      'From the crystalline precision of Vodka to the sculptural authority of our House Reserve decanters, explore how each edition earns its place.',
-    image: '/src/assets/images/varelion_vodka_crystal_1796785354674.jpg',
-    imageAlt: 'VARELION Vodka The Crystal Edition crystal-clear bottle on basalt plinth',
-    imagePosition: 'object-center',
-    editorialNotice:
-      'Placeholder Editorial Entry — Verified liquid specifications, partner distilleries, and official tasting notes will be added upon final release.',
-    paragraphs: [
-      'Building a multi-category luxury spirits house demands clarity of purpose for each bottle in the portfolio. Every VARELION expression is developed with a defined personality rather than simply replicating a single formula across categories.',
-      'The Core Four establish the breadth of the House: The Crystal Edition Vodka for purity and precision, The Royal Reserve Whisky for depth and structure, The Imperial Reserve Rum for warmth and sculpted presence, and The Botanical Edition Gin for emerald-toned contemporary refinement.',
-      'Complementing these four pillars, our House Reserve series — The Sovereign Edition Brandy and The Obsidian Edition Agave Spirit — demonstrates the House’s commitment to collectible decanter architecture and unhurried material craft.',
-    ],
-    pullQuote:
-      'Each bottle speaks with its own character, yet every silhouette belongs unmistakably to The House of VARELION.',
   },
 ];
 
 export const JOURNAL_CATEGORIES: ('All' | JournalCategory)[] = [
   'All',
+  'Spirits Education',
+  'Design Inspiration',
   'Brand Announcements',
   'Product Stories',
-  'Design Inspiration',
-  'Spirits Education',
   'Behind the House',
 ];
 

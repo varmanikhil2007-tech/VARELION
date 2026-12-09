@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
@@ -6,8 +6,10 @@ import {
   JOURNAL_CATEGORIES,
   getArticleBySlug,
   type JournalCategory,
+  type RichParagraph,
 } from '../data/journal';
 import type { PageRoute } from '../data/siteConfig';
+import { routeToPath } from '../utils/routes';
 import { BottleVisual } from '../components/BottleVisual';
 
 interface JournalPageProps {
@@ -15,102 +17,329 @@ interface JournalPageProps {
   onNavigate: (route: PageRoute) => void;
 }
 
+function handleSpaLinkClick(
+  e: MouseEvent<HTMLAnchorElement>,
+  route: PageRoute,
+  onNavigate: (route: PageRoute) => void
+) {
+  // Preserve native open-in-new-tab / modifier-key behavior
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+    return;
+  }
+  e.preventDefault();
+  onNavigate(route);
+}
+
+function RichParagraphView({
+  segments,
+  onNavigate,
+}: {
+  segments: RichParagraph;
+  onNavigate: (route: PageRoute) => void;
+}) {
+  return (
+    <p className="text-base leading-[1.88] font-light text-[#EEE9DC]/82 sm:text-[1.0625rem]">
+      {segments.map((segment, index) => {
+        if (typeof segment === 'string') {
+          return <span key={index}>{segment}</span>;
+        }
+        const href = routeToPath(segment.route);
+        return (
+          <a
+            key={index}
+            href={href}
+            onClick={(e) => handleSpaLinkClick(e, segment.route, onNavigate)}
+            className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] hover:decoration-[#EEE9DC]"
+          >
+            {segment.label}
+          </a>
+        );
+      })}
+    </p>
+  );
+}
+
 export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | JournalCategory>('All');
 
-  // Article Reading View
-  if (articleSlug) {
-    const article = getArticleBySlug(articleSlug) ?? JOURNAL_ARTICLES[0];
-    const related = JOURNAL_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
+  const activeArticle = articleSlug
+    ? getArticleBySlug(articleSlug) ?? JOURNAL_ARTICLES[0]
+    : undefined;
+
+  // Inject Schema.org Article structured data when viewing a dedicated article page
+  useEffect(() => {
+    const existing = document.getElementById('varelion-article-jsonld');
+    if (existing) existing.remove();
+
+    if (!activeArticle) return;
+
+    const script = document.createElement('script');
+    script.id = 'varelion-article-jsonld';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: activeArticle.title,
+      description: activeArticle.seoDescription,
+      articleSection: activeArticle.category,
+      wordCount: activeArticle.wordCount,
+      author: {
+        '@type': 'Organization',
+        name: 'The House of VARELION',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'The House of VARELION',
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${window.location.origin}${routeToPath({
+          page: 'article',
+          slug: activeArticle.slug,
+        })}`,
+      },
+    });
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [activeArticle]);
+
+  // =========================================================================
+  // DEDICATED FULL-PAGE ARTICLE VIEW (/journal/:slug)
+  // =========================================================================
+  if (activeArticle) {
+    const relatedArticles = JOURNAL_ARTICLES.filter(
+      (a) => a.slug !== activeArticle.slug
+    ).slice(0, 3);
 
     return (
       <article className="bg-[#080808] pt-24 pb-24 text-[#EEE9DC] lg:pt-32">
         <div className="mx-auto max-w-4xl px-6 sm:px-8">
-          <div className="border-b border-[#C5A05B]/15 pb-6">
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'journal' })}
-              className="group inline-flex cursor-pointer items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+          {/* Breadcrumb & Back Navigation */}
+          <nav
+            aria-label="Article Breadcrumb"
+            className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C5A05B]/15 pb-6"
+          >
+            <a
+              href={routeToPath({ page: 'journal' })}
+              onClick={(e) => handleSpaLinkClick(e, { page: 'journal' }, onNavigate)}
+              className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
             >
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
               <span>Back to The Journal</span>
-            </button>
-          </div>
+            </a>
 
+            <span className="text-[11px] tracking-[0.18em] text-[#80633C] uppercase">
+              Journal / {activeArticle.category}
+            </span>
+          </nav>
+
+          {/* Article Header (H1 + Clean Unboxed Metadata) */}
           <header className="mt-10">
             <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-[0.2em] text-[#C5A05B] uppercase">
-              <span>{article.category}</span>
+              <span>{activeArticle.category}</span>
               <span aria-hidden="true" className="text-[#80633C]">
                 ·
               </span>
-              <span className="text-[#EEE9DC]/60">{article.dateLabel}</span>
+              <span className="text-[#EEE9DC]/60">{activeArticle.dateLabel}</span>
               <span aria-hidden="true" className="text-[#80633C]">
                 ·
               </span>
-              <span className="text-[#EEE9DC]/60">{article.readTime}</span>
+              <span className="text-[#EEE9DC]/60">{activeArticle.readTime}</span>
             </div>
 
-            <h1 className="mt-5 font-serif text-3xl leading-[1.15] font-normal tracking-[0.02em] text-[#EEE9DC] sm:text-5xl">
-              {article.title}
+            <h1 className="mt-5 font-serif text-3xl leading-[1.14] font-normal tracking-[0.02em] text-[#EEE9DC] sm:text-5xl">
+              {activeArticle.title}
             </h1>
 
-            <p className="mt-6 text-lg leading-relaxed font-light text-[#EEE9DC]/75">
-              {article.excerpt}
+            <p className="mt-6 text-lg leading-relaxed font-light text-[#EEE9DC]/76">
+              {activeArticle.excerpt}
             </p>
           </header>
 
-          {/* Editorial Placeholder Disclosure */}
+          {/* Transparent Editorial Disclosure */}
           <div className="mt-8 border border-[#C5A05B]/20 bg-[#111111] px-5 py-4">
             <p className="text-xs leading-relaxed text-[#C5A05B]/90">
-              {article.editorialNotice}
+              {activeArticle.editorialNotice}
             </p>
           </div>
 
-          {/* Lead Image */}
-          <div className="mt-10 border border-[#C5A05B]/15 bg-[#111111] p-3">
+          {/* Framed Lead Studio Photograph */}
+          <figure className="mt-10 border border-[#C5A05B]/15 bg-[#111111] p-3">
             <BottleVisual
-              src={article.image}
-              alt={article.imageAlt}
-              title={article.title}
+              src={activeArticle.image}
+              alt={activeArticle.imageAlt}
+              title={activeArticle.title}
               aspectClass="aspect-[16/10]"
               priority
             />
-          </div>
+            <figcaption className="mt-3 px-1 text-xs text-[#EEE9DC]/50">
+              {activeArticle.imageAlt}
+            </figcaption>
+          </figure>
 
-          {/* Body Prose */}
-          <div className="mt-12 space-y-6 text-base leading-[1.85] font-light text-[#EEE9DC]/82 sm:text-lg">
-            {article.paragraphs.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+          {/* Table of Contents for Long-Form Guides */}
+          {activeArticle.sections.length > 1 && (
+            <nav
+              aria-label="In This Article"
+              className="mt-10 border border-[#C5A05B]/15 bg-[#0D0D0D] p-6 sm:p-8"
+            >
+              <p className="text-[11px] font-medium tracking-[0.22em] text-[#C5A05B] uppercase">
+                In This Guide
+              </p>
+              <ol className="mt-4 space-y-2.5">
+                {activeArticle.sections.map((section, idx) => (
+                  <li key={section.id} className="flex items-baseline gap-3 text-sm">
+                    <span className="font-serif text-xs text-[#80633C] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <a
+                      href={`#${section.id}`}
+                      className="text-[#EEE9DC]/78 transition-colors hover:text-[#C5A05B]"
+                    >
+                      {section.heading}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          {/* Opening Editorial Prose */}
+          <div className="mt-12 max-w-[70ch] space-y-6">
+            {activeArticle.introParagraphs.map((paragraph, index) => (
+              <RichParagraphView
+                key={index}
+                segments={paragraph}
+                onNavigate={onNavigate}
+              />
             ))}
           </div>
 
-          {/* Pull Quote (Clean hairline top/bottom, no thick left bar) */}
-          <blockquote className="my-14 border-y border-[#C5A05B]/30 py-8 text-center">
+          {/* Structured H2 & H3 Article Sections */}
+          <div className="mt-14 max-w-[70ch] space-y-14">
+            {activeArticle.sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-28 border-t border-[#C5A05B]/15 pt-10"
+              >
+                <h2 className="font-serif text-2xl leading-snug font-normal tracking-[0.02em] text-[#EEE9DC] sm:text-3xl">
+                  {section.heading}
+                </h2>
+
+                <div className="mt-5 space-y-5">
+                  {section.paragraphs.map((paragraph, pIdx) => (
+                    <RichParagraphView
+                      key={pIdx}
+                      segments={paragraph}
+                      onNavigate={onNavigate}
+                    />
+                  ))}
+                </div>
+
+                {section.subsections && section.subsections.length > 0 && (
+                  <div className="mt-9 space-y-8">
+                    {section.subsections.map((sub) => (
+                      <div key={sub.heading}>
+                        <h3 className="font-serif text-xl font-normal tracking-[0.02em] text-[#C5A05B] sm:text-2xl">
+                          {sub.heading}
+                        </h3>
+                        <div className="mt-3.5 space-y-4">
+                          {sub.paragraphs.map((paragraph, spIdx) => (
+                            <RichParagraphView
+                              key={spIdx}
+                              segments={paragraph}
+                              onNavigate={onNavigate}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+
+          {/* Editorial Pull Quote */}
+          <blockquote className="my-16 border-y border-[#C5A05B]/30 py-9 text-center">
             <p className="font-serif text-2xl leading-relaxed italic text-[#EEE9DC] sm:text-3xl">
-              “{article.pullQuote}”
+              “{activeArticle.pullQuote}”
             </p>
           </blockquote>
 
-          {/* Related Reading */}
-          <section className="mt-16 border-t border-[#C5A05B]/15 pt-12">
+          {/* Responsible Adult Audience Note */}
+          <div className="border border-[#263A32] bg-[#263A32]/15 px-6 py-5">
+            <p className="text-[11px] font-medium tracking-[0.2em] text-[#C5A05B] uppercase">
+              Responsible Enjoyment
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#EEE9DC]/72">
+              This editorial resource is written exclusively for adults of legal drinking age.
+              The House of VARELION encourages moderation and informed appreciation.
+            </p>
+          </div>
+
+          {/* Internal House Links */}
+          {activeArticle.relatedHouseLinks.length > 0 && (
+            <section className="mt-14 border-t border-[#C5A05B]/15 pt-12">
+              <p className="text-xs tracking-[0.22em] text-[#C5A05B] uppercase">
+                Explore The House of VARELION
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
+                {activeArticle.relatedHouseLinks.map((item) => (
+                  <a
+                    key={item.label}
+                    href={routeToPath(item.route)}
+                    onClick={(e) => handleSpaLinkClick(e, item.route, onNavigate)}
+                    className="group flex flex-col justify-between border border-[#C5A05B]/15 bg-[#111111] p-5 transition-colors hover:border-[#C5A05B]/45"
+                  >
+                    <div>
+                      <h3 className="font-serif text-xl font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
+                        {item.label}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed font-light text-[#EEE9DC]/65">
+                        {item.description}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
+                      Explore <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Continue Reading — Related Journal Articles */}
+          <section className="mt-14 border-t border-[#C5A05B]/15 pt-12">
             <p className="text-xs tracking-[0.22em] text-[#C5A05B] uppercase">
               Continue Reading
             </p>
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {related.map((item) => (
-                <button
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {relatedArticles.map((item) => (
+                <a
                   key={item.slug}
-                  type="button"
-                  onClick={() => onNavigate({ page: 'article', slug: item.slug })}
-                  className="group cursor-pointer border border-[#C5A05B]/15 bg-[#111111] p-6 text-left transition-colors hover:border-[#C5A05B]/45"
+                  href={routeToPath({ page: 'article', slug: item.slug })}
+                  onClick={(e) =>
+                    handleSpaLinkClick(e, { page: 'article', slug: item.slug }, onNavigate)
+                  }
+                  className="group flex flex-col justify-between border border-[#C5A05B]/15 bg-[#111111] p-5 transition-colors hover:border-[#C5A05B]/45"
                 >
-                  <p className="text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
-                    {item.category} · {item.readTime}
-                  </p>
-                  <h2 className="mt-2.5 font-serif text-xl leading-snug text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
-                    {item.title}
-                  </h2>
-                </button>
+                  <div>
+                    <p className="text-[11px] tracking-[0.16em] text-[#C5A05B] uppercase">
+                      {item.category} · {item.readTime}
+                    </p>
+                    <h3 className="mt-2.5 font-serif text-xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
+                    Read More <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </a>
               ))}
             </div>
           </section>
@@ -119,8 +348,11 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
     );
   }
 
-  // Journal Index View
-  const featuredArticle = JOURNAL_ARTICLES.find((a) => a.featured) ?? JOURNAL_ARTICLES[0];
+  // =========================================================================
+  // JOURNAL INDEX VIEW (/journal)
+  // =========================================================================
+  const featuredArticle =
+    JOURNAL_ARTICLES.find((a) => a.featured) ?? JOURNAL_ARTICLES[0];
   const filteredArticles = JOURNAL_ARTICLES.filter((article) =>
     selectedCategory === 'All' ? true : article.category === selectedCategory
   );
@@ -136,24 +368,30 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
           className="max-w-3xl"
         >
           <p className="text-xs tracking-[0.28em] text-[#C5A05B] uppercase">
-            House Dispatches & Monographs
+            House Dispatches & Spirits Education
           </p>
           <h1 className="mt-4 font-serif text-4xl font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl lg:text-6xl">
             THE JOURNAL
           </h1>
           <p className="mt-5 text-base leading-relaxed font-light text-[#EEE9DC]/74 sm:text-lg">
-            Perspectives on architectural bottle craft, spirits education, design inspiration,
-            and House announcements. Editable placeholder articles are presented below pending
-            publication of verified press releases.
+            In-depth guides on luxury spirits craftsmanship, the four foundational spirit
+            categories, architectural bottle design, and perspectives from The House of
+            VARELION.
           </p>
         </motion.div>
 
         {/* Featured Editorial Lead */}
         <section className="mt-14 border border-[#C5A05B]/20 bg-[#111111]">
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'article', slug: featuredArticle.slug })}
-            className="group grid w-full cursor-pointer grid-cols-1 items-stretch text-left lg:grid-cols-12"
+          <a
+            href={routeToPath({ page: 'article', slug: featuredArticle.slug })}
+            onClick={(e) =>
+              handleSpaLinkClick(
+                e,
+                { page: 'article', slug: featuredArticle.slug },
+                onNavigate
+              )
+            }
+            className="group grid w-full grid-cols-1 items-stretch text-left lg:grid-cols-12"
           >
             <div className="lg:col-span-6">
               <BottleVisual
@@ -168,7 +406,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
             <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
-                  <span>Featured Dispatch</span>
+                  <span>Featured Guide</span>
                   <span aria-hidden="true" className="text-[#80633C]">
                     ·
                   </span>
@@ -189,11 +427,12 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                   {featuredArticle.dateLabel} · {featuredArticle.readTime}
                 </span>
                 <span className="inline-flex items-center gap-2 tracking-[0.18em] whitespace-nowrap text-[#C5A05B] uppercase">
-                  Read Dispatch <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  Read More{' '}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
             </div>
-          </button>
+          </a>
         </section>
 
         {/* Category Filter Bar */}
@@ -223,51 +462,61 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
           })}
         </div>
 
-        {/* Article Grid */}
+        {/* Blog Cards Grid */}
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {filteredArticles.map((article) => (
-            <article
-              key={article.slug}
-              className="group flex flex-col border border-[#C5A05B]/15 bg-[#111111] transition-colors hover:border-[#C5A05B]/40"
-            >
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'article', slug: article.slug })}
-                className="flex h-full cursor-pointer flex-col text-left"
+          {filteredArticles.map((article) => {
+            const articleHref = routeToPath({ page: 'article', slug: article.slug });
+            return (
+              <article
+                key={article.slug}
+                className="group flex flex-col border border-[#C5A05B]/15 bg-[#111111] transition-colors hover:border-[#C5A05B]/45"
               >
-                <BottleVisual
-                  src={article.image}
-                  alt={article.imageAlt}
-                  title={article.title}
-                  aspectClass="aspect-[4/3]"
-                  imgClassName="group-hover:scale-[1.03]"
-                />
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.16em] text-[#C5A05B] uppercase">
-                      <span>{article.category}</span>
-                      <span aria-hidden="true" className="text-[#80633C]">
-                        ·
-                      </span>
-                      <span className="text-[#EEE9DC]/55">{article.readTime}</span>
+                <a
+                  href={articleHref}
+                  onClick={(e) =>
+                    handleSpaLinkClick(
+                      e,
+                      { page: 'article', slug: article.slug },
+                      onNavigate
+                    )
+                  }
+                  className="flex h-full flex-col text-left"
+                >
+                  <BottleVisual
+                    src={article.image}
+                    alt={article.imageAlt}
+                    title={article.title}
+                    aspectClass="aspect-[4/3]"
+                    imgClassName="group-hover:scale-[1.03]"
+                  />
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.16em] text-[#C5A05B] uppercase">
+                        <span>{article.category}</span>
+                        <span aria-hidden="true" className="text-[#80633C]">
+                          ·
+                        </span>
+                        <span className="text-[#EEE9DC]/55">{article.readTime}</span>
+                      </div>
+                      <h2 className="mt-3 font-serif text-2xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
+                        {article.title}
+                      </h2>
+                      <p className="mt-3 text-sm leading-relaxed font-light text-[#EEE9DC]/68">
+                        {article.excerpt}
+                      </p>
                     </div>
-                    <h3 className="mt-3 font-serif text-2xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
-                      {article.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed font-light text-[#EEE9DC]/68">
-                      {article.excerpt}
-                    </p>
+                    <div className="mt-6 flex items-center justify-between border-t border-[#C5A05B]/10 pt-4 text-[11px] tracking-[0.16em] uppercase">
+                      <span className="text-[#EEE9DC]/45">{article.dateLabel}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[#C5A05B]">
+                        Read More{' '}
+                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#C5A05B]/10 pt-4 text-[11px] tracking-[0.16em] uppercase">
-                    <span className="text-[#EEE9DC]/45">{article.dateLabel}</span>
-                    <span className="inline-flex items-center gap-1.5 text-[#C5A05B]">
-                      Read <ArrowRight className="h-3 w-3" />
-                    </span>
-                  </div>
-                </div>
-              </button>
-            </article>
-          ))}
+                </a>
+              </article>
+            );
+          })}
         </div>
       </div>
     </div>

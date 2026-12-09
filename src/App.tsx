@@ -9,6 +9,7 @@ import {
 } from './data/siteConfig';
 import { getProductBySlug } from './data/products';
 import { getArticleBySlug } from './data/journal';
+import { routeToPath } from './utils/routes';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AgeGateModal } from './components/AgeGateModal';
@@ -57,29 +58,6 @@ function parsePathToRoute(pathname: string): PageRoute {
     }
   }
   return { page: 'home' };
-}
-
-function routeToPath(route: PageRoute): string {
-  switch (route.page) {
-    case 'home':
-      return '/';
-    case 'house':
-      return '/house';
-    case 'collection':
-      return '/collection';
-    case 'product':
-      return `/collection/${route.slug}`;
-    case 'craftsmanship':
-      return '/craftsmanship';
-    case 'journal':
-      return '/journal';
-    case 'article':
-      return `/journal/${route.slug}`;
-    case 'contact':
-      return '/contact';
-    case 'legal':
-      return `/legal/${route.doc}`;
-  }
 }
 
 function getSeoForRoute(route: PageRoute): { title: string; description: string } {
@@ -131,8 +109,8 @@ function getSeoForRoute(route: PageRoute): { title: string; description: string 
       const article = getArticleBySlug(route.slug);
       if (article) {
         return {
-          title: `${article.title} | VARELION Journal`,
-          description: article.excerpt,
+          title: article.seoTitle,
+          description: article.seoDescription,
         };
       }
       return {
@@ -213,6 +191,7 @@ export default function App() {
     };
 
     setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:type"]', route.page === 'article' ? 'article' : 'website');
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[name="twitter:title"]', title);
