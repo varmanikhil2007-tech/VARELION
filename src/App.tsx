@@ -16,7 +16,11 @@ import {
   PRODUCT_SEO_KEYWORDS,
   SITE_PRIMARY_KEYWORDS,
 } from './data/seoKeywords';
-import { routeToPath } from './utils/routes';
+import {
+  buildCanonicalUrl,
+  resolveCanonicalPath,
+  routeToPath,
+} from './utils/routes';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AgeGateModal } from './components/AgeGateModal';
@@ -37,7 +41,7 @@ interface StoredVerification {
 }
 
 function parsePathToRoute(pathname: string): PageRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const clean = resolveCanonicalPath(pathname);
   if (clean === '/') return { page: 'home' };
   if (clean === '/house') return { page: 'house' };
   if (clean === '/collection') return { page: 'collection' };
@@ -92,7 +96,7 @@ function getSeoForRoute(route: PageRoute): {
         const kw = PRODUCT_SEO_KEYWORDS[product.slug];
         return {
           title: product.seoTitle,
-          description: `${product.name} (${product.edition}) — ${product.seoHeadlineDescriptor}. ${product.shortDescription}`,
+          description: product.seoDescription,
           keywords: kw
             ? [kw.primaryKeyword, ...kw.secondaryKeywords]
             : [...SITE_PRIMARY_KEYWORDS, product.name],
@@ -131,8 +135,8 @@ function getSeoForRoute(route: PageRoute): {
     case 'legal': {
       const doc = LEGAL_DOCUMENTS[route.doc];
       return {
-        title: `${doc.title} — VARELION`,
-        description: doc.subtitle,
+        title: doc.seoTitle,
+        description: doc.seoDescription,
         keywords: LEGAL_SEO_KEYWORDS[route.doc],
       };
     }
@@ -185,8 +189,14 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Sync dynamic SEO title, description, keywords, OpenGraph, and Product JSON-LD
+  // Enforce canonical URL path (redirects legacy slugs, aliases, uppercase, or trailing slashes)
+  // and sync dynamic SEO title, description, keywords, robots, OpenGraph, and Product JSON-LD
   useEffect(() => {
+    const canonicalPath = routeToPath(route);
+    if (window.location.pathname !== canonicalPath) {
+      window.history.replaceState(null, '', `${canonicalPath}${window.location.hash}`);
+    }
+
     const { title, description, keywords } = getSeoForRoute(route);
     document.title = title;
 
@@ -202,13 +212,14 @@ export default function App() {
 
     setMeta('meta[name="description"]', description, ['name', 'description']);
     setMeta('meta[name="keywords"]', keywords.join(', '), ['name', 'keywords']);
+    setMeta('meta[name="robots"]', 'index, follow', ['name', 'robots']);
     setMeta('meta[property="og:type"]', route.page === 'article' ? 'article' : 'website');
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalUrl = buildCanonicalUrl(route, window.location.origin);
     setMeta('meta[property="og:url"]', canonicalUrl, ['property', 'og:url']);
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');

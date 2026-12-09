@@ -14,27 +14,27 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/collection/varelion-vodka-crystal-edition</loc>
+    <loc>https://varelion.vercel.app/collection/vodka-crystal-edition</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/collection/varelion-whisky-royal-reserve</loc>
+    <loc>https://varelion.vercel.app/collection/whisky-royal-reserve</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/collection/varelion-rum-imperial-reserve</loc>
+    <loc>https://varelion.vercel.app/collection/rum-imperial-reserve</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/collection/varelion-gin-botanical-edition</loc>
+    <loc>https://varelion.vercel.app/collection/gin-botanical-edition</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/collection/varelion-brandy-sovereign-edition</loc>
+    <loc>https://varelion.vercel.app/collection/brandy-sovereign-edition</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/collection/varelion-agave-obsidian-edition</loc>
+    <loc>https://varelion.vercel.app/collection/agave-obsidian-edition</loc>
     <priority>0.8</priority>
   </url>
   <url>
@@ -46,27 +46,43 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/journal/the-art-of-luxury-spirits-craftsmanship-and-quality</loc>
+    <loc>https://varelion.vercel.app/journal/luxury-spirits-craftsmanship-quality</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/journal/vodka-whisky-rum-and-gin-four-major-spirits-categories</loc>
+    <loc>https://varelion.vercel.app/journal/vodka-whisky-rum-gin-guide</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/journal/what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship</loc>
+    <loc>https://varelion.vercel.app/journal/premium-spirits-brand-packaging</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/journal/introducing-the-house-of-varelion</loc>
+    <loc>https://varelion.vercel.app/journal/house-of-varelion</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://varelion.vercel.app/journal/anatomy-of-the-varelion-crest</loc>
+    <loc>https://varelion.vercel.app/journal/varelion-crest-design</loc>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varelion.vercel.app/contact</loc>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varelion.vercel.app/legal/privacy</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://varelion.vercel.app/legal/terms</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://varelion.vercel.app/legal/cookies</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://varelion.vercel.app/legal/responsible-drinking</loc>
+    <priority>0.5</priority>
   </url>
 </urlset>

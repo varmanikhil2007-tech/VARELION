@@ -54,11 +54,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // ARTICLE 1 — THE ART OF LUXURY SPIRITS: CRAFTSMANSHIP AND QUALITY (~1,220 words)
   // =========================================================================
   {
-    slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
+    slug: 'luxury-spirits-craftsmanship-quality',
     title: 'The Art of Luxury Spirits Craftsmanship and Quality',
-    seoTitle: 'Luxury Spirits Craftsmanship & Quality Guide | VARELION',
+    seoTitle: 'The Art of Luxury Spirits Craftsmanship & Quality | VARELION',
     seoDescription:
-      'Discover what makes a luxury spirit high quality—exploring luxury spirits craftsmanship from agricultural raw materials and distillation cuts to maturation and sensory balance.',
+      'Learn what defines luxury spirits craftsmanship and quality—from agricultural raw materials and distillation heart cuts to oak maturation and glass balance.',
     category: 'Spirits Education',
     dateLabel: 'Spirits Education · Feature Essay',
     readTime: '7 min read',
@@ -214,7 +214,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
               label: 'Vodka, Whisky, Rum and Gin',
               route: {
                 page: 'article',
-                slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
+                slug: 'vodka-whisky-rum-gin-guide',
               },
             },
             ', or examine how vessel engineering shapes luxury perception in ',
@@ -222,7 +222,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
               label: 'What Defines a Premium Spirits Brand?',
               route: {
                 page: 'article',
-                slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+                slug: 'premium-spirits-brand-packaging',
               },
             },
             '. Above all, true appreciation is inseparable from moderation—savouring less, more attentively, and always responsibly.',
@@ -255,11 +255,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // ARTICLE 2 — VODKA, WHISKY, RUM AND GIN: FOUR MAJOR CATEGORIES (~1,340 words)
   // =========================================================================
   {
-    slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
+    slug: 'vodka-whisky-rum-gin-guide',
     title: 'Vodka, Whisky, Rum and Gin Differences: The Four Major Spirits Categories',
-    seoTitle: 'Vodka, Whisky, Rum & Gin Differences Explained | VARELION',
+    seoTitle: 'Vodka, Whisky, Rum & Gin: Four Spirits Explained | VARELION',
     seoDescription:
-      'Understand vodka, whisky, rum and gin differences with the four types of base spirits explained—covering raw materials, distillation methods, oak maturation, and service.',
+      'Compare vodka, whisky, rum, and gin in our complete spirits guide covering raw ingredients, pot and column distillation, oak maturation, and serving ritual.',
     category: 'Spirits Education',
     dateLabel: 'Spirits Education · Category Guide',
     readTime: '7 min read',
@@ -316,7 +316,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                 'Filtration—commonly through activated carbon, quartz, or fine cellulose media—polishes rough edges while retaining desirable mouthfeel. Over-filtration, however, can strip a spirit of life altogether, leaving it thin and austere. In luxury presentation, vodka celebrates optical purity and architectural minimalism—values reflected visually in ',
                 {
                   label: 'VARELION Vodka — The Crystal Edition',
-                  route: { page: 'product', slug: 'varelion-vodka-crystal-edition' },
+                  route: { page: 'product', slug: 'vodka-crystal-edition' },
                 },
                 ', whose heavy sculpted clear glass base and matte obsidian label express precision without excess.',
               ],
@@ -348,7 +348,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                 'As seasons warm and cool, spirit expands into oak staves and retreats, drawing out vanillins, caramelized wood sugars, spice, and colour while slowly softening alcohol intensity. That quiet complexity is why whisky invites unhurried contemplation—mirroring the commanding square-shouldered silhouette and deep amber framing of ',
                 {
                   label: 'VARELION Whisky — The Royal Reserve',
-                  route: { page: 'product', slug: 'varelion-whisky-royal-reserve' },
+                  route: { page: 'product', slug: 'whisky-royal-reserve' },
                 },
                 '.',
               ],
@@ -380,7 +380,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                 'Pot-still rums often showcase dense, aromatic esters and generous body, whereas column-still traditions favour sleeker, lifted elegance. Furthermore, because much rum matures in warm tropical climates, oak extraction occurs rapidly and evaporation rates are high—producing concentrated, expressive character in comparatively fewer years than cool-climate spirits. This warmth and sculptural presence inspire the fluted mahogany aesthetic of ',
                 {
                   label: 'VARELION Rum — The Imperial Reserve',
-                  route: { page: 'product', slug: 'varelion-rum-imperial-reserve' },
+                  route: { page: 'product', slug: 'rum-imperial-reserve' },
                 },
                 '.',
               ],
@@ -412,7 +412,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                 'Distillers extract botanical oils through two primary methods: steeping botanicals directly in neutral spirit inside the still pot (maceration) for bold, grounded depth, or suspending botanicals in a basket above the boiling liquid so ascending alcohol vapour gently lifts delicate essential oils (vapour infusion). Protecting those volatile botanical aromatics from harsh light is one reason tinted vessels—such as the deep emerald-green glass of ',
                 {
                   label: 'VARELION Gin — The Botanical Edition',
-                  route: { page: 'product', slug: 'varelion-gin-botanical-edition' },
+                  route: { page: 'product', slug: 'gin-botanical-edition' },
                 },
                 '—combine functional preservation with visual refinement.',
               ],
@@ -439,7 +439,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
               label: 'The Art of Luxury Spirits: Craftsmanship and Quality',
               route: {
                 page: 'article',
-                slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
+                slug: 'luxury-spirits-craftsmanship-quality',
               },
             },
             ', or discover how bottle design and visual restraint shape iconic spirits houses in ',
@@ -447,7 +447,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
               label: 'What Defines a Premium Spirits Brand?',
               route: {
                 page: 'article',
-                slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+                slug: 'premium-spirits-brand-packaging',
               },
             },
             '. Enjoy every category thoughtfully and in moderation.',
@@ -480,11 +480,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // ARTICLE 3 — WHAT DEFINES A PREMIUM SPIRITS BRAND? (~1,240 words)
   // =========================================================================
   {
-    slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+    slug: 'premium-spirits-brand-packaging',
     title: 'What Defines a Premium Spirits Brand? Luxury Spirits Packaging Design, Identity and Craftsmanship',
-    seoTitle: 'Luxury Spirits Packaging Design & Premium Brand Identity | VARELION',
+    seoTitle: 'What Defines a Premium Spirits Brand & Packaging? | VARELION',
     seoDescription:
-      'Explore what defines a premium spirits brand through luxury spirits packaging design, architectural glass and ceramic vessels, visual restraint, and verified craftsmanship.',
+      'Explore what defines a premium spirits brand through luxury packaging design, heavy glass versus ceramic vessels, typographic restraint, and true governance.',
     category: 'Design Inspiration',
     dateLabel: 'Design & Identity · Feature Essay',
     readTime: '7 min read',
@@ -524,7 +524,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                 'Material selection reflects both aesthetic intent and functional stewardship. Extra-flint crystal-clear glass eliminates green iron cast so pure spirits and luminous amber hues appear crisp and true—exemplified by architectural silhouettes such as ',
                 {
                   label: 'The Crystal Edition Vodka',
-                  route: { page: 'product', slug: 'varelion-vodka-crystal-edition' },
+                  route: { page: 'product', slug: 'vodka-crystal-edition' },
                 },
                 ' and faceted reserve crystal decanters. Deeply pigmented emerald glass introduces botanical dignity while softening ultraviolet light exposure, whereas opaque matte ceramic vessels provide total light protection alongside a velvety, sculptural touch rarely found on standard shelves.',
               ],
@@ -638,7 +638,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                   label: 'luxury spirits craftsmanship',
                   route: {
                     page: 'article',
-                    slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
+                    slug: 'luxury-spirits-craftsmanship-quality',
                   },
                 },
                 ' and ',
@@ -646,7 +646,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
                   label: 'the four major spirits categories',
                   route: {
                     page: 'article',
-                    slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
+                    slug: 'vodka-whisky-rum-gin-guide',
                   },
                 },
                 ', coherence is what transforms individual products into a recognizable house. Trade, media, and partnership enquiries can always connect directly via our ',
@@ -683,11 +683,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // EXISTING HOUSE DISPATCHES (preserved cleanly so no existing URLs break)
   // =========================================================================
   {
-    slug: 'introducing-the-house-of-varelion',
+    slug: 'house-of-varelion',
     title: 'Introducing The House of VARELION: The Art of Distinction',
-    seoTitle: 'Introducing The House of VARELION | VARELION Journal',
+    seoTitle: 'Introducing The House of VARELION | Brand Dispatch',
     seoDescription:
-      'An introduction to the architectural discipline, visual codes, and long-term vision shaping VARELION as an international luxury spirits house.',
+      'Read an introduction to The House of VARELION, exploring our architectural restraint, cohesive visual codes, and long-term vision across six spirit editions.',
     category: 'Brand Announcements',
     dateLabel: 'House Dispatch · Editorial Draft',
     readTime: '4 min read',
@@ -737,11 +737,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     ],
   },
   {
-    slug: 'anatomy-of-the-varelion-crest',
+    slug: 'varelion-crest-design',
     title: 'Anatomy of the Heraldic Shield & Interlocking V Monogram',
-    seoTitle: 'Anatomy of the VARELION Crest | VARELION Journal',
+    seoTitle: 'Anatomy of the VARELION Heraldic Crest | Design Note',
     seoDescription:
-      'A closer look at the geometric balance behind the VARELION heraldic shield and original interlocking V monogram.',
+      'Discover the geometric discipline behind the VARELION heraldic shield and original interlocking V monogram crafted for crisp clarity across glass and metal.',
     category: 'Behind the House',
     dateLabel: 'Identity Study · Editorial Draft',
     readTime: '3 min read',
@@ -789,7 +789,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         description: 'Read our long-form guide to spirits identity and packaging.',
         route: {
           page: 'article',
-          slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
+          slug: 'premium-spirits-brand-packaging',
         },
       },
     ],

@@ -13,6 +13,7 @@ export interface ProductExpression {
   name: string;
   edition: string;
   seoTitle: string;
+  seoDescription: string;
   seoHeadlineDescriptor: string;
   category: ProductCategory;
   collectionTier: 'Core Four' | 'House Reserve';
@@ -40,11 +41,13 @@ export interface ProductExpression {
 export const PRODUCTS: ProductExpression[] = [
   {
     id: 'vodka',
-    slug: 'varelion-vodka-crystal-edition',
+    slug: 'vodka-crystal-edition',
     indexNumber: '01',
     name: 'VARELION Vodka',
     edition: 'The Crystal Edition',
-    seoTitle: 'VARELION Vodka — Architectural Luxury Vodka Bottle Design | The Crystal Edition',
+    seoTitle: 'VARELION Vodka | The Crystal Edition Luxury Bottle',
+    seoDescription:
+      'Discover VARELION Vodka The Crystal Edition—an architectural luxury vodka presented in extra-flint clear glass with a matte obsidian label and gold crest.',
     seoHeadlineDescriptor: 'Architectural Luxury Vodka Bottle Design',
     category: 'Vodka',
     collectionTier: 'Core Four',
@@ -83,11 +86,13 @@ export const PRODUCTS: ProductExpression[] = [
   },
   {
     id: 'whisky',
-    slug: 'varelion-whisky-royal-reserve',
+    slug: 'whisky-royal-reserve',
     indexNumber: '02',
     name: 'VARELION Whisky',
     edition: 'The Royal Reserve',
-    seoTitle: 'VARELION Whisky — Square-Shouldered Luxury Whisky Decanter | The Royal Reserve',
+    seoTitle: 'VARELION Whisky | The Royal Reserve Luxury Decanter',
+    seoDescription:
+      'Explore VARELION Whisky The Royal Reserve—a square-shouldered crystal decanter framing rich amber spirit with an embossed heraldic crest and metal stopper.',
     seoHeadlineDescriptor: 'Square-Shouldered Luxury Whisky Decanter',
     category: 'Whisky',
     collectionTier: 'Core Four',
@@ -126,11 +131,13 @@ export const PRODUCTS: ProductExpression[] = [
   },
   {
     id: 'rum',
-    slug: 'varelion-rum-imperial-reserve',
+    slug: 'rum-imperial-reserve',
     indexNumber: '03',
     name: 'VARELION Rum',
     edition: 'The Imperial Reserve',
-    seoTitle: 'VARELION Rum — Sculpted Glass Luxury Reserve Rum Bottle | The Imperial Reserve',
+    seoTitle: 'VARELION Rum | The Imperial Reserve Sculpted Bottle',
+    seoDescription:
+      'Discover VARELION Rum The Imperial Reserve—sculpted fluted glass showcasing mahogany-amber spirit, finished with muted bronze metalwork and a V medallion.',
     seoHeadlineDescriptor: 'Sculpted Glass Luxury Reserve Rum Bottle',
     category: 'Rum',
     collectionTier: 'Core Four',
@@ -169,11 +176,13 @@ export const PRODUCTS: ProductExpression[] = [
   },
   {
     id: 'gin',
-    slug: 'varelion-gin-botanical-edition',
+    slug: 'gin-botanical-edition',
     indexNumber: '04',
     name: 'VARELION Gin',
     edition: 'The Botanical Edition',
-    seoTitle: 'VARELION Gin — Emerald Glass Botanical Luxury Gin | The Botanical Edition',
+    seoTitle: 'VARELION Gin | The Botanical Edition Emerald Bottle',
+    seoDescription:
+      'Explore VARELION Gin The Botanical Edition—deep emerald faceted glass etched with antique-gold botanical linework and a slender vertical matte obsidian label.',
     seoHeadlineDescriptor: 'Emerald Glass Botanical Luxury Gin',
     category: 'Gin',
     collectionTier: 'Core Four',
@@ -212,11 +221,13 @@ export const PRODUCTS: ProductExpression[] = [
   },
   {
     id: 'brandy',
-    slug: 'varelion-brandy-sovereign-edition',
+    slug: 'brandy-sovereign-edition',
     indexNumber: '05',
     name: 'VARELION Brandy',
     edition: 'The Sovereign Edition',
-    seoTitle: 'VARELION Brandy — Faceted Crystal Luxury Brandy Decanter | The Sovereign Edition',
+    seoTitle: 'VARELION Brandy | The Sovereign Edition Decanter',
+    seoDescription:
+      'Discover VARELION Brandy The Sovereign Edition—a House Reserve faceted crystal decanter crowned with an obsidian collar and antique-gold crest medallion.',
     seoHeadlineDescriptor: 'Faceted Crystal Luxury Brandy Decanter',
     category: 'House Reserve',
     collectionTier: 'House Reserve',
@@ -255,11 +266,13 @@ export const PRODUCTS: ProductExpression[] = [
   },
   {
     id: 'agave',
-    slug: 'varelion-agave-obsidian-edition',
+    slug: 'agave-obsidian-edition',
     indexNumber: '06',
     name: 'VARELION Agave Spirit',
     edition: 'The Obsidian Edition',
-    seoTitle: 'VARELION Agave Spirit — Matte Obsidian Ceramic Bottle | The Obsidian Edition',
+    seoTitle: 'VARELION Agave Spirit | The Obsidian Ceramic Vessel',
+    seoDescription:
+      'Explore VARELION Agave Spirit The Obsidian Edition—a matte fluted black ceramic House Reserve bottle finished with champagne-gold inlays and bronze stopper.',
     seoHeadlineDescriptor: 'Matte Obsidian Ceramic Agave Vessel',
     category: 'House Reserve',
     collectionTier: 'House Reserve',

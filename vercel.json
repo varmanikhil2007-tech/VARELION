@@ -4,6 +4,115 @@
   "installCommand": "npm install --legacy-peer-deps",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/house", "permanent": true },
+    { "source": "/about-us", "destination": "/house", "permanent": true },
+    { "source": "/the-house", "destination": "/house", "permanent": true },
+    { "source": "/products", "destination": "/collection", "permanent": true },
+    { "source": "/spirits", "destination": "/collection", "permanent": true },
+    { "source": "/blog", "destination": "/journal", "permanent": true },
+    {
+      "source": "/collection/varelion-vodka-crystal-edition",
+      "destination": "/collection/vodka-crystal-edition",
+      "permanent": true
+    },
+    {
+      "source": "/collection/varelion-whisky-royal-reserve",
+      "destination": "/collection/whisky-royal-reserve",
+      "permanent": true
+    },
+    {
+      "source": "/collection/varelion-rum-imperial-reserve",
+      "destination": "/collection/rum-imperial-reserve",
+      "permanent": true
+    },
+    {
+      "source": "/collection/varelion-gin-botanical-edition",
+      "destination": "/collection/gin-botanical-edition",
+      "permanent": true
+    },
+    {
+      "source": "/collection/varelion-brandy-sovereign-edition",
+      "destination": "/collection/brandy-sovereign-edition",
+      "permanent": true
+    },
+    {
+      "source": "/collection/varelion-agave-obsidian-edition",
+      "destination": "/collection/agave-obsidian-edition",
+      "permanent": true
+    },
+    { "source": "/vodka", "destination": "/collection/vodka-crystal-edition", "permanent": true },
+    {
+      "source": "/collection/vodka",
+      "destination": "/collection/vodka-crystal-edition",
+      "permanent": true
+    },
+    { "source": "/whisky", "destination": "/collection/whisky-royal-reserve", "permanent": true },
+    {
+      "source": "/collection/whisky",
+      "destination": "/collection/whisky-royal-reserve",
+      "permanent": true
+    },
+    { "source": "/rum", "destination": "/collection/rum-imperial-reserve", "permanent": true },
+    {
+      "source": "/collection/rum",
+      "destination": "/collection/rum-imperial-reserve",
+      "permanent": true
+    },
+    { "source": "/gin", "destination": "/collection/gin-botanical-edition", "permanent": true },
+    {
+      "source": "/collection/gin",
+      "destination": "/collection/gin-botanical-edition",
+      "permanent": true
+    },
+    {
+      "source": "/brandy",
+      "destination": "/collection/brandy-sovereign-edition",
+      "permanent": true
+    },
+    {
+      "source": "/collection/brandy",
+      "destination": "/collection/brandy-sovereign-edition",
+      "permanent": true
+    },
+    {
+      "source": "/agave",
+      "destination": "/collection/agave-obsidian-edition",
+      "permanent": true
+    },
+    {
+      "source": "/collection/agave",
+      "destination": "/collection/agave-obsidian-edition",
+      "permanent": true
+    },
+    {
+      "source": "/journal/the-art-of-luxury-spirits-craftsmanship-and-quality",
+      "destination": "/journal/luxury-spirits-craftsmanship-quality",
+      "permanent": true
+    },
+    {
+      "source": "/journal/vodka-whisky-rum-and-gin-four-major-spirits-categories",
+      "destination": "/journal/vodka-whisky-rum-gin-guide",
+      "permanent": true
+    },
+    {
+      "source": "/journal/what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship",
+      "destination": "/journal/premium-spirits-brand-packaging",
+      "permanent": true
+    },
+    {
+      "source": "/journal/introducing-the-house-of-varelion",
+      "destination": "/journal/house-of-varelion",
+      "permanent": true
+    },
+    {
+      "source": "/journal/anatomy-of-the-varelion-crest",
+      "destination": "/journal/varelion-crest-design",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api|assets|src|robots|sitemap).*)",

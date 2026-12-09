@@ -117,9 +117,81 @@ async function persistEnquiryRecord(record: ValidatedEnquiry): Promise<void> {
   await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
 }
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/home': '/',
+  '/index.html': '/',
+  '/about': '/house',
+  '/about-us': '/house',
+  '/the-house': '/house',
+  '/products': '/collection',
+  '/spirits': '/collection',
+  '/blog': '/journal',
+  '/collection/varelion-vodka-crystal-edition': '/collection/vodka-crystal-edition',
+  '/collection/varelion-whisky-royal-reserve': '/collection/whisky-royal-reserve',
+  '/collection/varelion-rum-imperial-reserve': '/collection/rum-imperial-reserve',
+  '/collection/varelion-gin-botanical-edition': '/collection/gin-botanical-edition',
+  '/collection/varelion-brandy-sovereign-edition': '/collection/brandy-sovereign-edition',
+  '/collection/varelion-agave-obsidian-edition': '/collection/agave-obsidian-edition',
+  '/vodka': '/collection/vodka-crystal-edition',
+  '/collection/vodka': '/collection/vodka-crystal-edition',
+  '/whisky': '/collection/whisky-royal-reserve',
+  '/collection/whisky': '/collection/whisky-royal-reserve',
+  '/rum': '/collection/rum-imperial-reserve',
+  '/collection/rum': '/collection/rum-imperial-reserve',
+  '/gin': '/collection/gin-botanical-edition',
+  '/collection/gin': '/collection/gin-botanical-edition',
+  '/brandy': '/collection/brandy-sovereign-edition',
+  '/collection/brandy': '/collection/brandy-sovereign-edition',
+  '/agave': '/collection/agave-obsidian-edition',
+  '/collection/agave': '/collection/agave-obsidian-edition',
+  '/journal/the-art-of-luxury-spirits-craftsmanship-and-quality':
+    '/journal/luxury-spirits-craftsmanship-quality',
+  '/journal/vodka-whisky-rum-and-gin-four-major-spirits-categories':
+    '/journal/vodka-whisky-rum-gin-guide',
+  '/journal/what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship':
+    '/journal/premium-spirits-brand-packaging',
+  '/journal/introducing-the-house-of-varelion': '/journal/house-of-varelion',
+  '/journal/anatomy-of-the-varelion-crest': '/journal/varelion-crest-design',
+};
+
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '16kb' }));
+
+// Permanent 301 canonicalization for HTML page routes (strips trailing slashes, enforces lowercase, redirects legacy slugs)
+app.use((req: Request, res: Response, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    next();
+    return;
+  }
+  const reqPath = req.path;
+  if (
+    reqPath.startsWith('/api/') ||
+    reqPath.startsWith('/assets/') ||
+    reqPath.startsWith('/src/') ||
+    reqPath.startsWith('/@') ||
+    reqPath.startsWith('/node_modules/') ||
+    /\.[a-z0-9]+$/i.test(reqPath)
+  ) {
+    if (reqPath.toLowerCase() === '/index.html') {
+      res.redirect(301, '/');
+      return;
+    }
+    next();
+    return;
+  }
+
+  const normalized =
+    reqPath.length > 1
+      ? reqPath.toLowerCase().replace(/\/{2,}/g, '/').replace(/\/+$/, '')
+      : '/';
+  const target = LEGACY_REDIRECTS[normalized] ?? normalized;
+  if (target !== reqPath) {
+    res.redirect(301, target);
+    return;
+  }
+  next();
+});
 
 // Health endpoint
 app.get('/api/health', (_req: Request, res: Response) => {

@@ -136,6 +136,8 @@ export const JURISDICTIONS: JurisdictionConfig[] = [
 export interface LegalDocument {
   id: LegalDocId;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   subtitle: string;
   lastUpdated: string;
   sections: { heading: string; body: string }[];
@@ -145,6 +147,9 @@ export const LEGAL_DOCUMENTS: Record<LegalDocId, LegalDocument> = {
   privacy: {
     id: 'privacy',
     title: 'Privacy Policy',
+    seoTitle: 'Privacy Policy | The House of VARELION',
+    seoDescription:
+      'Read the VARELION Privacy Policy detailing enquiry data stewardship, local age-gate storage preferences, data retention standards, and your privacy rights.',
     subtitle: 'Data Stewardship & Confidentiality — Template Pending Corporate Legal Review',
     lastUpdated: 'Editable Legal Placeholder — Subject to Counsel Sign-Off',
     sections: [
@@ -169,6 +174,9 @@ export const LEGAL_DOCUMENTS: Record<LegalDocId, LegalDocument> = {
   terms: {
     id: 'terms',
     title: 'Terms and Conditions',
+    seoTitle: 'Terms and Conditions | The House of VARELION',
+    seoDescription:
+      'Review The House of VARELION Terms and Conditions covering legal drinking age access, intellectual property protections, and brand showcase disclosures.',
     subtitle: 'Access Conditions, Intellectual Property & Jurisdictional Compliance',
     lastUpdated: 'Editable Legal Placeholder — Subject to Counsel Sign-Off',
     sections: [
@@ -193,6 +201,9 @@ export const LEGAL_DOCUMENTS: Record<LegalDocId, LegalDocument> = {
   cookies: {
     id: 'cookies',
     title: 'Cookie Policy',
+    seoTitle: 'Cookie Policy | The House of VARELION',
+    seoDescription:
+      'Learn how The House of VARELION uses essential browser storage solely for jurisdiction and legal drinking age verification without advertising trackers.',
     subtitle: 'Essential Browser Storage & Preference Controls',
     lastUpdated: 'Editable Legal Placeholder — Subject to Counsel Sign-Off',
     sections: [
@@ -213,6 +224,9 @@ export const LEGAL_DOCUMENTS: Record<LegalDocId, LegalDocument> = {
   'responsible-drinking': {
     id: 'responsible-drinking',
     title: 'Responsible Drinking',
+    seoTitle: 'Responsible Drinking Charter | The House of VARELION',
+    seoDescription:
+      'Read the VARELION Responsible Drinking Charter outlining our commitment to legal drinking age verification, moderation, adult choice, and independent support.',
     subtitle: 'Our Commitment to Adult Choice, Moderation & Standards',
     lastUpdated: 'Permanent House Charter',
     sections: [
