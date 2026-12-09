@@ -1,4 +1,4 @@
-export function GET(): Response {
+export function GET() {
   return new Response(
     JSON.stringify({ status: 'ok', service: 'varelion-house' }),
     {

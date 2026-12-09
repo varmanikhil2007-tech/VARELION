@@ -11,9 +11,9 @@ const ALLOWED_ENQUIRY_TYPES = new Set([
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_BODY_BYTES = 16 * 1024;
 
-function parseSafeWebhookUrl(rawUrl: string | undefined): URL | null {
+function parseSafeWebhookUrl(rawUrl) {
   if (!rawUrl || !rawUrl.trim()) return null;
-  let parsed: URL;
+  let parsed;
   try {
     parsed = new URL(rawUrl.trim());
   } catch {
@@ -40,20 +40,20 @@ function parseSafeWebhookUrl(rawUrl: string | undefined): URL | null {
   return parsed;
 }
 
-function jsonResponse(data: unknown, status = 200): Response {
+function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 }
 
-export async function POST(request: Request): Promise<Response> {
+export async function POST(request) {
   const contentLength = Number(request.headers.get('content-length') || '0');
   if (contentLength > MAX_BODY_BYTES) {
     return jsonResponse({ error: 'Request payload is too large.' }, 413);
   }
 
-  let body: Record<string, unknown>;
+  let body;
   try {
     const text = await request.text();
     if (text.length > MAX_BODY_BYTES) {
@@ -63,7 +63,7 @@ export async function POST(request: Request): Promise<Response> {
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return jsonResponse({ error: 'Invalid request format.' }, 400);
     }
-    body = parsed as Record<string, unknown>;
+    body = parsed;
   } catch {
     return jsonResponse({ error: 'Invalid JSON request body.' }, 400);
   }
@@ -82,7 +82,7 @@ export async function POST(request: Request): Promise<Response> {
     typeof body.enquiryType === 'string' ? body.enquiryType.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
-  const fieldErrors: Record<string, string> = {};
+  const fieldErrors = {};
 
   if (fullName.length < 2 || fullName.length > 120) {
     fieldErrors.fullName = 'Full name must be between 2 and 120 characters.';
