@@ -1,0 +1,6 @@
+{
+  "name": "VARELION — The House of VARELION",
+  "description": "VARELION is an international luxury spirits house defined by character, architectural bottle design, and the art of distinction across Vodka, Whisky, Rum, Gin, and House Reserve editions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

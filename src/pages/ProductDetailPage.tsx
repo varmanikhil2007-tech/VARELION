@@ -1,0 +1,253 @@
+import { motion } from 'motion/react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { PRODUCTS, getProductBySlug } from '../data/products';
+import type { JurisdictionConfig, PageRoute } from '../data/siteConfig';
+import { BottleVisual } from '../components/BottleVisual';
+
+interface ProductDetailPageProps {
+  slug: string;
+  jurisdiction: JurisdictionConfig;
+  onNavigate: (route: PageRoute) => void;
+}
+
+export function ProductDetailPage({
+  slug,
+  jurisdiction,
+  onNavigate,
+}: ProductDetailPageProps) {
+  const product = getProductBySlug(slug) ?? PRODUCTS[0];
+  const currentIndex = PRODUCTS.findIndex((p) => p.slug === product.slug);
+  const prevProduct = PRODUCTS[(currentIndex - 1 + PRODUCTS.length) % PRODUCTS.length];
+  const nextProduct = PRODUCTS[(currentIndex + 1) % PRODUCTS.length];
+
+  return (
+    <div className="bg-[#080808] pt-24 pb-24 text-[#EEE9DC] lg:pt-32">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        {/* Back Navigation */}
+        <div className="border-b border-[#C5A05B]/15 pb-6">
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'collection' })}
+            className="group inline-flex cursor-pointer items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+            <span>Back to The Collection</span>
+          </button>
+        </div>
+
+        {/* Main Product Split */}
+        <motion.div
+          key={product.slug}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
+        >
+          {/* Left Sticky Photography Column */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="border border-[#C5A05B]/20 bg-[#111111] p-4">
+              <BottleVisual
+                src={product.image}
+                alt={product.imageAlt}
+                title={product.name}
+                edition={product.edition}
+                aspectClass="aspect-[3/4]"
+                priority
+              />
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-[#EEE9DC]/50">
+              Illustrative studio packaging direction for {product.name} ({product.edition}).
+              Final statutory label text, volumetric markings, and ABV statements remain
+              subject to official House production release.
+            </p>
+          </div>
+
+          {/* Right Contiguous Product Dossier */}
+          <div className="lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-[0.22em] text-[#C5A05B] uppercase">
+              <span className="tabular-nums">Edition {product.indexNumber}</span>
+              <span aria-hidden="true" className="text-[#80633C]">
+                ·
+              </span>
+              <span>{product.category}</span>
+              <span aria-hidden="true" className="text-[#80633C]">
+                ·
+              </span>
+              <span className="text-[#EEE9DC]/60">{product.collectionTier}</span>
+            </div>
+
+            <h1 className="mt-4 font-serif text-4xl font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl">
+              {product.name}
+            </h1>
+            <p className="mt-2 font-serif text-2xl italic tracking-[0.05em] text-[#C5A05B]">
+              {product.edition}
+            </p>
+
+            <p className="mt-6 text-base leading-relaxed font-light text-[#EEE9DC]/82">
+              {product.shortDescription}
+            </p>
+            <p className="mt-4 text-sm leading-relaxed font-light text-[#EEE9DC]/68 sm:text-base">
+              {product.editorialNarrative}
+            </p>
+
+            {/* Personality & Trade CTA */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#C5A05B]/15 py-5">
+              <div>
+                <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+                  Character
+                </p>
+                <p className="mt-1 font-serif text-lg text-[#EEE9DC]">
+                  {product.personality}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'contact' })}
+                className="cursor-pointer border border-[#C5A05B] px-5 py-2.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
+              >
+                Trade & Distribution Enquiry
+              </button>
+            </div>
+
+            {/* Verified Product Specifications Table (Editable Placeholders Clearly Marked) */}
+            <section className="mt-12" aria-labelledby="specs-heading">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <h2
+                  id="specs-heading"
+                  className="font-serif text-2xl font-normal tracking-[0.03em] text-[#EEE9DC]"
+                >
+                  Verified Product Specifications
+                </h2>
+                <span className="text-[11px] tracking-[0.16em] text-[#80633C] uppercase">
+                  Editable Pre-Release Sheet
+                </span>
+              </div>
+
+              <div className="mt-5 divide-y divide-[#C5A05B]/15 border-y border-[#C5A05B]/20">
+                {product.specifications.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-6"
+                  >
+                    <dt className="text-xs tracking-[0.14em] text-[#EEE9DC]/60 uppercase sm:col-span-5">
+                      {spec.label}
+                    </dt>
+                    <dd
+                      className={`text-sm tabular-nums sm:col-span-7 ${
+                        spec.isPlaceholder
+                          ? 'font-light italic text-[#C5A05B]/80'
+                          : 'font-normal text-[#EEE9DC]'
+                      }`}
+                    >
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Packaging Details */}
+            <section className="mt-12" aria-labelledby="packaging-heading">
+              <h2
+                id="packaging-heading"
+                className="font-serif text-2xl font-normal tracking-[0.03em] text-[#EEE9DC]"
+              >
+                Vessel & Packaging Craft
+              </h2>
+
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
+                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                    Vessel Architecture
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
+                    {product.packagingDetails.vessel}
+                  </p>
+                </div>
+
+                <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
+                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                    Label & Embossing
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
+                    {product.packagingDetails.labelCraft}
+                  </p>
+                </div>
+
+                <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
+                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                    Closure Engineering
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
+                    {product.packagingDetails.closure}
+                  </p>
+                </div>
+
+                <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
+                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                    Presentation Casing
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
+                    {product.packagingDetails.presentation}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Responsible Consumption Reminder */}
+            <div className="mt-12 border border-[#263A32] bg-[#263A32]/15 p-6">
+              <p className="text-xs font-medium tracking-[0.2em] text-[#C5A05B] uppercase">
+                Responsible Consumption · {jurisdiction.label} ({jurisdiction.minimumAge}+)
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-[#EEE9DC]/75">
+                {jurisdiction.legalNotice} Never drink and drive. This page presents brand and
+                packaging information only; no online sale or consumer delivery is conducted
+                through this platform.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Next / Previous Edition Footer Navigation */}
+        <nav
+          aria-label="Adjacent Collection Editions"
+          className="mt-20 grid grid-cols-1 gap-6 border-t border-[#C5A05B]/15 pt-10 sm:grid-cols-2"
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'product', slug: prevProduct.slug })}
+            className="group flex cursor-pointer items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-left transition-colors hover:border-[#C5A05B]/45"
+          >
+            <div>
+              <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+                Previous Edition
+              </p>
+              <p className="mt-1.5 font-serif text-xl text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
+                {prevProduct.name}
+              </p>
+              <p className="text-xs text-[#EEE9DC]/55">{prevProduct.edition}</p>
+            </div>
+            <ArrowLeft className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:-translate-x-1" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'product', slug: nextProduct.slug })}
+            className="group flex cursor-pointer items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-right transition-colors hover:border-[#C5A05B]/45"
+          >
+            <ArrowRight className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:translate-x-1" />
+            <div>
+              <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+                Next Edition
+              </p>
+              <p className="mt-1.5 font-serif text-xl text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
+                {nextProduct.name}
+              </p>
+              <p className="text-xs text-[#EEE9DC]/55">{nextProduct.edition}</p>
+            </div>
+          </button>
+        </nav>
+      </div>
+    </div>
+  );
+}
