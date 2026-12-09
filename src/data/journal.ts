@@ -29,6 +29,11 @@ export interface ArticleSection {
   subsections?: ArticleSubsection[];
 }
 
+export interface ArticleFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface JournalArticle {
   slug: string;
   title: string;
@@ -47,6 +52,7 @@ export interface JournalArticle {
   introParagraphs: RichParagraph[];
   sections: ArticleSection[];
   pullQuote: string;
+  faqs?: ArticleFaqItem[];
   relatedHouseLinks: { label: string; description: string; route: PageRoute }[];
 }
 
@@ -243,6 +249,33 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     ],
     pullQuote:
       'In luxury spirits, craftsmanship is measured less by what a house claims on a label and more by the quiet discipline felt in balance, texture, and finish.',
+    faqs: [
+      {
+        question: 'What makes a luxury spirit high quality?',
+        answer:
+          'High-quality luxury spirits combine carefully selected agricultural raw materials, clean water chemistry, disciplined fermentation, precise distillation cuts, and patient maturation or resting. Rather than relying on high pricing or decorative packaging alone, genuine quality shows in aromatic clarity, balanced texture, and a clean finish without harsh alcohol heat.',
+      },
+      {
+        question: 'How do distillation cuts affect spirit quality?',
+        answer:
+          'During batch distillation, the still separates vapours into heads, hearts, and tails. Tightening the heart cut removes sharp volatile compounds from the heads and heavy fusel oils from the tails; this lowers total yield per run but produces a cleaner, smoother, and more refined distillate.',
+      },
+      {
+        question: 'Are older spirits always higher quality than younger ones?',
+        answer:
+          'No. While oak maturation adds complexity, vanilla, spice, and structure to aged spirits such as whisky, rum, and brandy, leaving a spirit in an active cask for too long can cause excessive dryness and overpowering wood tannins. Optimal quality depends on cask balance, warehouse climate, and regular sensory sampling rather than age alone.',
+      },
+      {
+        question: 'Why does water quality matter in luxury spirits production?',
+        answer:
+          'Water is used during mashing, fermentation, and final dilution before bottling. Its mineral composition directly influences yeast metabolism and final mouthfeel, so top producers monitor filtration and mineral balance carefully to prevent metallic off-notes or cloudiness.',
+      },
+      {
+        question: 'How can adults evaluate luxury spirits craftsmanship in the glass?',
+        answer:
+          'Four practical observations reveal craftsmanship: a clean, expressive aroma without stinging ethanol vapour; a composed, silky or well-structured palate; harmonious balance where no single oak, spice, or botanical note dominates; and a calm, lingering finish.',
+      },
+    ],
     relatedHouseLinks: [
       {
         label: 'Explore The Collection',
@@ -468,6 +501,33 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     ],
     pullQuote:
       'Vodka speaks in clarity, whisky in time, rum in expressive warmth, and gin in botanical equilibrium—four distinct languages of distillation.',
+    faqs: [
+      {
+        question: 'What is the main difference between vodka, whisky, rum, and gin?',
+        answer:
+          'The four major spirits categories differ primarily by agricultural base, distillation style, and post-distillation craft. Vodka is distilled to high purity from grains, potatoes, or grapes; whisky is distilled from fermented grain and matured in wooden casks; rum is made from sugarcane molasses or pressed cane juice; and gin is redistilled or infused with juniper and botanicals.',
+      },
+      {
+        question: 'What is the difference between molasses rum and sugarcane juice rum?',
+        answer:
+          'Molasses rum is fermented from the dark syrup left after sugar crystallization, typically producing warm caramel, toffee, and spice notes. Sugarcane juice rum—such as rhum agricole—ferments fresh-pressed cane juice directly, creating brighter grassy, floral, and earthy aromatics.',
+      },
+      {
+        question: 'Why does gin taste botanical while vodka tastes clean and subtle?',
+        answer:
+          'Both categories often start from a neutral grain-based distillate, but gin undergoes a dedicated flavouring stage—through pot maceration or vapour infusion—using juniper berries alongside citrus peel, roots, seeds, and herbs. Vodka omits botanical infusion and oak aging so textural smoothness and distillation purity remain the focus.',
+      },
+      {
+        question: 'Does whisky always have to be aged in oak barrels?',
+        answer:
+          'In major international jurisdictions—including Scotland, Ireland, the United States, Canada, and Japan—legal whisky definitions require maturation in wooden casks, almost universally oak, for a statutory minimum period. Oak interaction creates natural amber colour, softens alcohol edges, and develops layered grain and wood complexity.',
+      },
+      {
+        question: 'Which glassware works best for serving vodka, whisky, rum, and gin?',
+        answer:
+          'Chilled vodka is typically served in clean, slender glassware that preserves crisp temperature; aged whisky and dark rum open best in tulip-shaped tasting glasses that concentrate aroma; and botanical gin shines in a wide goblet or highball glass over dense, slow-melting ice that frames its aromatics without rapid dilution.',
+      },
+    ],
     relatedHouseLinks: [
       {
         label: 'Browse All Six Expressions',
@@ -686,6 +746,33 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     ],
     pullQuote:
       'True luxury packaging never shouts for attention; it earns permanence through weight, symmetry, tactile honesty, and restraint.',
+    faqs: [
+      {
+        question: 'What defines a premium spirits brand beyond its retail price?',
+        answer:
+          'A premium spirits brand is defined by coherence across liquid standards, architectural packaging design, visual restraint, and transparent communication. Enduring luxury houses maintain strict quality governance, consistent brand identity, and verifiable specifications rather than relying on short-lived trends or inflated heritage claims.',
+      },
+      {
+        question: 'What is the difference between heavy glass and ceramic luxury spirits bottles?',
+        answer:
+          'Heavy extra-flint glass offers optical clarity, substantial base weight, and crisp light refraction that showcases clear or amber spirits accurately. Opaque matte ceramic vessels block ultraviolet light completely to protect delicate aromatics while delivering a tactile, sculptural finish suited to reserve editions.',
+      },
+      {
+        question: 'Why do some luxury gins use dark emerald or tinted glass bottles?',
+        answer:
+          'Tinted glass—such as deep emerald green—helps reduce ultraviolet light exposure, which can gradually degrade volatile citrus and herbal botanical oils. At the same time, disciplined colour coding gives a botanical spirit a distinctive, understated presence on a hospitality backbar.',
+      },
+      {
+        question: 'How do closures and labels influence luxury spirits packaging craftsmanship?',
+        answer:
+          'Uncoated matte paper stocks, recessed label panels, and restrained micro-embossing prevent glare under low bar lighting and resist scuffing during transit. Weighted metallic, wood, or crystal stoppers complete the opening ritual while maintaining a reliable seal that preserves aroma across international distribution.',
+      },
+      {
+        question: 'Why is specification transparency important for modern luxury spirits houses?',
+        answer:
+          'Discerning adult buyers, sommeliers, and licensed distributors scrutinize production claims closely. Publishing accurate, confirmed details—and clearly marking pre-release specifications until validated by manufacturing partners—builds lasting institutional trust far more effectively than fabricated folklore.',
+      },
+    ],
     relatedHouseLinks: [
       {
         label: 'Discover The House',

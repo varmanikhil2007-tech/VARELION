@@ -67,18 +67,20 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
     ? getArticleBySlug(articleSlug) ?? JOURNAL_ARTICLES[0]
     : undefined;
 
-  // Inject Schema.org Article structured data when viewing a dedicated article page
+  // Inject Schema.org Article and (when visible FAQs exist) matching FAQPage structured data
   useEffect(() => {
-    const existing = document.getElementById('varelion-article-jsonld');
-    if (existing) existing.remove();
+    const existingArticle = document.getElementById('varelion-article-jsonld');
+    if (existingArticle) existingArticle.remove();
+    const existingFaq = document.getElementById('varelion-faq-jsonld');
+    if (existingFaq) existingFaq.remove();
 
     if (!activeArticle) return;
 
     const kwEntry = ARTICLE_SEO_KEYWORDS[activeArticle.slug];
-    const script = document.createElement('script');
-    script.id = 'varelion-article-jsonld';
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify({
+    const articleScript = document.createElement('script');
+    articleScript.id = 'varelion-article-jsonld';
+    articleScript.type = 'application/ld+json';
+    articleScript.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: activeArticle.title,
@@ -105,10 +107,31 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
         })}`,
       },
     });
-    document.head.appendChild(script);
+    document.head.appendChild(articleScript);
+
+    let faqScript: HTMLScriptElement | null = null;
+    if (activeArticle.faqs && activeArticle.faqs.length > 0) {
+      faqScript = document.createElement('script');
+      faqScript.id = 'varelion-faq-jsonld';
+      faqScript.type = 'application/ld+json';
+      faqScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: activeArticle.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+      document.head.appendChild(faqScript);
+    }
 
     return () => {
-      script.remove();
+      articleScript.remove();
+      faqScript?.remove();
     };
   }, [activeArticle]);
 
@@ -212,6 +235,19 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                     </a>
                   </li>
                 ))}
+                {activeArticle.faqs && activeArticle.faqs.length > 0 && (
+                  <li className="flex items-baseline gap-3 text-sm">
+                    <span className="font-serif text-xs text-[#80633C] tabular-nums">
+                      0{activeArticle.sections.length + 1}
+                    </span>
+                    <a
+                      href="#frequently-asked-questions"
+                      className="text-[#EEE9DC]/78 transition-colors hover:text-[#C5A05B]"
+                    >
+                      Frequently Asked Questions
+                    </a>
+                  </li>
+                )}
               </ol>
             </nav>
           )}
@@ -279,6 +315,48 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
               “{activeArticle.pullQuote}”
             </p>
           </blockquote>
+
+          {/* Dedicated Visible Frequently Asked Questions Section (Matches FAQPage Schema Verbatim) */}
+          {activeArticle.faqs && activeArticle.faqs.length > 0 && (
+            <section
+              id="frequently-asked-questions"
+              aria-labelledby="faq-heading"
+              className="my-16 scroll-mt-28 border border-[#C5A05B]/20 bg-[#0D0D0D] p-7 sm:p-10"
+            >
+              <p className="text-[11px] font-medium tracking-[0.24em] text-[#C5A05B] uppercase">
+                Editorial Reference
+              </p>
+              <h2
+                id="faq-heading"
+                className="mt-3 font-serif text-2xl font-normal tracking-[0.02em] text-[#EEE9DC] sm:text-3xl"
+              >
+                Frequently Asked Questions
+              </h2>
+
+              <div className="mt-8 divide-y divide-[#C5A05B]/15 border-t border-[#C5A05B]/15">
+                {activeArticle.faqs.map((faq, idx) => (
+                  <div key={faq.question} className="py-6 first:pt-6 last:pb-0">
+                    <div className="flex items-baseline gap-4">
+                      <span
+                        className="shrink-0 font-serif text-xs tracking-[0.16em] text-[#C5A05B] tabular-nums"
+                        aria-hidden="true"
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div className="max-w-[66ch]">
+                        <h3 className="font-serif text-xl leading-snug font-normal tracking-[0.01em] text-[#EEE9DC] sm:text-[1.35rem]">
+                          {faq.question}
+                        </h3>
+                        <p className="mt-3 text-sm leading-[1.82] font-light text-[#EEE9DC]/78 sm:text-[0.975rem]">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Responsible Adult Audience Note */}
           <div className="border border-[#263A32] bg-[#263A32]/15 px-6 py-5">
