@@ -55,10 +55,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // =========================================================================
   {
     slug: 'the-art-of-luxury-spirits-craftsmanship-and-quality',
-    title: 'The Art of Luxury Spirits: Understanding Craftsmanship and Quality',
-    seoTitle: 'The Art of Luxury Spirits: Craftsmanship & Quality | VARELION',
+    title: 'The Art of Luxury Spirits Craftsmanship and Quality',
+    seoTitle: 'Luxury Spirits Craftsmanship & Quality Guide | VARELION',
     seoDescription:
-      'Explore what truly defines craftsmanship and quality in luxury spirits—from raw material selection and distillation precision to maturation, sensory balance, and honest standards.',
+      'Discover what makes a luxury spirit high quality—exploring luxury spirits craftsmanship from agricultural raw materials and distillation cuts to maturation and sensory balance.',
     category: 'Spirits Education',
     dateLabel: 'Spirits Education · Feature Essay',
     readTime: '7 min read',
@@ -85,7 +85,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     sections: [
       {
         id: 'beyond-price-and-volume',
-        heading: 'Beyond Price: What Separates Luxury Craft from Industrial Volume',
+        heading: 'What Makes a Luxury Spirit High Quality Beyond Price',
         paragraphs: [
           [
             'Every commercial distillery operates along a spectrum between maximum yield and sensory refinement. High-volume spirits production is engineered primarily for efficiency: extracting the highest possible volume of alcohol from a given weight of grain, sugarcane, fruit, or agave in the shortest practical time. While industrial consistency has its place in everyday beverage supply, luxury spirits follow a fundamentally different set of priorities.',
@@ -160,7 +160,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
             ],
           },
           {
-            heading: 'The Precision of Heads, Hearts, and Tails',
+            heading: 'How Distillation Cuts Affect Spirit Quality: Heads, Hearts, and Tails',
             paragraphs: [
               [
                 'During batch distillation, the first vapours to emerge (the heads) contain sharp, volatile compounds such as acetone and methanol, while the final vapours (the tails) carry heavier, oily fusel alcohols. Between them lies the heart—the clean, expressive core of the run. Deciding exactly when to open and close the heart cut is among the highest expressions of distillation craft. A tighter cut yields less liquid per run, but rewards the drinker with poise, aromatic definition, and an absence of harsh solvent heat.',
@@ -256,10 +256,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // =========================================================================
   {
     slug: 'vodka-whisky-rum-and-gin-four-major-spirits-categories',
-    title: 'Vodka, Whisky, Rum and Gin: Understanding the Four Major Spirits Categories',
-    seoTitle: 'Vodka, Whisky, Rum & Gin: Four Spirits Categories | VARELION',
+    title: 'Vodka, Whisky, Rum and Gin Differences: The Four Major Spirits Categories',
+    seoTitle: 'Vodka, Whisky, Rum & Gin Differences Explained | VARELION',
     seoDescription:
-      'A comprehensive guide to the four foundational spirits categories—Vodka, Whisky, Rum, and Gin—covering base ingredients, distillation styles, maturation, and serving character.',
+      'Understand vodka, whisky, rum and gin differences with the four types of base spirits explained—covering raw materials, distillation methods, oak maturation, and service.',
     category: 'Spirits Education',
     dateLabel: 'Spirits Education · Category Guide',
     readTime: '7 min read',
@@ -283,6 +283,15 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       ],
     ],
     sections: [
+      {
+        id: 'types-of-base-spirits-explained',
+        heading: 'The Four Types of Base Spirits Explained: Vodka, Whisky, Rum and Gin',
+        paragraphs: [
+          [
+            'At their core, all distilled spirits begin with fermentation—converting natural sugars or starches into alcohol—followed by selective heating in a still. What creates the unmistakable differences between vodka, whisky, rum, and gin is how each category treats three variables: its agricultural source, the degree of rectification during distillation, and whether character is shaped afterward through oak maturation or botanical infusion.',
+          ],
+        ],
+      },
       {
         id: 'vodka-precision-and-clarity',
         heading: 'Vodka: Precision, Purity, and Textural Clarity',
@@ -357,7 +366,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
         subsections: [
           {
-            heading: 'Molasses Versus Fresh Sugarcane Juice',
+            heading: 'Molasses vs. Sugarcane Juice: The Core Rum Difference',
             paragraphs: [
               [
                 'The first major fork in rum character lies in its agricultural starting point. The majority of global rums are fermented from molasses—the rich, dark syrup left after sugar crystallization—producing rounded caramel, toffee, and spice notes. Agricultural rums (such as rhum agricole), by contrast, ferment fresh-pressed sugarcane juice directly, yielding vibrant grassy, floral, and earthy complexity.',
@@ -472,10 +481,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   // =========================================================================
   {
     slug: 'what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship',
-    title: 'What Defines a Premium Spirits Brand? Packaging, Identity and Craftsmanship',
-    seoTitle: 'What Defines a Premium Spirits Brand? | VARELION Journal',
+    title: 'What Defines a Premium Spirits Brand? Luxury Spirits Packaging Design, Identity and Craftsmanship',
+    seoTitle: 'Luxury Spirits Packaging Design & Premium Brand Identity | VARELION',
     seoDescription:
-      'Learn what sets an enduring premium spirits brand apart: structural bottle architecture, restrained visual identity, tactile packaging craft, and verified house governance.',
+      'Explore what defines a premium spirits brand through luxury spirits packaging design, architectural glass and ceramic vessels, visual restraint, and verified craftsmanship.',
     category: 'Design Inspiration',
     dateLabel: 'Design & Identity · Feature Essay',
     readTime: '7 min read',
@@ -501,7 +510,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     sections: [
       {
         id: 'bottle-architecture-and-weight',
-        heading: 'Structural Bottle Design and the Language of Material Weight',
+        heading: 'Luxury Spirits Packaging Design and the Language of Material Weight',
         paragraphs: [
           [
             'In fine spirits, the bottle is the first physical handshake between house and guest. Long before the liquid is tasted, the hand registers balance, thermal coolness, glass wall thickness, and proportion. Industrial stock bottles designed purely for shipping economy can never replicate the poise of a purpose-built architectural vessel.',
@@ -509,7 +518,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
         subsections: [
           {
-            heading: 'Extra-Flint Crystal, Tinted Glass, and Matte Ceramic',
+            heading: 'Heavy Glass vs. Ceramic Luxury Spirits Bottles: Crystal, Emerald, and Matte Vessels',
             paragraphs: [
               [
                 'Material selection reflects both aesthetic intent and functional stewardship. Extra-flint crystal-clear glass eliminates green iron cast so pure spirits and luminous amber hues appear crisp and true—exemplified by architectural silhouettes such as ',

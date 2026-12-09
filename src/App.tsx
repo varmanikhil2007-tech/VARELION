@@ -91,8 +91,8 @@ function getSeoForRoute(route: PageRoute): {
       if (product) {
         const kw = PRODUCT_SEO_KEYWORDS[product.slug];
         return {
-          title: `${product.name} — ${product.edition} | VARELION`,
-          description: `${product.name} (${product.edition}): ${product.shortDescription}`,
+          title: product.seoTitle,
+          description: `${product.name} (${product.edition}) — ${product.seoHeadlineDescriptor}. ${product.shortDescription}`,
           keywords: kw
             ? [kw.primaryKeyword, ...kw.secondaryKeywords]
             : [...SITE_PRIMARY_KEYWORDS, product.name],

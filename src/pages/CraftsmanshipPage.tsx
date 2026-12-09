@@ -44,7 +44,7 @@ const DISCIPLINES = [
   },
   {
     number: '04',
-    title: 'Quality Control',
+    title: 'Luxury Spirits Quality Control Standards',
     summary:
       'Each release milestone undergoes multi-stage inspection covering liquid stability, closure seal integrity, glass clarity tolerances, and statutory labelling accuracy.',
     detail:
@@ -55,7 +55,7 @@ const DISCIPLINES = [
   },
   {
     number: '05',
-    title: 'Bottle Design',
+    title: 'Architectural Bottle Design',
     summary:
       'From crystal-clear architectural cylinders to fluted mahogany decanters and matte obsidian ceramic monoliths, every bottle is engineered as a permanent object.',
     detail:
@@ -66,7 +66,7 @@ const DISCIPLINES = [
   },
   {
     number: '06',
-    title: 'Packaging Craftsmanship',
+    title: 'Luxury Spirits Packaging Design & Craftsmanship',
     summary:
       'Labels, medallions, and closures are treated with the same discipline as watchmaking and haute leather goods — tactile matte stocks, embossed crests, and weighted metallic finishes.',
     detail:
@@ -92,6 +92,9 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
           </p>
           <h1 className="mt-5 font-serif text-4xl leading-[1.1] font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl lg:text-6xl">
             DISTINCTION IS IN THE DETAILS.
+            <span className="mt-4 block font-sans text-xs font-medium tracking-[0.26em] text-[#C5A05B] uppercase sm:text-[13px]">
+              Luxury Spirits Craftsmanship & Quality Control Standards
+            </span>
           </h1>
           <div className="mx-auto mt-8 h-px w-24 bg-[#C5A05B]/55" aria-hidden="true" />
           <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed font-light text-[#EEE9DC]/75 sm:text-lg">

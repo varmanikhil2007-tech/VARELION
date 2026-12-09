@@ -49,6 +49,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <h1 className="mt-10 font-serif text-4xl leading-[1.06] font-normal tracking-[0.06em] text-[#EEE9DC] sm:text-5xl lg:text-[4.25rem]">
               THE ART OF DISTINCTION.
+              <span className="mt-4 block font-sans text-xs font-medium tracking-[0.26em] text-[#C5A05B] uppercase sm:text-[13px]">
+                An International Luxury Spirits House
+              </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed font-light text-[#EEE9DC]/78 sm:text-lg">
@@ -168,12 +171,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
             The House of VARELION
           </p>
           <h2 className="mt-5 font-serif text-3xl leading-[1.2] font-normal tracking-[0.03em] text-[#EEE9DC] sm:text-4xl lg:text-[2.75rem]">
-            Built on architectural poise, quiet authority, and an uncompromising eye for detail.
+            A Luxury Spirits House Built on Architectural Poise and Restraint.
           </h2>
           <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed font-light text-[#EEE9DC]/72">
-            VARELION brings together six sculpted expressions — anchored by our Core Four spirits
-            and elevated by two House Reserve decanters. Every silhouette, closure, and label is
-            composed with discipline so the vessel speaks before a word is said.
+            VARELION presents a premium luxury spirits collection uniting six sculpted
+            expressions across vodka, whisky, rum, gin, and two House Reserve decanters. Every
+            silhouette, closure, and label is composed with discipline so the vessel speaks
+            before a word is said.
           </p>
         </div>
       </section>
@@ -187,7 +191,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 The Collection
               </p>
               <h2 className="mt-3 font-serif text-3xl font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-4xl">
-                Six Expressions of Modern Royalty
+                Our Premium Luxury Spirits Collection
               </h2>
             </div>
             <button
@@ -250,7 +254,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Philosophy & Craftsmanship
               </p>
               <h2 className="mt-4 font-serif text-3xl leading-[1.15] font-normal tracking-[0.03em] text-[#EEE9DC] sm:text-4xl lg:text-[2.75rem]">
-                Distinction Is Measured in What Remains.
+                Luxury Spirits Craftsmanship, Measured in What Remains.
               </h2>
               <p className="mt-6 text-base leading-relaxed font-light text-[#EEE9DC]/75">
                 True refinement resists excess. From heavy crystal bases and matte obsidian

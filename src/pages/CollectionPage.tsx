@@ -47,11 +47,14 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
           </p>
           <h1 className="mt-4 font-serif text-4xl leading-[1.1] font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl lg:text-6xl">
             THE COLLECTION
+            <span className="mt-3 block font-sans text-xs font-medium tracking-[0.26em] text-[#C5A05B] uppercase sm:text-[13px]">
+              Our Premium Luxury Spirits Collection
+            </span>
           </h1>
           <p className="mt-6 text-base leading-relaxed font-light text-[#EEE9DC]/74 sm:text-lg">
-            Explore VARELION’s four signature categories alongside two elevated House Reserve
-            decanters. Select any edition to review its architectural design, packaging details,
-            and specification sheet.
+            Explore VARELION’s signature portfolio across luxury vodka, whisky, rum, and gin
+            alongside two elevated House Reserve decanters. Select any architectural bottle to
+            review its packaging design, material details, and verified specification sheet.
           </p>
         </motion.div>
 

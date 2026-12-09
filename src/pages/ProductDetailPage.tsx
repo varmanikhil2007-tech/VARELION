@@ -78,10 +78,10 @@ export function ProductDetailPage({
 
             <h1 className="mt-4 font-serif text-4xl font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl">
               {product.name}
+              <span className="mt-2.5 block font-serif text-2xl italic tracking-[0.05em] text-[#C5A05B]">
+                {product.edition} — {product.seoHeadlineDescriptor}
+              </span>
             </h1>
-            <p className="mt-2 font-serif text-2xl italic tracking-[0.05em] text-[#C5A05B]">
-              {product.edition}
-            </p>
 
             <p className="mt-6 text-base leading-relaxed font-light text-[#EEE9DC]/82">
               {product.shortDescription}
@@ -152,7 +152,7 @@ export function ProductDetailPage({
                 id="packaging-heading"
                 className="font-serif text-2xl font-normal tracking-[0.03em] text-[#EEE9DC]"
               >
-                Vessel & Packaging Craft
+                Architectural Bottle Design & Packaging Craft
               </h2>
 
               <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">

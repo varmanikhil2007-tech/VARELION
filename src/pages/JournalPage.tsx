@@ -377,6 +377,9 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
           </p>
           <h1 className="mt-4 font-serif text-4xl font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl lg:text-6xl">
             THE JOURNAL
+            <span className="mt-3 block font-sans text-xs font-medium tracking-[0.26em] text-[#C5A05B] uppercase sm:text-[13px]">
+              Perspectives on Luxury Spirits Craftsmanship & Design
+            </span>
           </h1>
           <p className="mt-5 text-base leading-relaxed font-light text-[#EEE9DC]/74 sm:text-lg">
             In-depth guides on luxury spirits craftsmanship, the four foundational spirit

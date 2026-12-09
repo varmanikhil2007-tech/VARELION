@@ -48,14 +48,14 @@ const DESKS = [
     defaultType: 'General Enquiry' as EnquiryType,
   },
   {
-    title: 'Business Partnerships',
+    title: 'Business & Trade Partnerships',
     description:
       'Strategic collaborations, luxury hospitality placements, and international alliances.',
     address: SITE_BRAND.contactPlaceholders.tradeEmail,
     defaultType: 'Business Partnerships' as EnquiryType,
   },
   {
-    title: 'Distributor Enquiries',
+    title: 'International Distributor Enquiries',
     description:
       'Licensed importers, regional distribution groups, and duty-free retail partners.',
     address: SITE_BRAND.contactPlaceholders.tradeEmail,
@@ -202,6 +202,9 @@ export function ContactPage() {
           </p>
           <h1 className="mt-4 font-serif text-4xl font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl lg:text-6xl">
             CONTACT THE HOUSE
+            <span className="mt-3 block font-sans text-xs font-medium tracking-[0.26em] text-[#C5A05B] uppercase sm:text-[13px]">
+              International Luxury Spirits Distributor, Trade & Media Enquiries
+            </span>
           </h1>
           <p className="mt-5 text-base leading-relaxed font-light text-[#EEE9DC]/74 sm:text-lg">
             For trade distribution, strategic partnerships, supplier introductions, press
@@ -267,7 +270,7 @@ export function ContactPage() {
                 Direct Enquiry Form
               </p>
               <h2 className="mt-2 font-serif text-2xl font-normal text-[#EEE9DC] sm:text-3xl">
-                Submit Correspondence
+                Submit a Trade or House Enquiry
               </h2>
 
               {/* Verified Server Response Banner */}

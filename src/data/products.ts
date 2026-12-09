@@ -12,6 +12,8 @@ export interface ProductExpression {
   indexNumber: string;
   name: string;
   edition: string;
+  seoTitle: string;
+  seoHeadlineDescriptor: string;
   category: ProductCategory;
   collectionTier: 'Core Four' | 'House Reserve';
   personality: string;
@@ -42,6 +44,8 @@ export const PRODUCTS: ProductExpression[] = [
     indexNumber: '01',
     name: 'VARELION Vodka',
     edition: 'The Crystal Edition',
+    seoTitle: 'VARELION Vodka — Architectural Luxury Vodka Bottle Design | The Crystal Edition',
+    seoHeadlineDescriptor: 'Architectural Luxury Vodka Bottle Design',
     category: 'Vodka',
     collectionTier: 'Core Four',
     personality: 'Pure, precise and refined.',
@@ -83,6 +87,8 @@ export const PRODUCTS: ProductExpression[] = [
     indexNumber: '02',
     name: 'VARELION Whisky',
     edition: 'The Royal Reserve',
+    seoTitle: 'VARELION Whisky — Square-Shouldered Luxury Whisky Decanter | The Royal Reserve',
+    seoHeadlineDescriptor: 'Square-Shouldered Luxury Whisky Decanter',
     category: 'Whisky',
     collectionTier: 'Core Four',
     personality: 'Depth, character and sophistication.',
@@ -124,6 +130,8 @@ export const PRODUCTS: ProductExpression[] = [
     indexNumber: '03',
     name: 'VARELION Rum',
     edition: 'The Imperial Reserve',
+    seoTitle: 'VARELION Rum — Sculpted Glass Luxury Reserve Rum Bottle | The Imperial Reserve',
+    seoHeadlineDescriptor: 'Sculpted Glass Luxury Reserve Rum Bottle',
     category: 'Rum',
     collectionTier: 'Core Four',
     personality: 'Bold, warm and expressive.',
@@ -165,6 +173,8 @@ export const PRODUCTS: ProductExpression[] = [
     indexNumber: '04',
     name: 'VARELION Gin',
     edition: 'The Botanical Edition',
+    seoTitle: 'VARELION Gin — Emerald Glass Botanical Luxury Gin | The Botanical Edition',
+    seoHeadlineDescriptor: 'Emerald Glass Botanical Luxury Gin',
     category: 'Gin',
     collectionTier: 'Core Four',
     personality: 'Botanical elegance and contemporary refinement.',
@@ -206,6 +216,8 @@ export const PRODUCTS: ProductExpression[] = [
     indexNumber: '05',
     name: 'VARELION Brandy',
     edition: 'The Sovereign Edition',
+    seoTitle: 'VARELION Brandy — Faceted Crystal Luxury Brandy Decanter | The Sovereign Edition',
+    seoHeadlineDescriptor: 'Faceted Crystal Luxury Brandy Decanter',
     category: 'House Reserve',
     collectionTier: 'House Reserve',
     personality: 'Ceremonial poise, luminous depth and architectural grace.',
@@ -247,6 +259,8 @@ export const PRODUCTS: ProductExpression[] = [
     indexNumber: '06',
     name: 'VARELION Agave Spirit',
     edition: 'The Obsidian Edition',
+    seoTitle: 'VARELION Agave Spirit — Matte Obsidian Ceramic Bottle | The Obsidian Edition',
+    seoHeadlineDescriptor: 'Matte Obsidian Ceramic Agave Vessel',
     category: 'House Reserve',
     collectionTier: 'House Reserve',
     personality: 'Sculptural restraint, tactile authority and modern royalty.',

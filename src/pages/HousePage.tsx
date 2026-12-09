@@ -47,6 +47,9 @@ export function HousePage({ onNavigate }: HousePageProps) {
           </p>
           <h1 className="mt-5 font-serif text-4xl leading-[1.1] font-normal tracking-[0.04em] text-[#EEE9DC] sm:text-5xl lg:text-6xl">
             A DIFFERENT STANDARD OF DISTINCTION.
+            <span className="mt-4 block font-sans text-xs font-medium tracking-[0.26em] text-[#C5A05B] uppercase sm:text-[13px]">
+              The Philosophy of a Modern Luxury Spirits House
+            </span>
           </h1>
           <div className="mx-auto mt-8 h-px w-24 bg-[#C5A05B]/55" aria-hidden="true" />
           <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed font-light text-[#EEE9DC]/75 sm:text-lg">
@@ -95,7 +98,7 @@ export function HousePage({ onNavigate }: HousePageProps) {
               Heraldic Identity
             </p>
             <h2 className="mt-4 font-serif text-3xl font-normal tracking-[0.03em] text-[#EEE9DC] sm:text-4xl">
-              The Meaning Behind the VARELION Crest
+              Luxury Spirits Brand Identity: The VARELION Crest
             </h2>
             <p className="mt-6 text-base leading-relaxed font-light text-[#EEE9DC]/75">
               Rather than imitating historic royal coats of arms, the VARELION emblem was
@@ -145,7 +148,7 @@ export function HousePage({ onNavigate }: HousePageProps) {
               House Manifesto
             </p>
             <h2 className="mt-4 font-serif text-3xl font-normal tracking-[0.03em] text-[#EEE9DC] sm:text-4xl">
-              The Philosophy Behind “The Art of Distinction.”
+              What Defines a Premium Spirits Brand: “The Art of Distinction.”
             </h2>
             <p className="mt-6 text-base leading-relaxed font-light text-[#EEE9DC]/75">
               “The Art of Distinction” is neither a slogan of excess nor an invitation to
