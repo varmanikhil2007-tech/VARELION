@@ -9,6 +9,7 @@ import {
   type RichParagraph,
 } from '../data/journal';
 import type { PageRoute } from '../data/siteConfig';
+import { ARTICLE_SEO_KEYWORDS } from '../data/seoKeywords';
 import { routeToPath } from '../utils/routes';
 import { BottleVisual } from '../components/BottleVisual';
 
@@ -73,6 +74,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
 
     if (!activeArticle) return;
 
+    const kwEntry = ARTICLE_SEO_KEYWORDS[activeArticle.slug];
     const script = document.createElement('script');
     script.id = 'varelion-article-jsonld';
     script.type = 'application/ld+json';
@@ -83,6 +85,9 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
       description: activeArticle.seoDescription,
       articleSection: activeArticle.category,
       wordCount: activeArticle.wordCount,
+      keywords: kwEntry
+        ? [kwEntry.primaryKeyword, ...kwEntry.secondaryKeywords]
+        : [activeArticle.category],
       author: {
         '@type': 'Organization',
         name: 'The House of VARELION',

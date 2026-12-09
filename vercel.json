@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api|assets|src).*)",
+      "source": "/((?!api|assets|src|robots|sitemap).*)",
       "destination": "/index.html"
     }
   ]

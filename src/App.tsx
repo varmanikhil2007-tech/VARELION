@@ -9,6 +9,13 @@ import {
 } from './data/siteConfig';
 import { getProductBySlug } from './data/products';
 import { getArticleBySlug } from './data/journal';
+import {
+  ARTICLE_SEO_KEYWORDS,
+  LEGAL_SEO_KEYWORDS,
+  PAGE_SEO_MAP,
+  PRODUCT_SEO_KEYWORDS,
+  SITE_PRIMARY_KEYWORDS,
+} from './data/seoKeywords';
 import { routeToPath } from './utils/routes';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -60,75 +67,73 @@ function parsePathToRoute(pathname: string): PageRoute {
   return { page: 'home' };
 }
 
-function getSeoForRoute(route: PageRoute): { title: string; description: string } {
+function getSeoForRoute(route: PageRoute): {
+  title: string;
+  description: string;
+  keywords: string[];
+} {
   switch (route.page) {
     case 'home':
-      return {
-        title: 'VARELION — The House of VARELION | The Art of Distinction',
-        description:
-          'A House Defined by Character. Crafted for Distinction. Explore the international luxury spirits collection from The House of VARELION.',
-      };
     case 'house':
-      return {
-        title: 'The House — VARELION | A Different Standard of Distinction',
-        description:
-          'Discover the brand philosophy, heraldic crest, design discipline, and commitment to quality behind The House of VARELION.',
-      };
     case 'collection':
+    case 'craftsmanship':
+    case 'journal':
+    case 'contact': {
+      const meta = PAGE_SEO_MAP[route.page];
       return {
-        title: 'The Collection — VARELION Luxury Spirits',
-        description:
-          'Explore VARELION Vodka, Whisky, Rum, Gin, and House Reserve decanters crafted with architectural poise and restraint.',
+        title: meta.title,
+        description: meta.description,
+        keywords: [meta.primaryKeyword, ...meta.secondaryKeywords],
       };
+    }
     case 'product': {
       const product = getProductBySlug(route.slug);
       if (product) {
+        const kw = PRODUCT_SEO_KEYWORDS[product.slug];
         return {
           title: `${product.name} — ${product.edition} | VARELION`,
           description: `${product.name} (${product.edition}): ${product.shortDescription}`,
+          keywords: kw
+            ? [kw.primaryKeyword, ...kw.secondaryKeywords]
+            : [...SITE_PRIMARY_KEYWORDS, product.name],
         };
       }
       return {
-        title: 'The Collection — VARELION Luxury Spirits',
-        description: 'Explore the VARELION luxury spirits portfolio.',
+        title: PAGE_SEO_MAP.collection.title,
+        description: PAGE_SEO_MAP.collection.description,
+        keywords: [
+          PAGE_SEO_MAP.collection.primaryKeyword,
+          ...PAGE_SEO_MAP.collection.secondaryKeywords,
+        ],
       };
     }
-    case 'craftsmanship':
-      return {
-        title: 'Craftsmanship — VARELION | Distinction Is in the Details',
-        description:
-          'Inside VARELION’s standards for product development, ingredient governance, bottle architecture, and packaging craft.',
-      };
-    case 'journal':
-      return {
-        title: 'Journal — VARELION Editorial Dispatches',
-        description:
-          'Read editorial perspectives on bottle architecture, spirits education, brand announcements, and design inspiration from The House of VARELION.',
-      };
     case 'article': {
       const article = getArticleBySlug(route.slug);
       if (article) {
+        const kw = ARTICLE_SEO_KEYWORDS[article.slug];
         return {
           title: article.seoTitle,
           description: article.seoDescription,
+          keywords: kw
+            ? [kw.primaryKeyword, ...kw.secondaryKeywords]
+            : [...SITE_PRIMARY_KEYWORDS, article.category],
         };
       }
       return {
-        title: 'Journal — VARELION Editorial Dispatches',
-        description: 'Editorial perspectives from The House of VARELION.',
+        title: PAGE_SEO_MAP.journal.title,
+        description: PAGE_SEO_MAP.journal.description,
+        keywords: [
+          PAGE_SEO_MAP.journal.primaryKeyword,
+          ...PAGE_SEO_MAP.journal.secondaryKeywords,
+        ],
       };
     }
-    case 'contact':
-      return {
-        title: 'Contact — The House of VARELION',
-        description:
-          'Connect with The House of VARELION for general, partnership, distributor, media, and supplier enquiries.',
-      };
     case 'legal': {
       const doc = LEGAL_DOCUMENTS[route.doc];
       return {
         title: `${doc.title} — VARELION`,
         description: doc.subtitle,
+        keywords: LEGAL_SEO_KEYWORDS[route.doc],
       };
     }
   }
@@ -180,17 +185,23 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Sync dynamic SEO title, description, and OpenGraph tags on route transitions
+  // Sync dynamic SEO title, description, keywords, OpenGraph, and Product JSON-LD
   useEffect(() => {
-    const { title, description } = getSeoForRoute(route);
+    const { title, description, keywords } = getSeoForRoute(route);
     document.title = title;
 
-    const setMeta = (selector: string, content: string) => {
-      const el = document.querySelector(selector);
+    const setMeta = (selector: string, content: string, createAttr?: [string, string]) => {
+      let el = document.querySelector(selector);
+      if (!el && createAttr) {
+        el = document.createElement('meta');
+        el.setAttribute(createAttr[0], createAttr[1]);
+        document.head.appendChild(el);
+      }
       if (el) el.setAttribute('content', content);
     };
 
-    setMeta('meta[name="description"]', description);
+    setMeta('meta[name="description"]', description, ['name', 'description']);
+    setMeta('meta[name="keywords"]', keywords.join(', '), ['name', 'keywords']);
     setMeta('meta[property="og:type"]', route.page === 'article' ? 'article' : 'website');
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
@@ -198,13 +209,7 @@ export default function App() {
     setMeta('meta[name="twitter:description"]', description);
 
     const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute('content', canonicalUrl);
+    setMeta('meta[property="og:url"]', canonicalUrl, ['property', 'og:url']);
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -213,6 +218,33 @@ export default function App() {
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute('href', canonicalUrl);
+
+    // Inject Schema.org Product structured data on dedicated product dossier routes
+    const existingProductLd = document.getElementById('varelion-product-jsonld');
+    if (existingProductLd) existingProductLd.remove();
+
+    if (route.page === 'product') {
+      const product = getProductBySlug(route.slug);
+      if (product) {
+        const script = document.createElement('script');
+        script.id = 'varelion-product-jsonld';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: `${product.name} — ${product.edition}`,
+          category: product.category,
+          description: product.shortDescription,
+          brand: {
+            '@type': 'Brand',
+            name: 'VARELION',
+          },
+          url: canonicalUrl,
+          image: `${window.location.origin}${product.image}`,
+        });
+        document.head.appendChild(script);
+      }
+    }
   }, [route]);
 
   const handleAgeVerified = (jurisdiction: JurisdictionConfig, remember: boolean) => {
