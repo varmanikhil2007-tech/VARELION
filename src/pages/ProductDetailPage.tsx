@@ -100,14 +100,14 @@ export function ProductDetailPage({
     <div className="bg-[#080808] pt-24 pb-24 text-[#EEE9DC] lg:pt-32">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Back Navigation */}
-        <div className="border-b border-[#C5A05B]/15 pb-6">
+        <div className="border-b border-[#C5A05B]/15 pb-4 lg:pb-6">
           <SpaLink
             route={{ page: 'collection' }}
             onNavigate={onNavigate}
-            className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+            className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs tracking-[0.18em] text-[#EEE9DC]/80 uppercase transition-colors hover:text-[#C5A05B] lg:min-h-0"
           >
             <ArrowLeft
-              className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+              className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-x-1"
               aria-hidden="true"
             />
             <span>Back to The Collection</span>
@@ -169,7 +169,7 @@ export function ProductDetailPage({
             {/* Personality & Trade CTA */}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#C5A05B]/15 py-5">
               <div>
-                <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+                <p className="text-xs tracking-[0.16em] text-[#80633C] uppercase">
                   Character
                 </p>
                 <p className="mt-1 font-serif text-lg text-[#EEE9DC]">
@@ -179,7 +179,7 @@ export function ProductDetailPage({
               <SpaLink
                 route={{ page: 'contact' }}
                 onNavigate={onNavigate}
-                className="border border-[#C5A05B] px-5 py-2.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
+                className="inline-flex min-h-[46px] w-full items-center justify-center border border-[#C5A05B] px-5 py-3 text-center text-xs font-medium tracking-[0.16em] text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808] sm:w-auto sm:tracking-[0.2em] sm:whitespace-nowrap"
               >
                 Trade & Distribution Enquiry
               </SpaLink>
@@ -194,24 +194,24 @@ export function ProductDetailPage({
                 >
                   Verified Product Specifications
                 </h2>
-                <span className="text-[11px] tracking-[0.16em] text-[#80633C] uppercase">
+                <span className="text-xs tracking-[0.14em] text-[#80633C] uppercase">
                   Editable Pre-Release Sheet
                 </span>
               </div>
 
-              <div className="mt-5 divide-y divide-[#C5A05B]/15 border-y border-[#C5A05B]/20">
+              <dl className="mt-5 divide-y divide-[#C5A05B]/15 border-y border-[#C5A05B]/20">
                 {product.specifications.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-6"
+                    className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-6"
                   >
-                    <dt className="text-xs tracking-[0.14em] text-[#EEE9DC]/60 uppercase sm:col-span-5">
+                    <dt className="text-xs tracking-[0.14em] text-[#EEE9DC]/65 uppercase sm:col-span-5">
                       {spec.label}
                     </dt>
                     <dd
-                      className={`text-sm tabular-nums sm:col-span-7 ${
+                      className={`break-words text-sm tabular-nums sm:col-span-7 ${
                         spec.isPlaceholder
-                          ? 'font-light italic text-[#C5A05B]/80'
+                          ? 'font-light italic text-[#C5A05B]/85'
                           : 'font-normal text-[#EEE9DC]'
                       }`}
                     >
@@ -219,7 +219,7 @@ export function ProductDetailPage({
                     </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </section>
 
             {/* Packaging Details */}
@@ -233,7 +233,7 @@ export function ProductDetailPage({
 
               <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
-                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                  <p className="text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                     Vessel Architecture
                   </p>
                   <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
@@ -242,7 +242,7 @@ export function ProductDetailPage({
                 </div>
 
                 <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
-                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                  <p className="text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                     Label & Embossing
                   </p>
                   <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
@@ -251,7 +251,7 @@ export function ProductDetailPage({
                 </div>
 
                 <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
-                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                  <p className="text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                     Closure Engineering
                   </p>
                   <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
@@ -260,7 +260,7 @@ export function ProductDetailPage({
                 </div>
 
                 <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
-                  <p className="text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                  <p className="text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                     Presentation Casing
                   </p>
                   <p className="mt-2.5 text-sm leading-relaxed font-light text-[#EEE9DC]/75">
@@ -314,10 +314,10 @@ export function ProductDetailPage({
                     {guide.description}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                   Read More{' '}
                   <ArrowRight
-                    className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                    className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
@@ -334,16 +334,16 @@ export function ProductDetailPage({
           <SpaLink
             route={{ page: 'product', slug: prevProduct.slug }}
             onNavigate={onNavigate}
-            className="group flex items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-left transition-colors hover:border-[#C5A05B]/45"
+            className="group flex min-h-[84px] items-center justify-between gap-4 border border-[#C5A05B]/15 bg-[#111111] p-5 text-left transition-colors hover:border-[#C5A05B]/45 sm:p-6"
           >
-            <div>
-              <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+            <div className="min-w-0">
+              <p className="text-xs tracking-[0.16em] text-[#80633C] uppercase">
                 Previous Edition
               </p>
               <p className="mt-1.5 font-serif text-xl text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
                 {prevProduct.name}
               </p>
-              <p className="text-xs text-[#EEE9DC]/55">{prevProduct.edition}</p>
+              <p className="text-xs text-[#EEE9DC]/60">{prevProduct.edition}</p>
             </div>
             <ArrowLeft
               className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:-translate-x-1"
@@ -354,20 +354,20 @@ export function ProductDetailPage({
           <SpaLink
             route={{ page: 'product', slug: nextProduct.slug }}
             onNavigate={onNavigate}
-            className="group flex items-center justify-between border border-[#C5A05B]/15 bg-[#111111] p-6 text-right transition-colors hover:border-[#C5A05B]/45"
+            className="group flex min-h-[84px] items-center justify-between gap-4 border border-[#C5A05B]/15 bg-[#111111] p-5 text-right transition-colors hover:border-[#C5A05B]/45 sm:p-6"
           >
             <ArrowRight
               className="h-4 w-4 shrink-0 text-[#C5A05B] transition-transform group-hover:translate-x-1"
               aria-hidden="true"
             />
-            <div>
-              <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+            <div className="min-w-0">
+              <p className="text-xs tracking-[0.16em] text-[#80633C] uppercase">
                 Next Edition
               </p>
               <p className="mt-1.5 font-serif text-xl text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
                 {nextProduct.name}
               </p>
-              <p className="text-xs text-[#EEE9DC]/55">{nextProduct.edition}</p>
+              <p className="text-xs text-[#EEE9DC]/60">{nextProduct.edition}</p>
             </div>
           </SpaLink>
         </nav>

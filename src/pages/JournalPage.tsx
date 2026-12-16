@@ -155,21 +155,21 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
           {/* Breadcrumb & Back Navigation */}
           <nav
             aria-label="Article Breadcrumb"
-            className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C5A05B]/15 pb-6"
+            className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C5A05B]/15 pb-4 lg:pb-6"
           >
             <a
               href={routeToPath({ page: 'journal' })}
               onClick={(e) => handleSpaLinkClick(e, { page: 'journal' }, onNavigate)}
-              className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs tracking-[0.18em] text-[#EEE9DC]/80 uppercase transition-colors hover:text-[#C5A05B] lg:min-h-0"
             >
               <ArrowLeft
-                className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+                className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-x-1"
                 aria-hidden="true"
               />
               <span>Back to The Journal</span>
             </a>
 
-            <span className="text-[11px] tracking-[0.18em] text-[#80633C] uppercase">
+            <span className="text-xs tracking-[0.14em] text-[#80633C] uppercase">
               Journal / {activeArticle.category}
             </span>
           </nav>
@@ -224,31 +224,31 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
               aria-label="In This Article"
               className="mt-10 border border-[#C5A05B]/15 bg-[#0D0D0D] p-6 sm:p-8"
             >
-              <p className="text-[11px] font-medium tracking-[0.22em] text-[#C5A05B] uppercase">
+              <p className="text-xs font-medium tracking-[0.18em] text-[#C5A05B] uppercase">
                 In This Guide
               </p>
-              <ol className="mt-4 space-y-2.5">
+              <ol className="mt-3 space-y-1">
                 {activeArticle.sections.map((section, idx) => (
-                  <li key={section.id} className="flex items-baseline gap-3 text-sm">
+                  <li key={section.id} className="flex items-center gap-3 text-sm">
                     <span className="font-serif text-xs text-[#80633C] tabular-nums">
                       0{idx + 1}
                     </span>
                     <a
                       href={`#${section.id}`}
-                      className="text-[#EEE9DC]/78 transition-colors hover:text-[#C5A05B]"
+                      className="inline-flex min-h-[44px] flex-1 items-center py-1.5 text-[#EEE9DC]/80 transition-colors hover:text-[#C5A05B] lg:min-h-[34px]"
                     >
                       {section.heading}
                     </a>
                   </li>
                 ))}
                 {activeArticle.faqs && activeArticle.faqs.length > 0 && (
-                  <li className="flex items-baseline gap-3 text-sm">
+                  <li className="flex items-center gap-3 text-sm">
                     <span className="font-serif text-xs text-[#80633C] tabular-nums">
                       0{activeArticle.sections.length + 1}
                     </span>
                     <a
                       href="#frequently-asked-questions"
-                      className="text-[#EEE9DC]/78 transition-colors hover:text-[#C5A05B]"
+                      className="inline-flex min-h-[44px] flex-1 items-center py-1.5 text-[#EEE9DC]/80 transition-colors hover:text-[#C5A05B] lg:min-h-[34px]"
                     >
                       Frequently Asked Questions
                     </a>
@@ -329,7 +329,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
               aria-labelledby="faq-heading"
               className="my-16 scroll-mt-28 border border-[#C5A05B]/20 bg-[#0D0D0D] p-7 sm:p-10"
             >
-              <p className="text-[11px] font-medium tracking-[0.24em] text-[#C5A05B] uppercase">
+              <p className="text-xs font-medium tracking-[0.18em] text-[#C5A05B] uppercase">
                 Editorial Reference
               </p>
               <h2
@@ -342,14 +342,14 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
               <div className="mt-8 divide-y divide-[#C5A05B]/15 border-t border-[#C5A05B]/15">
                 {activeArticle.faqs.map((faq, idx) => (
                   <div key={faq.question} className="py-6 first:pt-6 last:pb-0">
-                    <div className="flex items-baseline gap-4">
+                    <div className="flex items-baseline gap-3.5 sm:gap-4">
                       <span
-                        className="shrink-0 font-serif text-xs tracking-[0.16em] text-[#C5A05B] tabular-nums"
+                        className="shrink-0 font-serif text-xs tracking-[0.14em] text-[#C5A05B] tabular-nums"
                         aria-hidden="true"
                       >
                         0{idx + 1}
                       </span>
-                      <div className="max-w-[66ch]">
+                      <div className="min-w-0 max-w-[66ch]">
                         <h3 className="font-serif text-xl leading-snug font-normal tracking-[0.01em] text-[#EEE9DC] sm:text-[1.35rem]">
                           {faq.question}
                         </h3>
@@ -366,7 +366,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
 
           {/* Responsible Adult Audience Note */}
           <div className="border border-[#263A32] bg-[#263A32]/15 px-6 py-5">
-            <p className="text-[11px] font-medium tracking-[0.2em] text-[#C5A05B] uppercase">
+            <p className="text-xs font-medium tracking-[0.16em] text-[#C5A05B] uppercase">
               Responsible Enjoyment
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[#EEE9DC]/72">
@@ -397,10 +397,10 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                         {item.description}
                       </p>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                       Visit Page{' '}
                       <ArrowRight
-                        className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                        className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-1"
                         aria-hidden="true"
                       />
                     </span>
@@ -426,17 +426,17 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                   className="group flex flex-col justify-between border border-[#C5A05B]/15 bg-[#111111] p-5 transition-colors hover:border-[#C5A05B]/45"
                 >
                   <div>
-                    <p className="text-[11px] tracking-[0.16em] text-[#C5A05B] uppercase">
+                    <p className="text-xs tracking-[0.14em] text-[#C5A05B] uppercase">
                       {item.category} · {item.readTime}
                     </p>
                     <h3 className="mt-2.5 font-serif text-xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
                       {item.title}
                     </h3>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
                     Read Full Guide{' '}
                     <ArrowRight
-                      className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                      className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </span>
@@ -502,9 +502,9 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                 priority
               />
             </div>
-            <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
+            <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-6 lg:p-12">
               <div>
-                <div className="flex flex-wrap items-center gap-2.5 text-[11px] tracking-[0.2em] text-[#C5A05B] uppercase">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                   <span>Featured Guide</span>
                   <span aria-hidden="true" className="text-[#80633C]">
                     ·
@@ -521,14 +521,14 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                 </p>
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-[#C5A05B]/15 pt-6 text-xs">
-                <span className="text-[#EEE9DC]/55">
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#C5A05B]/15 pt-6 text-xs">
+                <span className="text-[#EEE9DC]/60">
                   {featuredArticle.dateLabel} · {featuredArticle.readTime}
                 </span>
-                <span className="inline-flex items-center gap-2 tracking-[0.18em] whitespace-nowrap text-[#C5A05B] uppercase">
+                <span className="inline-flex items-center gap-2 tracking-[0.16em] whitespace-nowrap text-[#C5A05B] uppercase">
                   Read Full Guide{' '}
                   <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
@@ -552,10 +552,10 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`cursor-pointer border px-4 py-2 text-xs tracking-[0.15em] whitespace-nowrap uppercase transition-colors ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center border px-4 py-2 text-xs tracking-[0.14em] whitespace-nowrap uppercase transition-colors lg:min-h-[38px] ${
                   active
                     ? 'border-[#C5A05B] bg-[#C5A05B] font-medium text-[#080808]'
-                    : 'border-[#EEE9DC]/12 text-[#EEE9DC]/70 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
+                    : 'border-[#EEE9DC]/15 text-[#EEE9DC]/75 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
                 }`}
               >
                 {category}
@@ -593,12 +593,12 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                   />
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.16em] text-[#C5A05B] uppercase">
+                      <div className="flex flex-wrap items-center gap-2 text-xs tracking-[0.14em] text-[#C5A05B] uppercase">
                         <span>{article.category}</span>
                         <span aria-hidden="true" className="text-[#80633C]">
                           ·
                         </span>
-                        <span className="text-[#EEE9DC]/55">{article.readTime}</span>
+                        <span className="text-[#EEE9DC]/60">{article.readTime}</span>
                       </div>
                       <h2 className="mt-3 font-serif text-2xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
                         {article.title}
@@ -607,12 +607,12 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
                         {article.excerpt}
                       </p>
                     </div>
-                    <div className="mt-6 flex items-center justify-between border-t border-[#C5A05B]/10 pt-4 text-[11px] tracking-[0.16em] uppercase">
-                      <span className="text-[#EEE9DC]/45">{article.dateLabel}</span>
+                    <div className="mt-6 flex items-center justify-between border-t border-[#C5A05B]/10 pt-4 text-xs tracking-[0.14em] uppercase">
+                      <span className="text-[#EEE9DC]/55">{article.dateLabel}</span>
                       <span className="inline-flex items-center gap-1.5 text-[#C5A05B]">
                         Read Article{' '}
                         <ArrowRight
-                          className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                          className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-1"
                           aria-hidden="true"
                         />
                       </span>

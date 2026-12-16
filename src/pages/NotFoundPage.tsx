@@ -67,14 +67,14 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
             VARELION.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <SpaLink
               route={{ page: 'home' }}
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-2.5 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-[#C5A05B] px-6 py-3.5 text-center text-xs font-medium tracking-[0.18em] text-[#080808] uppercase transition-colors hover:bg-[#d4b270] sm:px-7 sm:tracking-[0.2em] sm:whitespace-nowrap"
             >
               <ArrowLeft
-                className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+                className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-x-1"
                 aria-hidden="true"
               />
               <span>Return to Home</span>
@@ -83,7 +83,7 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
             <SpaLink
               route={{ page: 'collection' }}
               onNavigate={onNavigate}
-              className="inline-flex items-center border border-[#C5A05B]/45 px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+              className="inline-flex min-h-[48px] items-center justify-center border border-[#C5A05B]/45 px-6 py-3.5 text-center text-xs font-medium tracking-[0.18em] text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B] sm:px-7 sm:tracking-[0.2em] sm:whitespace-nowrap"
             >
               Explore The Collection
             </SpaLink>
@@ -110,10 +110,10 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
                   {item.description}
                 </p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                 Visit Page{' '}
                 <ArrowRight
-                  className="h-3 w-3 transition-transform group-hover:translate-x-1"
+                  className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </span>

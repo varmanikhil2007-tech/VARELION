@@ -87,7 +87,7 @@ export function HousePage({ onNavigate }: HousePageProps) {
             <p className="mt-5 font-serif text-2xl tracking-[0.28em] text-[#EEE9DC]">
               VARELION
             </p>
-            <p className="mt-1.5 text-[11px] tracking-[0.24em] text-[#C5A05B] uppercase">
+            <p className="mt-1.5 text-xs tracking-[0.2em] text-[#C5A05B] uppercase">
               Original Heraldic Crest
             </p>
           </div>
@@ -140,11 +140,11 @@ export function HousePage({ onNavigate }: HousePageProps) {
               <SpaLink
                 route={{ page: 'article', slug: 'varelion-crest-design' }}
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-2 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+                className="group inline-flex min-h-[44px] items-center gap-2 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC] lg:min-h-0"
               >
                 <span>Read Anatomy of the VARELION Crest</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </SpaLink>
@@ -177,10 +177,10 @@ export function HousePage({ onNavigate }: HousePageProps) {
 
             {/* Transparent Editable Corporate Dossier Notice */}
             <div className="mt-8 border border-[#C5A05B]/25 bg-[#111111] p-6">
-              <p className="text-[11px] font-medium tracking-[0.2em] text-[#C5A05B] uppercase">
+              <p className="text-xs font-medium tracking-[0.16em] text-[#C5A05B] uppercase">
                 Verified House Record — Editable Corporate Placeholder
               </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#EEE9DC]/68">
+              <p className="mt-2.5 text-xs leading-relaxed text-[#EEE9DC]/70">
                 Corporate registration details, founding leadership biography, confirmed country
                 of origin, and licensed production partner announcements will be published in
                 this dossier once formally verified by The House of VARELION. No unconfirmed
@@ -188,29 +188,29 @@ export function HousePage({ onNavigate }: HousePageProps) {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <SpaLink
                 route={{ page: 'collection' }}
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-2.5 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-[#C5A05B] px-5 py-3 text-center text-xs font-medium tracking-[0.16em] text-[#080808] uppercase transition-colors hover:bg-[#d4b270] sm:px-6 sm:tracking-[0.2em] sm:whitespace-nowrap"
               >
                 <span>Explore the Spirits Collection</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </SpaLink>
               <SpaLink
                 route={{ page: 'craftsmanship' }}
                 onNavigate={onNavigate}
-                className="inline-flex items-center border border-[#C5A05B]/40 px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+                className="inline-flex min-h-[48px] items-center justify-center border border-[#C5A05B]/40 px-5 py-3 text-center text-xs font-medium tracking-[0.16em] text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B] sm:px-6 sm:tracking-[0.2em] sm:whitespace-nowrap"
               >
                 Review Craftsmanship Standards
               </SpaLink>
               <SpaLink
                 route={{ page: 'article', slug: 'premium-spirits-brand-packaging' }}
                 onNavigate={onNavigate}
-                className="border-b border-[#C5A05B]/50 pb-0.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors hover:border-[#EEE9DC] hover:text-[#EEE9DC]"
+                className="inline-flex min-h-[44px] items-center border-b border-[#C5A05B]/50 py-1 text-xs tracking-[0.14em] text-[#C5A05B] uppercase transition-colors hover:border-[#EEE9DC] hover:text-[#EEE9DC] lg:min-h-0"
               >
                 Read: What Defines a Premium Spirits Brand?
               </SpaLink>

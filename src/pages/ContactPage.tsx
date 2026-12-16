@@ -237,10 +237,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <button
                         type="button"
                         onClick={() => handleSelectDesk(desk.defaultType)}
-                        className={`shrink-0 cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.18em] whitespace-nowrap uppercase transition-colors ${
+                        className={`inline-flex min-h-[44px] min-w-[84px] shrink-0 cursor-pointer items-center justify-center border px-3.5 py-2 text-xs tracking-[0.14em] whitespace-nowrap uppercase transition-colors lg:min-h-[36px] ${
                           isSelected
                             ? 'border-[#C5A05B] bg-[#C5A05B]/15 text-[#C5A05B]'
-                            : 'border-[#EEE9DC]/15 text-[#EEE9DC]/65 hover:border-[#C5A05B]/50 hover:text-[#C5A05B]'
+                            : 'border-[#EEE9DC]/15 text-[#EEE9DC]/75 hover:border-[#C5A05B]/50 hover:text-[#C5A05B]'
                         }`}
                       >
                         {isSelected ? 'Selected' : 'Select'}
@@ -252,33 +252,33 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
 
             <div className="border border-[#C5A05B]/15 bg-[#111111] p-5">
-              <p className="text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase">
+              <p className="text-xs tracking-[0.16em] text-[#C5A05B] uppercase">
                 Registered Address Placeholder
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#EEE9DC]/65">
+              <p className="mt-2 text-xs leading-relaxed text-[#EEE9DC]/70">
                 {SITE_BRAND.contactPlaceholders.headquarters}.{' '}
                 {SITE_BRAND.contactPlaceholders.corporateEntity}.
               </p>
               {onNavigate && (
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#C5A05B]/15 pt-4 text-xs">
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#C5A05B]/15 pt-4 text-xs">
                   <SpaLink
                     route={{ page: 'collection' }}
                     onNavigate={onNavigate}
-                    className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+                    className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
                   >
                     Explore the Spirits Collection
                   </SpaLink>
                   <SpaLink
                     route={{ page: 'craftsmanship' }}
                     onNavigate={onNavigate}
-                    className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+                    className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
                   >
                     Craftsmanship Standards
                   </SpaLink>
                   <SpaLink
                     route={{ page: 'house' }}
                     onNavigate={onNavigate}
-                    className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+                    className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
                   >
                     The House Philosophy
                   </SpaLink>
@@ -288,7 +288,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           </div>
 
           {/* Right: Functional Validated Contact Form */}
-          <div id="varelion-enquiry-form" className="lg:col-span-7">
+          <div id="varelion-enquiry-form" className="scroll-mt-24 lg:col-span-7">
             <div className="border border-[#C5A05B]/20 bg-[#111111] p-6 sm:p-10">
               <p className="text-xs tracking-[0.22em] text-[#C5A05B] uppercase">
                 Direct Enquiry Form
@@ -357,7 +357,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div>
                     <label
                       htmlFor="fullName"
-                      className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase"
+                      className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                     >
                       Full Name <span className="text-[#C5A05B]">*</span>
                     </label>
@@ -371,7 +371,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       onChange={(e) => handleFieldChange('fullName', e.target.value)}
                       placeholder="e.g., Eleanor Vance"
                       aria-invalid={Boolean(errors.fullName)}
-                      className="mt-2 w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-sm text-[#EEE9DC] placeholder-[#EEE9DC]/30 transition-colors focus:border-[#C5A05B] focus:outline-none"
+                      className="mt-2 min-h-[46px] w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-base text-[#EEE9DC] placeholder-[#EEE9DC]/35 transition-colors focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                     {errors.fullName && (
                       <p className="mt-1.5 text-xs text-red-300">{errors.fullName}</p>
@@ -381,7 +381,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div>
                     <label
                       htmlFor="businessEmail"
-                      className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase"
+                      className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                     >
                       Business Email <span className="text-[#C5A05B]">*</span>
                     </label>
@@ -395,7 +395,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       onChange={(e) => handleFieldChange('businessEmail', e.target.value)}
                       placeholder="name@organization.com"
                       aria-invalid={Boolean(errors.businessEmail)}
-                      className="mt-2 w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-sm text-[#EEE9DC] placeholder-[#EEE9DC]/30 transition-colors focus:border-[#C5A05B] focus:outline-none"
+                      className="mt-2 min-h-[46px] w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-base text-[#EEE9DC] placeholder-[#EEE9DC]/35 transition-colors focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                     {errors.businessEmail && (
                       <p className="mt-1.5 text-xs text-red-300">{errors.businessEmail}</p>
@@ -407,7 +407,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div>
                     <label
                       htmlFor="company"
-                      className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase"
+                      className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                     >
                       Company / Organization <span className="text-[#C5A05B]">*</span>
                     </label>
@@ -421,7 +421,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       onChange={(e) => handleFieldChange('company', e.target.value)}
                       placeholder="Organization name"
                       aria-invalid={Boolean(errors.company)}
-                      className="mt-2 w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-sm text-[#EEE9DC] placeholder-[#EEE9DC]/30 transition-colors focus:border-[#C5A05B] focus:outline-none"
+                      className="mt-2 min-h-[46px] w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-base text-[#EEE9DC] placeholder-[#EEE9DC]/35 transition-colors focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                     {errors.company && (
                       <p className="mt-1.5 text-xs text-red-300">{errors.company}</p>
@@ -431,7 +431,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div>
                     <label
                       htmlFor="country"
-                      className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase"
+                      className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                     >
                       Country / Market <span className="text-[#C5A05B]">*</span>
                     </label>
@@ -445,7 +445,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       onChange={(e) => handleFieldChange('country', e.target.value)}
                       placeholder="e.g., United Kingdom"
                       aria-invalid={Boolean(errors.country)}
-                      className="mt-2 w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-sm text-[#EEE9DC] placeholder-[#EEE9DC]/30 transition-colors focus:border-[#C5A05B] focus:outline-none"
+                      className="mt-2 min-h-[46px] w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-base text-[#EEE9DC] placeholder-[#EEE9DC]/35 transition-colors focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                     {errors.country && (
                       <p className="mt-1.5 text-xs text-red-300">{errors.country}</p>
@@ -456,7 +456,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <div>
                   <label
                     htmlFor="enquiryType"
-                    className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase"
+                    className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                   >
                     Enquiry Type <span className="text-[#C5A05B]">*</span>
                   </label>
@@ -467,7 +467,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     onChange={(e) =>
                       handleFieldChange('enquiryType', e.target.value as EnquiryType)
                     }
-                    className="mt-2 w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-sm text-[#EEE9DC] transition-colors focus:border-[#C5A05B] focus:outline-none"
+                    className="mt-2 min-h-[46px] w-full border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-base text-[#EEE9DC] transition-colors focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                   >
                     {ENQUIRY_TYPES.map((type) => (
                       <option key={type} value={type} className="bg-[#080808] text-[#EEE9DC]">
@@ -483,7 +483,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase"
+                    className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                   >
                     Message <span className="text-[#C5A05B]">*</span>
                   </label>
@@ -497,31 +497,31 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     onChange={(e) => handleFieldChange('message', e.target.value)}
                     placeholder="Please share details regarding your market, enquiry scope, or timeline..."
                     aria-invalid={Boolean(errors.message)}
-                    className="mt-2 w-full resize-y border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-sm leading-relaxed text-[#EEE9DC] placeholder-[#EEE9DC]/30 transition-colors focus:border-[#C5A05B] focus:outline-none"
+                    className="mt-2 w-full resize-y border border-[#C5A05B]/25 bg-[#080808] px-4 py-3 text-base leading-relaxed text-[#EEE9DC] placeholder-[#EEE9DC]/35 transition-colors focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                   />
                   <div className="mt-1.5 flex items-center justify-between text-xs">
                     {errors.message ? (
                       <span className="text-red-300">{errors.message}</span>
                     ) : (
-                      <span className="text-[#EEE9DC]/45">Minimum 20 characters</span>
+                      <span className="text-[#EEE9DC]/55">Minimum 20 characters</span>
                     )}
-                    <span className="text-[#EEE9DC]/45 tabular-nums">
+                    <span className="text-[#EEE9DC]/55 tabular-nums">
                       {values.message.length} / 2500
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col items-start justify-between gap-4 border-t border-[#C5A05B]/15 pt-6 sm:flex-row sm:items-center">
-                  <p className="max-w-xs text-xs leading-relaxed text-[#EEE9DC]/50">
+                <div className="flex flex-col items-stretch justify-between gap-4 border-t border-[#C5A05B]/15 pt-6 sm:flex-row sm:items-center">
+                  <p className="max-w-xs text-xs leading-relaxed text-[#EEE9DC]/55">
                     Submissions are validated and processed directly by the House backend API.
                     For adults of legal drinking age only.
                   </p>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex cursor-pointer items-center gap-2.5 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
-                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Send className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{isSubmitting ? 'Submitting…' : 'Submit Enquiry'}</span>
                   </button>
                 </div>

@@ -40,11 +40,11 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
               className="group inline-flex items-center gap-3.5 text-left"
             >
               <VarelionCrest size={42} />
-              <div>
+              <div className="min-w-0">
                 <p className="font-serif text-2xl tracking-[0.26em] text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
                   {SITE_BRAND.name}
                 </p>
-                <p className="mt-0.5 text-[10px] tracking-[0.26em] text-[#C5A05B]">
+                <p className="mt-0.5 text-xs tracking-[0.2em] text-[#C5A05B]">
                   {SITE_BRAND.fullName}
                 </p>
               </div>
@@ -64,13 +64,13 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
             <h2 className="font-sans text-xs font-medium tracking-[0.22em] text-[#C5A05B] uppercase">
               Navigation
             </h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-1">
               {HOUSE_LINKS.map((link) => (
                 <li key={link.label}>
                   <SpaLink
                     route={link.route}
                     onNavigate={onNavigate}
-                    className="text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B] lg:min-h-[34px] lg:min-w-0"
                   >
                     {link.label}
                   </SpaLink>
@@ -84,13 +84,13 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
             <h2 className="font-sans text-xs font-medium tracking-[0.22em] text-[#C5A05B] uppercase">
               Legal & Governance
             </h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-1">
               {LEGAL_LINKS.map((item) => (
                 <li key={item.doc}>
                   <SpaLink
                     route={{ page: 'legal', doc: item.doc }}
                     onNavigate={onNavigate}
-                    className="text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-[#EEE9DC]/75 transition-colors duration-200 hover:text-[#C5A05B] lg:min-h-[34px] lg:min-w-0"
                   >
                     {item.label}
                   </SpaLink>
@@ -114,25 +114,25 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
               <SpaLink
                 route={{ page: 'contact' }}
                 onNavigate={onNavigate}
-                className="mt-1 inline-block border-b border-[#C5A05B]/50 pb-0.5 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#EEE9DC]"
+                className="mt-1 inline-flex min-h-[44px] items-center border-b border-[#C5A05B]/50 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#EEE9DC] lg:min-h-0 lg:pb-0.5"
               >
                 Contact Trade & Media Desk
               </SpaLink>
             </div>
 
             <div className="mt-7">
-              <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+              <p className="text-xs tracking-[0.16em] text-[#80633C] uppercase">
                 Channels (Configurable Placeholders)
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#EEE9DC]/65">
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#EEE9DC]/65">
                 {SITE_BRAND.socialPlaceholders.map((social, index) => (
-                  <span key={social.label} className="inline-flex items-center gap-4">
+                  <span key={social.label} className="inline-flex items-center gap-3">
                     <SpaLink
                       route={{ page: 'contact' }}
                       onNavigate={onNavigate}
                       title={`${social.label} (${social.handle}) — Configurable placeholder link`}
                       aria-label={`${social.label} channel placeholder — open VARELION Contact Desk`}
-                      className="transition-colors hover:text-[#C5A05B]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors hover:text-[#C5A05B] lg:min-h-[32px] lg:min-w-0"
                     >
                       {social.label}
                     </SpaLink>
@@ -159,20 +159,20 @@ export function Footer({ jurisdiction, onNavigate, onResetAgeGate }: FooterProps
                 {jurisdiction.legalNotice} {jurisdiction.advertisingNote}
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-5 text-xs">
+            <div className="flex flex-wrap items-center gap-4 text-xs">
               <a
                 href={jurisdiction.resourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${jurisdiction.resourceLabel} responsible drinking guidance (opens in a new tab)`}
-                className="text-[#EEE9DC]/70 underline decoration-[#80633C] underline-offset-4 transition-colors hover:text-[#C5A05B]"
+                className="inline-flex min-h-[44px] items-center text-[#EEE9DC]/75 underline decoration-[#80633C] underline-offset-4 transition-colors hover:text-[#C5A05B] lg:min-h-[36px]"
               >
                 {jurisdiction.resourceLabel}
               </a>
               <button
                 type="button"
                 onClick={onResetAgeGate}
-                className="cursor-pointer border border-[#C5A05B]/35 px-3.5 py-2 text-[11px] tracking-[0.16em] whitespace-nowrap text-[#EEE9DC]/85 uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center border border-[#C5A05B]/35 px-4 py-2 text-center text-xs tracking-[0.14em] text-[#EEE9DC]/85 uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
               >
                 Change Jurisdiction
               </button>

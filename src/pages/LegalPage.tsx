@@ -20,14 +20,14 @@ export function LegalPage({ docId, onNavigate }: LegalPageProps) {
   return (
     <div className="bg-[#080808] pt-24 pb-24 text-[#EEE9DC] lg:pt-32">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        <div className="border-b border-[#C5A05B]/15 pb-6">
+        <div className="border-b border-[#C5A05B]/15 pb-4 lg:pb-6">
           <SpaLink
             route={{ page: 'home' }}
             onNavigate={onNavigate}
-            className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-[#EEE9DC]/75 uppercase transition-colors hover:text-[#C5A05B]"
+            className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs tracking-[0.18em] text-[#EEE9DC]/80 uppercase transition-colors hover:text-[#C5A05B] lg:min-h-0"
           >
             <ArrowLeft
-              className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
+              className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-x-1"
               aria-hidden="true"
             />
             <span>Return to The House of VARELION</span>
@@ -44,10 +44,10 @@ export function LegalPage({ docId, onNavigate }: LegalPageProps) {
                 route={{ page: 'legal', doc: tab.id }}
                 onNavigate={onNavigate}
                 aria-current={active ? 'page' : undefined}
-                className={`border px-4 py-2 text-xs tracking-[0.15em] whitespace-nowrap uppercase transition-colors ${
+                className={`inline-flex min-h-[44px] items-center border px-4 py-2 text-xs tracking-[0.14em] uppercase transition-colors lg:min-h-[38px] ${
                   active
                     ? 'border-[#C5A05B] bg-[#C5A05B] font-medium text-[#080808]'
-                    : 'border-[#EEE9DC]/15 text-[#EEE9DC]/70 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
+                    : 'border-[#EEE9DC]/15 text-[#EEE9DC]/75 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
                 }`}
               >
                 {tab.label}

@@ -180,22 +180,22 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
             bottling facilities, and technical certifications will be published as formal
             agreements and market licences are finalized.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <SpaLink
               route={{ page: 'collection' }}
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-2.5 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-[#C5A05B] px-5 py-3 text-center text-xs font-medium tracking-[0.16em] text-[#080808] uppercase transition-colors hover:bg-[#d4b270] sm:px-6 sm:tracking-[0.2em] sm:whitespace-nowrap"
             >
               <span>Explore the Spirits Collection</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </SpaLink>
             <SpaLink
               route={{ page: 'contact' }}
               onNavigate={onNavigate}
-              className="inline-flex items-center border border-[#C5A05B]/45 px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+              className="inline-flex min-h-[48px] items-center justify-center border border-[#C5A05B]/45 px-5 py-3 text-center text-xs font-medium tracking-[0.16em] text-[#EEE9DC] uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B] sm:px-6 sm:tracking-[0.2em] sm:whitespace-nowrap"
             >
               Supplier & Partner Enquiries
             </SpaLink>
@@ -204,14 +204,14 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
             <SpaLink
               route={{ page: 'article', slug: 'luxury-spirits-craftsmanship-quality' }}
               onNavigate={onNavigate}
-              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               Read: The Art of Luxury Spirits Craftsmanship & Quality
             </SpaLink>
             <SpaLink
               route={{ page: 'article', slug: 'premium-spirits-brand-packaging' }}
               onNavigate={onNavigate}
-              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               Read: Luxury Spirits Packaging Design & Brand Identity
             </SpaLink>

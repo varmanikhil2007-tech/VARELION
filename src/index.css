@@ -18,12 +18,13 @@
     color: #EEE9DC;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: #080808;
     color: #EEE9DC;
-    overflow-x: hidden;
+    overflow-x: clip;
     letter-spacing: 0.01em;
   }
 

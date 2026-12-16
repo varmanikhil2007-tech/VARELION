@@ -32,13 +32,18 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!mobileOpen) {
       document.body.style.overflow = '';
+      return;
     }
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileOpen]);
 
@@ -59,7 +64,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             route={{ page: 'home' }}
             onNavigate={onNavigate}
             onAfterNavigate={closeMobile}
-            className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-left"
+            className="group flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap text-left sm:gap-3"
             aria-label="VARELION — Return to Home"
           >
             <VarelionCrest
@@ -124,8 +129,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="animate-varelion-swap fixed inset-0 z-30 flex flex-col bg-[#080808] pt-24 pb-10 lg:hidden">
-          <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between px-8">
+        <div className="animate-varelion-swap fixed inset-0 z-30 flex flex-col overflow-y-auto overscroll-contain bg-[#080808] pt-24 pb-10 lg:hidden">
+          <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between px-6 sm:px-8">
             <nav aria-label="Mobile Navigation" className="flex flex-col border-t border-[#C5A05B]/15">
               {NAV_ITEMS.map((item, idx) => {
                 const isActive = item.matchPages.includes(currentRoute.page);

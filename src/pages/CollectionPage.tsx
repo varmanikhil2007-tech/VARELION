@@ -69,10 +69,10 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveFilter(option.value)}
-                className={`cursor-pointer border px-4 py-2 text-xs tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-200 ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center border px-4 py-2 text-xs tracking-[0.14em] whitespace-nowrap uppercase transition-colors duration-200 lg:min-h-[38px] ${
                   isSelected
                     ? 'border-[#C5A05B] bg-[#C5A05B] font-medium text-[#080808]'
-                    : 'border-[#EEE9DC]/12 text-[#EEE9DC]/70 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
+                    : 'border-[#EEE9DC]/15 text-[#EEE9DC]/75 hover:border-[#C5A05B]/50 hover:text-[#EEE9DC]'
                 }`}
               >
                 {option.label}
@@ -143,10 +143,10 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                   </p>
 
                   <div className="mt-6 border-t border-[#C5A05B]/15 pt-6">
-                    <p className="text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+                    <p className="text-xs tracking-[0.16em] text-[#80633C] uppercase">
                       Visual Direction & Character
                     </p>
-                    <ul className="mt-3 grid grid-cols-1 gap-2 text-sm font-light text-[#EEE9DC]/70 sm:grid-cols-2">
+                    <ul className="mt-3 grid grid-cols-1 gap-2 text-sm font-light text-[#EEE9DC]/72 sm:grid-cols-2">
                       {product.visualDirection.slice(0, 4).map((point) => (
                         <li key={point} className="flex items-start gap-2.5">
                           <span
@@ -159,20 +159,20 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                     </ul>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-6">
+                  <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
                     <SpaLink
                       route={{ page: 'product', slug: product.slug }}
                       onNavigate={onNavigate}
-                      className="group inline-flex items-center gap-3 bg-[#C5A05B] px-6 py-3 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+                      className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-[#C5A05B] px-5 py-3 text-center text-xs font-medium tracking-[0.16em] text-[#080808] uppercase transition-colors hover:bg-[#d4b270] sm:w-auto sm:px-6 sm:tracking-[0.2em] sm:whitespace-nowrap"
                     >
                       <span>Explore {product.name}</span>
                       <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                        className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                         aria-hidden="true"
                       />
                     </SpaLink>
 
-                    <span className="text-xs text-[#EEE9DC]/50">
+                    <span className="text-xs text-[#EEE9DC]/55">
                       Personality: {product.personality}
                     </span>
                   </div>
@@ -183,35 +183,35 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
         </div>
 
         {/* Curated Reading & Responsible Showcase Note */}
-        <div className="mt-20 border border-[#C5A05B]/20 bg-[#111111] p-7 text-center">
-          <p className="text-xs tracking-[0.22em] text-[#C5A05B] uppercase">
+        <div className="mt-20 border border-[#C5A05B]/20 bg-[#111111] p-6 text-center sm:p-7">
+          <p className="text-xs tracking-[0.2em] text-[#C5A05B] uppercase">
             Presentation & Licensing Notice
           </p>
-          <p className="mx-auto mt-3 max-w-3xl text-xs leading-relaxed text-[#EEE9DC]/65">
+          <p className="mx-auto mt-3 max-w-3xl text-xs leading-relaxed text-[#EEE9DC]/70">
             This catalogue serves as an official brand presentation for The House of VARELION.
             Verified ABV, origin, and tasting specifications will be updated upon final
             production partner sign-off. No online retail checkout or alcohol delivery is
             offered on this website.
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-[#C5A05B]/15 pt-5 text-xs">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#C5A05B]/15 pt-5 text-xs">
             <SpaLink
               route={{ page: 'article', slug: 'vodka-whisky-rum-gin-guide' }}
               onNavigate={onNavigate}
-              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               Guide: Vodka, Whisky, Rum & Gin Categories
             </SpaLink>
             <SpaLink
               route={{ page: 'article', slug: 'premium-spirits-brand-packaging' }}
               onNavigate={onNavigate}
-              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               Essay: Luxury Spirits Packaging & Identity
             </SpaLink>
             <SpaLink
               route={{ page: 'craftsmanship' }}
               onNavigate={onNavigate}
-              className="text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A05B] underline decoration-[#C5A05B]/45 underline-offset-4 transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               VARELION Craftsmanship Standards
             </SpaLink>

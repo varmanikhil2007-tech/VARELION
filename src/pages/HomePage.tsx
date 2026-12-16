@@ -33,7 +33,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <VarelionCrest size={48} />
               <div className="h-10 w-px bg-[#C5A05B]/35" aria-hidden="true" />
               <div>
-                <p className="text-[11px] font-medium tracking-[0.28em] text-[#C5A05B] uppercase">
+                <p className="text-xs font-medium tracking-[0.24em] text-[#C5A05B] uppercase sm:tracking-[0.28em]">
                   {SITE_BRAND.fullName}
                 </p>
                 <p className="mt-1 text-xs tracking-[0.16em] text-[#EEE9DC]/60">
@@ -54,15 +54,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <SpaLink
                 route={{ page: 'collection' }}
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-3 bg-[#C5A05B] px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#080808] uppercase transition-colors duration-200 hover:bg-[#d4b270]"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-3 bg-[#C5A05B] px-5 py-3.5 text-center text-xs font-medium tracking-[0.16em] text-[#080808] uppercase transition-colors duration-200 hover:bg-[#d4b270] sm:px-7 sm:tracking-[0.2em] sm:whitespace-nowrap"
               >
                 <span>Explore the Spirits Collection</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </SpaLink>
@@ -70,15 +70,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <SpaLink
                 route={{ page: 'house' }}
                 onNavigate={onNavigate}
-                className="inline-flex items-center border border-[#C5A05B]/45 px-7 py-3.5 text-xs font-medium tracking-[0.2em] whitespace-nowrap text-[#EEE9DC] uppercase transition-colors duration-200 hover:border-[#C5A05B] hover:text-[#C5A05B]"
+                className="inline-flex min-h-[48px] items-center justify-center border border-[#C5A05B]/45 px-5 py-3.5 text-center text-xs font-medium tracking-[0.16em] text-[#EEE9DC] uppercase transition-colors duration-200 hover:border-[#C5A05B] hover:text-[#C5A05B] sm:px-7 sm:tracking-[0.2em] sm:whitespace-nowrap"
               >
                 Discover The House of VARELION
               </SpaLink>
             </div>
 
             {/* Quiet Hero Edition Selector (lets visitors preview all 6 bottles on the hero plinth) */}
-            <div className="mt-14 w-full max-w-lg border-t border-[#C5A05B]/15 pt-6">
-              <div className="flex items-center justify-between text-[11px] tracking-[0.2em] text-[#EEE9DC]/55 uppercase">
+            <div className="mt-12 w-full max-w-lg border-t border-[#C5A05B]/15 pt-6 sm:mt-14">
+              <div className="flex items-center justify-between text-xs tracking-[0.16em] text-[#EEE9DC]/60 uppercase">
                 <span>Featured Vessel</span>
                 <span className="text-[#C5A05B]">
                   {heroBottle.indexNumber} / 0{PRODUCTS.length}
@@ -93,10 +93,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       key={bottle.id}
                       type="button"
                       onClick={() => setActiveHeroIndex(idx)}
-                      className={`cursor-pointer border px-3 py-1.5 text-[11px] tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-150 ${
+                      className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3 py-2 text-xs tracking-[0.12em] uppercase transition-colors duration-150 lg:min-h-[34px] lg:py-1.5 lg:text-[11px] lg:tracking-[0.16em] ${
                         selected
                           ? 'border-[#C5A05B] bg-[#C5A05B]/12 text-[#C5A05B]'
-                          : 'border-[#EEE9DC]/12 text-[#EEE9DC]/60 hover:border-[#C5A05B]/40 hover:text-[#EEE9DC]'
+                          : 'border-[#EEE9DC]/15 text-[#EEE9DC]/70 hover:border-[#C5A05B]/40 hover:text-[#EEE9DC]'
                       }`}
                     >
                       {bottle.indexNumber} · {bottle.name.replace('VARELION ', '')}
@@ -126,17 +126,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     imgClassName="group-hover:scale-[1.03]"
                     priority
                   />
-                  <div className="flex items-end justify-between border-t border-[#C5A05B]/15 pt-4">
-                    <div>
-                      <p className="text-[11px] tracking-[0.22em] text-[#C5A05B] uppercase">
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[#C5A05B]/15 pt-4">
+                    <div className="min-w-0">
+                      <p className="text-xs tracking-[0.18em] text-[#C5A05B] uppercase">
                         {heroBottle.edition}
                       </p>
                       <p className="mt-1 font-serif text-xl tracking-[0.06em] text-[#EEE9DC]">
                         {heroBottle.name}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] whitespace-nowrap text-[#EEE9DC]/65 uppercase transition-colors group-hover:text-[#C5A05B]">
-                      Inspect Dossier <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    <span className="inline-flex min-h-[32px] items-center gap-1.5 text-xs tracking-[0.16em] whitespace-nowrap text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
+                      Inspect Dossier <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                     </span>
                   </div>
                 </SpaLink>
@@ -180,11 +180,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <SpaLink
               route={{ page: 'collection' }}
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-2.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               <span>View Full Spirits Collection</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </SpaLink>
@@ -209,7 +209,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     />
                   </div>
 
-                  <div className="mt-6 flex items-center gap-2.5 text-[11px] tracking-[0.2em] text-[#80633C] uppercase">
+                  <div className="mt-6 flex items-center gap-2.5 text-xs tracking-[0.16em] text-[#80633C] uppercase">
                     <span className="tabular-nums text-[#C5A05B]">{product.indexNumber}</span>
                     <span aria-hidden="true">·</span>
                     <span>{product.collectionTier}</span>
@@ -274,26 +274,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-6">
+            <div className="mt-10 flex flex-wrap gap-4 sm:gap-6">
               <SpaLink
                 route={{ page: 'craftsmanship' }}
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-2.5 border-b border-[#C5A05B] pb-1.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#C5A05B] py-1.5 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC] lg:min-h-0"
               >
                 <span>Explore Craftsmanship Standards</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </SpaLink>
               <SpaLink
                 route={{ page: 'house' }}
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-2.5 border-b border-[#EEE9DC]/30 pb-1.5 text-xs tracking-[0.2em] whitespace-nowrap text-[#EEE9DC]/80 uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B]"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#EEE9DC]/30 py-1.5 text-xs tracking-[0.16em] text-[#EEE9DC]/80 uppercase transition-colors hover:border-[#C5A05B] hover:text-[#C5A05B] lg:min-h-0"
               >
                 <span>Read The House Philosophy</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </SpaLink>
@@ -314,7 +314,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aspectClass="aspect-[3/4]"
                 imgClassName="group-hover:scale-[1.03]"
               />
-              <p className="mt-3 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase transition-colors group-hover:text-[#EEE9DC]">
+              <p className="mt-3 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors group-hover:text-[#EEE9DC]">
                 Faceted Crystal · {PRODUCTS[4].edition}
               </p>
             </SpaLink>
@@ -331,7 +331,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aspectClass="aspect-[3/4]"
                 imgClassName="group-hover:scale-[1.03]"
               />
-              <p className="mt-3 text-[11px] tracking-[0.18em] text-[#C5A05B] uppercase transition-colors group-hover:text-[#EEE9DC]">
+              <p className="mt-3 text-xs tracking-[0.16em] text-[#C5A05B] uppercase transition-colors group-hover:text-[#EEE9DC]">
                 Matte Ceramic · {PRODUCTS[5].edition}
               </p>
             </SpaLink>
@@ -369,11 +369,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <SpaLink
               route={{ page: 'journal' }}
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-2 text-xs tracking-[0.2em] whitespace-nowrap text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC]"
+              className="group inline-flex min-h-[44px] items-center gap-2 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:text-[#EEE9DC] lg:min-h-0"
             >
               <span>Read All Journal Guides</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </SpaLink>
@@ -399,10 +399,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   />
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-[#C5A05B] uppercase">
+                      <div className="flex items-center gap-2 text-xs tracking-[0.14em] text-[#C5A05B] uppercase">
                         <span>{article.category}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#EEE9DC]/55">{article.readTime}</span>
+                        <span className="text-[#EEE9DC]/60">{article.readTime}</span>
                       </div>
                       <h3 className="mt-3 font-serif text-2xl leading-snug font-normal text-[#EEE9DC] transition-colors group-hover:text-[#C5A05B]">
                         {article.title}
@@ -411,8 +411,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         {article.excerpt}
                       </p>
                     </div>
-                    <span className="mt-6 inline-flex items-center gap-2 text-[11px] tracking-[0.18em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
-                      Read Full Guide <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    <span className="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase transition-colors group-hover:text-[#C5A05B]">
+                      Read Full Guide <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                     </span>
                   </div>
                 </SpaLink>

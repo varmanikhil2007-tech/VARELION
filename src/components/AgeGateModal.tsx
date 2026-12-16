@@ -93,7 +93,7 @@ export function AgeGateModal({
           <p className="mt-5 font-serif text-2xl tracking-[0.28em] text-[#EEE9DC]">
             {SITE_BRAND.name}
           </p>
-          <p className="mt-1 text-[10px] tracking-[0.26em] text-[#C5A05B] uppercase">
+          <p className="mt-1 text-xs tracking-[0.2em] text-[#C5A05B] uppercase">
             {SITE_BRAND.tagline}
           </p>
           <div className="my-6 h-px w-16 bg-[#C5A05B]/45" aria-hidden="true" />
@@ -125,7 +125,7 @@ export function AgeGateModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${jurisdiction.resourceLabel} responsible drinking guidance (opens in a new tab)`}
-                className="inline-flex border border-[#C5A05B] px-6 py-3 text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
+                className="inline-flex min-h-[44px] items-center justify-center border border-[#C5A05B] px-6 py-3 text-center text-xs tracking-[0.18em] text-[#C5A05B] uppercase transition-colors hover:bg-[#C5A05B] hover:text-[#080808]"
               >
                 Visit {jurisdiction.resourceLabel}
               </a>
@@ -137,7 +137,7 @@ export function AgeGateModal({
                   setMonth('');
                   setYear('');
                 }}
-                className="cursor-pointer text-xs text-[#EEE9DC]/55 underline underline-offset-4 hover:text-[#EEE9DC]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center px-4 text-xs text-[#EEE9DC]/65 underline underline-offset-4 hover:text-[#EEE9DC]"
               >
                 Re-enter Date of Birth
               </button>
@@ -163,7 +163,7 @@ export function AgeGateModal({
               <div>
                 <label
                   htmlFor="age-jurisdiction"
-                  className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/70 uppercase"
+                  className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase"
                 >
                   Jurisdiction / Region
                 </label>
@@ -174,7 +174,7 @@ export function AgeGateModal({
                     setSelectedCode(e.target.value);
                     setErrorMsg(null);
                   }}
-                  className="mt-2 w-full border border-[#C5A05B]/30 bg-[#080808] px-4 py-3 text-sm text-[#EEE9DC] focus:border-[#C5A05B] focus:outline-none"
+                  className="mt-2 min-h-[46px] w-full border border-[#C5A05B]/30 bg-[#080808] px-4 py-3 text-base text-[#EEE9DC] focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                 >
                   {JURISDICTIONS.map((item) => (
                     <option
@@ -190,7 +190,7 @@ export function AgeGateModal({
 
               {/* Date of Birth Inputs */}
               <div>
-                <span className="block text-[11px] tracking-[0.18em] text-[#EEE9DC]/70 uppercase">
+                <span className="block text-xs tracking-[0.16em] text-[#EEE9DC]/75 uppercase">
                   Date of Birth
                 </span>
                 <div className="mt-2 grid grid-cols-3 gap-3">
@@ -206,7 +206,7 @@ export function AgeGateModal({
                       placeholder="DD"
                       value={day}
                       onChange={(e) => setDay(e.target.value.replace(/\D/g, ''))}
-                      className="w-full border border-[#C5A05B]/30 bg-[#080808] px-3 py-3 text-center text-sm tracking-[0.15em] text-[#EEE9DC] tabular-nums placeholder-[#EEE9DC]/30 focus:border-[#C5A05B] focus:outline-none"
+                      className="min-h-[46px] w-full border border-[#C5A05B]/30 bg-[#080808] px-3 py-3 text-center text-base tracking-[0.15em] text-[#EEE9DC] tabular-nums placeholder-[#EEE9DC]/35 focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -221,7 +221,7 @@ export function AgeGateModal({
                       placeholder="MM"
                       value={month}
                       onChange={(e) => setMonth(e.target.value.replace(/\D/g, ''))}
-                      className="w-full border border-[#C5A05B]/30 bg-[#080808] px-3 py-3 text-center text-sm tracking-[0.15em] text-[#EEE9DC] tabular-nums placeholder-[#EEE9DC]/30 focus:border-[#C5A05B] focus:outline-none"
+                      className="min-h-[46px] w-full border border-[#C5A05B]/30 bg-[#080808] px-3 py-3 text-center text-base tracking-[0.15em] text-[#EEE9DC] tabular-nums placeholder-[#EEE9DC]/35 focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -236,7 +236,7 @@ export function AgeGateModal({
                       placeholder="YYYY"
                       value={year}
                       onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))}
-                      className="w-full border border-[#C5A05B]/30 bg-[#080808] px-3 py-3 text-center text-sm tracking-[0.15em] text-[#EEE9DC] tabular-nums placeholder-[#EEE9DC]/30 focus:border-[#C5A05B] focus:outline-none"
+                      className="min-h-[46px] w-full border border-[#C5A05B]/30 bg-[#080808] px-3 py-3 text-center text-base tracking-[0.15em] text-[#EEE9DC] tabular-nums placeholder-[#EEE9DC]/35 focus:border-[#C5A05B] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -248,12 +248,12 @@ export function AgeGateModal({
                 </p>
               )}
 
-              <label className="flex cursor-pointer items-center justify-center gap-2.5 text-xs text-[#EEE9DC]/65">
+              <label className="flex min-h-[44px] cursor-pointer items-center justify-center gap-3 py-1 text-left text-xs text-[#EEE9DC]/70">
                 <input
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="h-4 w-4 accent-[#C5A05B]"
+                  className="h-5 w-5 shrink-0 accent-[#C5A05B]"
                 />
                 <span>Remember my confirmation on this device (do not use on shared devices)</span>
               </label>
@@ -261,7 +261,7 @@ export function AgeGateModal({
               <div className="space-y-3 pt-2">
                 <button
                   type="submit"
-                  className="w-full cursor-pointer bg-[#C5A05B] px-6 py-3.5 text-xs font-medium tracking-[0.22em] text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
+                  className="min-h-[48px] w-full cursor-pointer bg-[#C5A05B] px-5 py-3.5 text-center text-xs font-medium tracking-[0.2em] text-[#080808] uppercase transition-colors hover:bg-[#d4b270]"
                 >
                   Enter The House ({jurisdiction.minimumAge}+)
                 </button>
@@ -269,7 +269,7 @@ export function AgeGateModal({
                 <button
                   type="button"
                   onClick={() => setIsUnderage(true)}
-                  className="w-full cursor-pointer border border-[#EEE9DC]/15 px-6 py-3 text-xs tracking-[0.18em] text-[#EEE9DC]/65 uppercase transition-colors hover:border-[#EEE9DC]/35 hover:text-[#EEE9DC]"
+                  className="min-h-[46px] w-full cursor-pointer border border-[#EEE9DC]/20 px-5 py-3 text-center text-xs tracking-[0.18em] text-[#EEE9DC]/70 uppercase transition-colors hover:border-[#EEE9DC]/40 hover:text-[#EEE9DC]"
                 >
                   I Am Under {jurisdiction.minimumAge}
                 </button>
@@ -278,7 +278,7 @@ export function AgeGateModal({
 
             {/* Jurisdiction-Specific Legal Notice */}
             <div className="mt-7 border-t border-[#C5A05B]/15 pt-5 text-center">
-              <p className="text-[11px] leading-relaxed text-[#EEE9DC]/55">
+              <p className="text-xs leading-relaxed text-[#EEE9DC]/60">
                 {jurisdiction.legalNotice} {jurisdiction.advertisingNote}
               </p>
             </div>
