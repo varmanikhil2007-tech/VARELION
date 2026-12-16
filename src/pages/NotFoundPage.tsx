@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { PageRoute } from '../data/siteConfig';
 import { VarelionCrest } from '../components/VarelionCrest';
@@ -43,11 +42,7 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
       className="bg-[#080808] pt-32 pb-28 text-[#EEE9DC] lg:pt-40"
     >
       <div className="mx-auto max-w-4xl px-6 text-center sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="animate-varelion-enter">
           <VarelionCrest size={64} className="mx-auto opacity-90" />
 
           <p className="mt-8 text-xs font-medium tracking-[0.28em] text-[#C5A05B] uppercase">
@@ -93,7 +88,7 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
               Explore The Collection
             </SpaLink>
           </div>
-        </motion.div>
+        </div>
 
         {/* Suggested Destinations */}
         <nav

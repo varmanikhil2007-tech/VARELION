@@ -1,8 +1,8 @@
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import type { PageRoute } from '../data/siteConfig';
 import { BottleVisual } from '../components/BottleVisual';
+import { Reveal } from '../components/Reveal';
 import { SpaLink } from '../components/SpaLink';
 
 interface CraftsmanshipPageProps {
@@ -95,11 +95,7 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
     <div className="bg-[#080808] pt-28 pb-24 text-[#EEE9DC] lg:pt-36">
       {/* Header */}
       <section className="mx-auto max-w-5xl px-6 text-center sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="animate-varelion-enter">
           <p className="text-xs tracking-[0.28em] text-[#C5A05B] uppercase">
             House Standards & Execution
           </p>
@@ -115,7 +111,7 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
             specification and independent quality governance to the sculpted architecture of
             every vessel and closure.
           </p>
-        </motion.div>
+        </div>
       </section>
 
       {/* Editorial Six-Stage Sequence */}
@@ -124,12 +120,10 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
           {DISCIPLINES.map((stage, idx) => {
             const isEven = idx % 2 === 1;
             return (
-              <motion.article
+              <Reveal
+                as="article"
                 key={stage.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                immediate={idx === 0}
                 className="grid grid-cols-1 items-center gap-10 border-t border-[#C5A05B]/15 pt-16 lg:grid-cols-12 lg:gap-16"
               >
                 <div className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
@@ -169,7 +163,7 @@ export function CraftsmanshipPage({ onNavigate }: CraftsmanshipPageProps) {
                     {stage.detail}
                   </p>
                 </div>
-              </motion.article>
+              </Reveal>
             );
           })}
         </div>

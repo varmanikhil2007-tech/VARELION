@@ -1,7 +1,8 @@
-import { motion } from 'motion/react';
+import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PRODUCTS, getProductBySlug } from '../data/products';
 import type { JurisdictionConfig, PageRoute } from '../data/siteConfig';
+import { buildCanonicalUrl, normalizeCanonicalOrigin } from '../utils/routes';
 import { BottleVisual } from '../components/BottleVisual';
 import { SpaLink } from '../components/SpaLink';
 
@@ -20,6 +21,38 @@ export function ProductDetailPage({
   const currentIndex = PRODUCTS.findIndex((p) => p.slug === product.slug);
   const prevProduct = PRODUCTS[(currentIndex - 1 + PRODUCTS.length) % PRODUCTS.length];
   const nextProduct = PRODUCTS[(currentIndex + 1) % PRODUCTS.length];
+
+  useEffect(() => {
+    const existingProductLd = document.getElementById('varelion-product-jsonld');
+    if (existingProductLd) existingProductLd.remove();
+
+    const canonicalOrigin = normalizeCanonicalOrigin(window.location.origin);
+    const canonicalUrl =
+      buildCanonicalUrl({ page: 'product', slug: product.slug }, window.location.origin) ??
+      `${canonicalOrigin}/collection/${product.slug}`;
+
+    const script = document.createElement('script');
+    script.id = 'varelion-product-jsonld';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: `${product.name} — ${product.edition}`,
+      category: product.category,
+      description: product.seoDescription,
+      brand: {
+        '@type': 'Brand',
+        name: 'VARELION',
+      },
+      url: canonicalUrl,
+      image: new URL(product.image, canonicalOrigin).toString(),
+    });
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [product]);
 
   const relatedGuides: { label: string; description: string; route: PageRoute }[] =
     product.collectionTier === 'Core Four'
@@ -82,12 +115,9 @@ export function ProductDetailPage({
         </div>
 
         {/* Main Product Split */}
-        <motion.div
+        <div
           key={product.slug}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
+          className="animate-varelion-swap mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
         >
           {/* Left Sticky Photography Column */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
@@ -252,7 +282,7 @@ export function ProductDetailPage({
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Related Editorial Guides & Craftsmanship Cross-Links */}
         <section

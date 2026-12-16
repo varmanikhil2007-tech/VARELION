@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import { JOURNAL_ARTICLES } from '../data/journal';
+import { HOME_JOURNAL_PREVIEWS } from '../data/journalPreviews';
 import type { PageRoute } from '../data/siteConfig';
 import { SITE_BRAND } from '../data/siteConfig';
 import { VarelionCrest } from '../components/VarelionCrest';
@@ -21,20 +20,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="bg-[#080808] text-[#EEE9DC]">
       {/* HERO SECTION */}
       <section className="relative flex min-h-screen items-center overflow-hidden border-b border-[#C5A05B]/15 pt-24 pb-16 lg:pt-28 lg:pb-20">
-        {/* Subtle radial architectural light behind hero bottle */}
+        {/* Subtle radial architectural light behind hero bottle (zero-blur GPU gradient) */}
         <div
-          className="pointer-events-none absolute top-1/2 right-[8%] h-[560px] w-[560px] -translate-y-1/2 rounded-full bg-[#C5A05B]/[0.05] blur-[120px]"
+          className="pointer-events-none absolute top-1/2 right-[8%] h-[560px] w-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(197,160,91,0.08)_0%,rgba(197,160,91,0.025)_45%,transparent_72%)]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
-          {/* Left Editorial Composition */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-start lg:col-span-7"
-          >
+          {/* Left Editorial Composition (immediately visible for instant FCP) */}
+          <div className="flex flex-col items-start lg:col-span-7">
             <div className="flex items-center gap-4">
               <VarelionCrest size={48} />
               <div className="h-10 w-px bg-[#C5A05B]/35" aria-hidden="true" />
@@ -99,7 +93,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       key={bottle.id}
                       type="button"
                       onClick={() => setActiveHeroIndex(idx)}
-                      className={`cursor-pointer border px-3 py-1.5 text-[11px] tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-200 ${
+                      className={`cursor-pointer border px-3 py-1.5 text-[11px] tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-150 ${
                         selected
                           ? 'border-[#C5A05B] bg-[#C5A05B]/12 text-[#C5A05B]'
                           : 'border-[#EEE9DC]/12 text-[#EEE9DC]/60 hover:border-[#C5A05B]/40 hover:text-[#EEE9DC]'
@@ -111,57 +105,44 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 })}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Focal Bottle Composition */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
-          >
+          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <div className="relative border border-[#C5A05B]/20 bg-[#0B0B0B] p-3 sm:p-4">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={heroBottle.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
+              <div key={heroBottle.id} className="animate-varelion-swap">
+                <SpaLink
+                  route={{ page: 'product', slug: heroBottle.slug }}
+                  onNavigate={onNavigate}
+                  className="group block w-full text-left"
+                  aria-label={`Inspect ${heroBottle.name} — ${heroBottle.edition} dossier`}
                 >
-                  <SpaLink
-                    route={{ page: 'product', slug: heroBottle.slug }}
-                    onNavigate={onNavigate}
-                    className="group block w-full text-left"
-                    aria-label={`Inspect ${heroBottle.name} — ${heroBottle.edition} dossier`}
-                  >
-                    <BottleVisual
-                      src={heroBottle.image}
-                      alt={heroBottle.imageAlt}
-                      title={heroBottle.name}
-                      edition={heroBottle.edition}
-                      aspectClass="aspect-[3/4]"
-                      imgClassName="group-hover:scale-[1.03]"
-                      priority
-                    />
-                    <div className="flex items-end justify-between border-t border-[#C5A05B]/15 pt-4">
-                      <div>
-                        <p className="text-[11px] tracking-[0.22em] text-[#C5A05B] uppercase">
-                          {heroBottle.edition}
-                        </p>
-                        <p className="mt-1 font-serif text-xl tracking-[0.06em] text-[#EEE9DC]">
-                          {heroBottle.name}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] whitespace-nowrap text-[#EEE9DC]/65 uppercase transition-colors group-hover:text-[#C5A05B]">
-                        Inspect Dossier <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                      </span>
+                  <BottleVisual
+                    src={heroBottle.image}
+                    alt={heroBottle.imageAlt}
+                    title={heroBottle.name}
+                    edition={heroBottle.edition}
+                    aspectClass="aspect-[3/4]"
+                    imgClassName="group-hover:scale-[1.03]"
+                    priority
+                  />
+                  <div className="flex items-end justify-between border-t border-[#C5A05B]/15 pt-4">
+                    <div>
+                      <p className="text-[11px] tracking-[0.22em] text-[#C5A05B] uppercase">
+                        {heroBottle.edition}
+                      </p>
+                      <p className="mt-1 font-serif text-xl tracking-[0.06em] text-[#EEE9DC]">
+                        {heroBottle.name}
+                      </p>
                     </div>
-                  </SpaLink>
-                </motion.div>
-              </AnimatePresence>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] whitespace-nowrap text-[#EEE9DC]/65 uppercase transition-colors group-hover:text-[#C5A05B]">
+                      Inspect Dossier <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </div>
+                </SpaLink>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -399,7 +380,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
-            {JOURNAL_ARTICLES.slice(0, 3).map((article) => (
+            {HOME_JOURNAL_PREVIEWS.map((article) => (
               <article
                 key={article.slug}
                 className="group flex flex-col border border-[#C5A05B]/12 bg-[#111111] transition-colors duration-300 hover:border-[#C5A05B]/35"

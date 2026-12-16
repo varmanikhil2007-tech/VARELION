@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
 import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
 import { SITE_BRAND, type PageRoute } from '../data/siteConfig';
 import { SpaLink } from '../components/SpaLink';
@@ -196,12 +195,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     <div className="bg-[#080808] pt-28 pb-24 text-[#EEE9DC] lg:pt-36">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
+        <div className="animate-varelion-enter max-w-3xl">
           <p className="text-xs tracking-[0.28em] text-[#C5A05B] uppercase">
             House Correspondence
           </p>
@@ -215,7 +209,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             For trade distribution, strategic partnerships, supplier introductions, press
             requests, or general correspondence with The House of VARELION.
           </p>
-        </motion.div>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Five Enquiry Desks */}

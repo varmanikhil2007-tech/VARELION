@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import type { PageRoute } from '../data/siteConfig';
 import { PRODUCTS } from '../data/products';
@@ -38,11 +37,7 @@ export function HousePage({ onNavigate }: HousePageProps) {
     <div className="bg-[#080808] pt-28 pb-24 text-[#EEE9DC] lg:pt-36">
       {/* Editorial Hero Header */}
       <section className="mx-auto max-w-5xl px-6 text-center sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="animate-varelion-enter">
           <p className="text-xs tracking-[0.28em] text-[#C5A05B] uppercase">
             The House of VARELION
           </p>
@@ -58,7 +53,7 @@ export function HousePage({ onNavigate }: HousePageProps) {
             over noise, VARELION unites architectural vessel design with an uncompromising code
             of restraint.
           </p>
-        </motion.div>
+        </div>
       </section>
 
       {/* Four Editorial Pillars */}

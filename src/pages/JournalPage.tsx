@@ -1,5 +1,4 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   JOURNAL_ARTICLES,
@@ -463,12 +462,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
     <div className="bg-[#080808] pt-28 pb-24 text-[#EEE9DC] lg:pt-36">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
+        <div className="animate-varelion-enter max-w-3xl">
           <p className="text-xs tracking-[0.28em] text-[#C5A05B] uppercase">
             House Dispatches & Spirits Education
           </p>
@@ -483,7 +477,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
             categories, architectural bottle design, and perspectives from The House of
             VARELION.
           </p>
-        </motion.div>
+        </div>
 
         {/* Featured Editorial Lead */}
         <section className="mt-14 border border-[#C5A05B]/20 bg-[#111111]">

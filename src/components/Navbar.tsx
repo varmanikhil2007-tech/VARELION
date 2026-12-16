@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import type { PageRoute } from '../data/siteConfig';
 import { VarelionCrest } from './VarelionCrest';
@@ -123,61 +122,52 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </div>
       </header>
 
-      {/* Mobile Animated Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 flex flex-col bg-[#080808] pt-24 pb-10 lg:hidden"
-          >
-            <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between px-8">
-              <nav aria-label="Mobile Navigation" className="flex flex-col border-t border-[#C5A05B]/15">
-                {NAV_ITEMS.map((item, idx) => {
-                  const isActive = item.matchPages.includes(currentRoute.page);
-                  return (
-                    <motion.div
-                      key={item.label}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: idx * 0.04 }}
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="animate-varelion-swap fixed inset-0 z-30 flex flex-col bg-[#080808] pt-24 pb-10 lg:hidden">
+          <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between px-8">
+            <nav aria-label="Mobile Navigation" className="flex flex-col border-t border-[#C5A05B]/15">
+              {NAV_ITEMS.map((item, idx) => {
+                const isActive = item.matchPages.includes(currentRoute.page);
+                return (
+                  <div
+                    key={item.label}
+                    className="animate-varelion-enter"
+                    style={{ animationDelay: `${idx * 35}ms` }}
+                  >
+                    <SpaLink
+                      route={item.route}
+                      onNavigate={onNavigate}
+                      onAfterNavigate={closeMobile}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`flex items-center justify-between border-b border-[#C5A05B]/15 py-5 text-left text-sm tracking-[0.24em] transition-colors ${
+                        isActive ? 'text-[#C5A05B]' : 'text-[#EEE9DC]/85 hover:text-[#C5A05B]'
+                      }`}
                     >
-                      <SpaLink
-                        route={item.route}
-                        onNavigate={onNavigate}
-                        onAfterNavigate={closeMobile}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center justify-between border-b border-[#C5A05B]/15 py-5 text-left text-sm tracking-[0.24em] transition-colors ${
-                          isActive ? 'text-[#C5A05B]' : 'text-[#EEE9DC]/85 hover:text-[#C5A05B]'
-                        }`}
+                      <span>{item.label}</span>
+                      <span
+                        className="font-serif text-xs tracking-normal text-[#80633C]"
+                        aria-hidden="true"
                       >
-                        <span>{item.label}</span>
-                        <span
-                          className="font-serif text-xs tracking-normal text-[#80633C]"
-                          aria-hidden="true"
-                        >
-                          0{idx + 1}
-                        </span>
-                      </SpaLink>
-                    </motion.div>
-                  );
-                })}
-              </nav>
+                        0{idx + 1}
+                      </span>
+                    </SpaLink>
+                  </div>
+                );
+              })}
+            </nav>
 
-              <div className="mt-8 border-t border-[#C5A05B]/15 pt-6 text-center">
-                <p className="font-serif text-sm tracking-[0.2em] text-[#C5A05B]">
-                  THE ART OF DISTINCTION.
-                </p>
-                <p className="mt-2 text-xs text-[#EEE9DC]/55">
-                  Please enjoy VARELION responsibly.
-                </p>
-              </div>
+            <div className="mt-8 border-t border-[#C5A05B]/15 pt-6 text-center">
+              <p className="font-serif text-sm tracking-[0.2em] text-[#C5A05B]">
+                THE ART OF DISTINCTION.
+              </p>
+              <p className="mt-2 text-xs text-[#EEE9DC]/55">
+                Please enjoy VARELION responsibly.
+              </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 }

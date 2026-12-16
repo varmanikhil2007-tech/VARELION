@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
 import {
@@ -167,6 +168,7 @@ function resolveRequestCanonicalOrigin(req: Request): string {
 
 const app = express();
 app.set('trust proxy', 1);
+app.use(compression({ threshold: 512 }));
 app.use(express.json({ limit: '16kb' }));
 
 // Server-side HTTPS enforcement, www->non-www normalization, 301/307 redirects, and slash/case canonicalization
@@ -387,19 +389,48 @@ if (IS_PRODUCTION || IS_VERCEL) {
     }
     next();
   });
-  app.use(express.static(distDir, { index: false }));
+  app.use(
+    express.static(distDir, {
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.avif')) {
+          res.setHeader('Content-Type', 'image/avif');
+        } else if (filePath.endsWith('.webp')) {
+          res.setHeader('Content-Type', 'image/webp');
+        } else if (filePath.endsWith('.woff2')) {
+          res.setHeader('Content-Type', 'font/woff2');
+        }
+        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (
+          filePath.endsWith(`${path.sep}sitemap.xml`) ||
+          filePath.endsWith(`${path.sep}robots.txt`)
+        ) {
+          res.setHeader(
+            'Cache-Control',
+            'public, max-age=3600, stale-while-revalidate=86400'
+          );
+        }
+      },
+    })
+  );
 
   app.get('*', async (req: Request, res: Response, next) => {
     if (!/\.[a-z0-9]+$/i.test(req.path) && ALL_VALID_CANONICAL_PATHS.has(req.path)) {
       try {
         const origin = resolveRequestCanonicalOrigin(req);
         const canonicalUrl = `${origin}${req.path}`;
-        const rawHtml = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
+        const templateFile =
+          req.path === '/'
+            ? path.join(distDir, 'index.html')
+            : path.join(distDir, '_pages', `${req.path.slice(1)}.html`);
+        const rawHtml = await fs.readFile(templateFile, 'utf-8');
         const renderedHtml = applyRouteHeadToHtml(rawHtml, req.path, origin);
         res
           .status(200)
           .set({
             'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=0, must-revalidate',
             Link: `<${canonicalUrl}>; rel="canonical"`,
           })
           .send(renderedHtml);

@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
 import {
   JURISDICTIONS,
   SITE_BRAND,
@@ -88,12 +87,7 @@ export function AgeGateModal({
       aria-labelledby="age-gate-title"
       className="fixed inset-0 z-50 flex min-h-screen items-center justify-center overflow-y-auto bg-[#080808] px-5 py-10 text-[#EEE9DC]"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-lg border border-[#C5A05B]/25 bg-[#111111] p-7 sm:p-11"
-      >
+      <div className="animate-varelion-enter w-full max-w-lg border border-[#C5A05B]/25 bg-[#111111] p-7 sm:p-11">
         <div className="flex flex-col items-center text-center">
           <VarelionCrest size={56} />
           <p className="mt-5 font-serif text-2xl tracking-[0.28em] text-[#EEE9DC]">
@@ -290,7 +284,7 @@ export function AgeGateModal({
             </div>
           </div>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

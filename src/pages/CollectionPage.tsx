@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { PRODUCTS, type ProductCategory } from '../data/products';
 import type { PageRoute } from '../data/siteConfig';
 import { BottleVisual } from '../components/BottleVisual';
+import { Reveal } from '../components/Reveal';
 import { SpaLink } from '../components/SpaLink';
 
 interface CollectionPageProps {
@@ -37,12 +37,7 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
     <div className="bg-[#080808] pt-28 pb-24 text-[#EEE9DC] lg:pt-36">
       {/* Header */}
       <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl"
-        >
+        <div className="animate-varelion-enter max-w-3xl">
           <p className="text-xs tracking-[0.28em] text-[#C5A05B] uppercase">
             The House Portfolio
           </p>
@@ -57,7 +52,7 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
             alongside two elevated House Reserve decanters. Select any architectural bottle to
             review its packaging design, material details, and verified specification sheet.
           </p>
-        </motion.div>
+        </div>
 
         {/* Interactive Filter Controls */}
         <div
@@ -91,12 +86,10 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
           {filteredProducts.map((product, index) => {
             const reversed = index % 2 === 1;
             return (
-              <motion.article
+              <Reveal
+                as="article"
                 key={product.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55 }}
+                immediate={index === 0}
                 className="grid grid-cols-1 items-center gap-10 border-b border-[#C5A05B]/15 pb-20 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-16"
               >
                 {/* Bottle Photography */}
@@ -184,7 +177,7 @@ export function CollectionPage({ onNavigate }: CollectionPageProps) {
                     </span>
                   </div>
                 </div>
-              </motion.article>
+              </Reveal>
             );
           })}
         </div>

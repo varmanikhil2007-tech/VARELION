@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BOTTLE_IMAGE_DIMENSIONS } from '../assets/images';
+import { BOTTLE_IMAGE_DIMENSIONS, BOTTLE_IMAGE_VARIANTS } from '../assets/images';
 import { VarelionCrest } from './VarelionCrest';
 
 interface BottleVisualProps {
@@ -9,13 +9,18 @@ interface BottleVisualProps {
   edition?: string;
   aspectClass?: string;
   imgClassName?: string;
+  sizes?: string;
   priority?: boolean;
   decorative?: boolean;
 }
 
+const DEFAULT_SIZES = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 440px';
+const PRIORITY_SIZES = '(max-width: 1024px) 92vw, 520px';
+
 /**
- * Studio bottle photography container with seamless obsidian vignette blending,
- * explicit dimensions for zero layout shift, and an architectural fallback.
+ * Studio bottle photography container serving responsive AVIF and WebP sources
+ * with compressed progressive JPEG fallback, explicit aspect dimensions for zero CLS,
+ * and priority/lazy resource hints.
  */
 export function BottleVisual({
   src,
@@ -24,10 +29,13 @@ export function BottleVisual({
   edition,
   aspectClass = 'aspect-[3/4]',
   imgClassName = '',
+  sizes,
   priority = false,
   decorative = false,
 }: BottleVisualProps) {
   const [hasError, setHasError] = useState(false);
+  const variants = BOTTLE_IMAGE_VARIANTS[src];
+  const resolvedSizes = sizes ?? (priority ? PRIORITY_SIZES : DEFAULT_SIZES);
 
   return (
     <div
@@ -35,18 +43,35 @@ export function BottleVisual({
     >
       {!hasError ? (
         <>
-          <img
-            src={src}
-            alt={decorative ? '' : alt}
-            aria-hidden={decorative ? true : undefined}
-            width={BOTTLE_IMAGE_DIMENSIONS.width}
-            height={BOTTLE_IMAGE_DIMENSIONS.height}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding={priority ? 'sync' : 'async'}
-            fetchPriority={priority ? 'high' : 'auto'}
-            onError={() => setHasError(true)}
-            className={`h-full w-full object-cover object-center transition-transform duration-700 ease-out ${imgClassName}`}
-          />
+          <picture className="block h-full w-full">
+            {variants && (
+              <>
+                <source
+                  type="image/avif"
+                  srcSet={`${variants.avif480} 480w, ${variants.avif896} 896w`}
+                  sizes={resolvedSizes}
+                />
+                <source
+                  type="image/webp"
+                  srcSet={`${variants.webp480} 480w, ${variants.webp896} 896w`}
+                  sizes={resolvedSizes}
+                />
+              </>
+            )}
+            <img
+              src={variants ? variants.jpg896 : src}
+              alt={decorative ? '' : alt}
+              aria-hidden={decorative ? true : undefined}
+              width={BOTTLE_IMAGE_DIMENSIONS.width}
+              height={BOTTLE_IMAGE_DIMENSIONS.height}
+              sizes={resolvedSizes}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={priority ? 'high' : 'low'}
+              onError={() => setHasError(true)}
+              className={`h-full w-full object-cover object-center transition-transform duration-700 ease-out ${imgClassName}`}
+            />
+          </picture>
           {/* Subtle obsidian edge vignette so studio plinth integrates smoothly */}
           <div
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/65 via-transparent to-[#080808]/20"
