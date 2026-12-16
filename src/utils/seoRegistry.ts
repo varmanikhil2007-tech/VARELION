@@ -279,9 +279,10 @@ export function applyRouteHeadToHtml(
   const escapedKeywords = escapeHtmlAttr(meta.keywords.join(', '));
   const escapedCanonical = escapeHtmlAttr(canonicalUrl);
 
-  // Remove any pre-existing canonical or og:url tags to guarantee zero duplicates
+  // Remove any pre-existing canonical, sitemap, or og:url tags to guarantee zero duplicates
   let result = html
     .replace(/\s*<link\s+rel="canonical"[^>]*\/?>/gi, '')
+    .replace(/\s*<link\s+rel="sitemap"[^>]*\/?>/gi, '')
     .replace(/\s*<meta\s+property="og:url"[^>]*\/?>/gi, '');
 
   result = result
@@ -319,8 +320,9 @@ export function applyRouteHeadToHtml(
       `<meta name="twitter:description" content="${escapedDesc}" />`
     );
 
-  // Inject exactly one self-referencing canonical tag and og:url immediately before </head>
-  const canonicalSnippet = `    <link rel="canonical" href="${escapedCanonical}" />\n    <meta property="og:url" content="${escapedCanonical}" />\n  </head>`;
+  // Inject exactly one self-referencing canonical tag, sitemap link, and og:url immediately before </head>
+  const escapedSitemapUrl = escapeHtmlAttr(`${normalizedOrigin}/sitemap.xml`);
+  const canonicalSnippet = `    <link rel="canonical" href="${escapedCanonical}" />\n    <link rel="sitemap" type="application/xml" title="Sitemap" href="${escapedSitemapUrl}" />\n    <meta property="og:url" content="${escapedCanonical}" />\n  </head>`;
   return result.replace(/<\/head>/i, canonicalSnippet);
 }
 

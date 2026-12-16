@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /assets/
 Disallow: /api/
 Disallow: /_pages/
+Disallow: /admin/
+Disallow: /private/
 
 Sitemap: https://varelion.vercel.app/sitemap.xml

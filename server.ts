@@ -18,6 +18,10 @@ import {
   applyNotFoundHeadToHtml,
   applyRouteHeadToHtml,
 } from './src/utils/seoRegistry';
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+} from './src/utils/sitemapGenerator';
 
 dotenv.config();
 
@@ -241,6 +245,32 @@ app.use((req: Request, res: Response, next) => {
   }
 
   next();
+});
+
+// Dynamic XML Sitemap (Google Sitemap 0.9 protocol — canonical HTTPS URLs only)
+app.get('/sitemap.xml', (req: Request, res: Response) => {
+  const origin = resolveRequestCanonicalOrigin(req);
+  const xml = buildSitemapXml(origin);
+  res
+    .status(200)
+    .set({
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    })
+    .send(xml);
+});
+
+// Dynamic robots.txt (RFC 9309 — allows public pages/assets, blocks private/internal paths)
+app.get('/robots.txt', (req: Request, res: Response) => {
+  const origin = resolveRequestCanonicalOrigin(req);
+  const txt = buildRobotsTxt(origin);
+  res
+    .status(200)
+    .set({
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    })
+    .send(txt);
 });
 
 // Health endpoint (HTTP 200)

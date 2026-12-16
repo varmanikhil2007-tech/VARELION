@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import {ALL_VALID_CANONICAL_PATHS, CANONICAL_ORIGIN} from './src/utils/routeManifest';
 import {applyNotFoundHeadToHtml, applyRouteHeadToHtml} from './src/utils/seoRegistry';
+import {buildRobotsTxt, buildSitemapXml} from './src/utils/sitemapGenerator';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -103,6 +104,18 @@ export default defineConfig(() => {
             fs.writeFileSync(
               path.join(distDir, '404.html'),
               buildNotFoundHtml(rawIndexHtml),
+              'utf-8',
+            );
+
+            // Dynamic build-time sitemap.xml and robots.txt for static hosting
+            fs.writeFileSync(
+              path.join(distDir, 'sitemap.xml'),
+              buildSitemapXml(CANONICAL_ORIGIN),
+              'utf-8',
+            );
+            fs.writeFileSync(
+              path.join(distDir, 'robots.txt'),
+              buildRobotsTxt(CANONICAL_ORIGIN),
               'utf-8',
             );
           }
