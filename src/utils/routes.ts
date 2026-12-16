@@ -1,15 +1,19 @@
 import type { PageRoute } from '../data/siteConfig';
 import {
   ALL_VALID_CANONICAL_PATHS,
+  CANONICAL_ORIGIN,
   PERMANENT_PATH_REDIRECTS,
   TEMPORARY_PATH_REDIRECTS,
+  normalizeCanonicalOrigin,
   normalizePathname,
 } from './routeManifest';
 
 export {
   ALL_VALID_CANONICAL_PATHS,
+  CANONICAL_ORIGIN,
   PERMANENT_PATH_REDIRECTS,
   TEMPORARY_PATH_REDIRECTS,
+  normalizeCanonicalOrigin,
   normalizePathname,
 };
 
@@ -51,11 +55,11 @@ export function routeToPath(route: PageRoute): string {
   }
 }
 
-export function buildCanonicalUrl(route: PageRoute, origin: string): string | null {
+export function buildCanonicalUrl(route: PageRoute, rawOrigin?: string): string | null {
   if (route.page === 'not-found') {
     return null;
   }
-  const cleanOrigin = origin.replace(/\/+$/, '');
+  const normalizedOrigin = normalizeCanonicalOrigin(rawOrigin);
   const path = routeToPath(route);
-  return `${cleanOrigin}${path}`;
+  return `${normalizedOrigin}${path}`;
 }

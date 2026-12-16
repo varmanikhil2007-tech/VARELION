@@ -18,6 +18,7 @@ import {
 } from './data/seoKeywords';
 import {
   buildCanonicalUrl,
+  normalizeCanonicalOrigin,
   resolveCanonicalPath,
   routeToPath,
 } from './utils/routes';
@@ -236,22 +237,37 @@ export default function App() {
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
 
+    const canonicalOrigin = normalizeCanonicalOrigin(window.location.origin);
     const canonicalUrl = buildCanonicalUrl(route, window.location.origin);
-    const existingCanonical = document.querySelector('link[rel="canonical"]');
-    const existingOgUrl = document.querySelector('meta[property="og:url"]');
+
+    const existingCanonicals = Array.from(
+      document.querySelectorAll('link[rel="canonical"]')
+    );
+    const existingOgUrls = Array.from(
+      document.querySelectorAll('meta[property="og:url"]')
+    );
 
     if (canonicalUrl) {
-      setMeta('meta[property="og:url"]', canonicalUrl, ['property', 'og:url']);
-      let canonicalLink = existingCanonical;
-      if (!canonicalLink) {
-        canonicalLink = document.createElement('link');
-        canonicalLink.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalLink);
+      let primaryCanonical = existingCanonicals[0];
+      if (!primaryCanonical) {
+        primaryCanonical = document.createElement('link');
+        primaryCanonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(primaryCanonical);
       }
-      canonicalLink.setAttribute('href', canonicalUrl);
+      primaryCanonical.setAttribute('href', canonicalUrl);
+      existingCanonicals.slice(1).forEach((dup) => dup.remove());
+
+      let primaryOgUrl = existingOgUrls[0];
+      if (!primaryOgUrl) {
+        primaryOgUrl = document.createElement('meta');
+        primaryOgUrl.setAttribute('property', 'og:url');
+        document.head.appendChild(primaryOgUrl);
+      }
+      primaryOgUrl.setAttribute('content', canonicalUrl);
+      existingOgUrls.slice(1).forEach((dup) => dup.remove());
     } else {
-      existingCanonical?.remove();
-      existingOgUrl?.remove();
+      existingCanonicals.forEach((el) => el.remove());
+      existingOgUrls.forEach((el) => el.remove());
     }
 
     // Sync dynamic OpenGraph & Twitter image metadata for product and article pages
@@ -272,7 +288,7 @@ export default function App() {
     }
 
     if (activeImage) {
-      const absoluteImageUrl = new URL(activeImage, window.location.origin).toString();
+      const absoluteImageUrl = new URL(activeImage, canonicalOrigin).toString();
       setMeta('meta[property="og:image"]', absoluteImageUrl, ['property', 'og:image']);
       setMeta('meta[name="twitter:image"]', absoluteImageUrl, ['name', 'twitter:image']);
       if (activeImageAlt) {
@@ -301,7 +317,7 @@ export default function App() {
             name: 'VARELION',
           },
           url: canonicalUrl,
-          image: new URL(product.image, window.location.origin).toString(),
+          image: new URL(product.image, canonicalOrigin).toString(),
         });
         document.head.appendChild(script);
       }

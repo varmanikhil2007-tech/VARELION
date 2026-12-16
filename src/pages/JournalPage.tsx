@@ -10,7 +10,11 @@ import {
 } from '../data/journal';
 import type { PageRoute } from '../data/siteConfig';
 import { ARTICLE_SEO_KEYWORDS } from '../data/seoKeywords';
-import { routeToPath } from '../utils/routes';
+import {
+  buildCanonicalUrl,
+  normalizeCanonicalOrigin,
+  routeToPath,
+} from '../utils/routes';
 import { BottleVisual } from '../components/BottleVisual';
 
 interface JournalPageProps {
@@ -77,6 +81,12 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
     if (!activeArticle) return;
 
     const kwEntry = ARTICLE_SEO_KEYWORDS[activeArticle.slug];
+    const canonicalOrigin = normalizeCanonicalOrigin(window.location.origin);
+    const articleCanonicalUrl =
+      buildCanonicalUrl(
+        { page: 'article', slug: activeArticle.slug },
+        window.location.origin
+      ) ?? `${canonicalOrigin}/journal/${activeArticle.slug}`;
     const articleScript = document.createElement('script');
     articleScript.id = 'varelion-article-jsonld';
     articleScript.type = 'application/ld+json';
@@ -85,7 +95,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
       '@type': 'Article',
       headline: activeArticle.title,
       description: activeArticle.seoDescription,
-      image: new URL(activeArticle.image, window.location.origin).toString(),
+      image: new URL(activeArticle.image, canonicalOrigin).toString(),
       articleSection: activeArticle.category,
       wordCount: activeArticle.wordCount,
       keywords: kwEntry
@@ -101,10 +111,7 @@ export function JournalPage({ articleSlug, onNavigate }: JournalPageProps) {
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': `${window.location.origin}${routeToPath({
-          page: 'article',
-          slug: activeArticle.slug,
-        })}`,
+        '@id': articleCanonicalUrl,
       },
     });
     document.head.appendChild(articleScript);

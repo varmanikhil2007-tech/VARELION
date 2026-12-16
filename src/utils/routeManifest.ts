@@ -105,8 +105,49 @@ export const TEMPORARY_PATH_REDIRECTS: Record<string, string> = {
   '/distributors': '/contact',
 };
 
+export const CANONICAL_ORIGIN = 'https://varelion.vercel.app';
+
+export function isLocalOrPreviewHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '0.0.0.0' ||
+    host === '::1' ||
+    host === '[::1]' ||
+    host.endsWith('.local') ||
+    host.endsWith('.run.app') ||
+    (host.endsWith('.vercel.app') && host !== 'varelion.vercel.app' && host !== 'www.varelion.vercel.app')
+  );
+}
+
+/**
+ * Normalizes any origin into an absolute HTTPS, non-www canonical origin.
+ * Localhost and ephemeral preview URLs resolve to CANONICAL_ORIGIN so
+ * canonical tags always match sitemap.xml and use HTTPS.
+ */
+export function normalizeCanonicalOrigin(rawOrigin?: string): string {
+  if (!rawOrigin || !rawOrigin.trim()) {
+    return CANONICAL_ORIGIN;
+  }
+  try {
+    const candidate = rawOrigin.includes('://') ? rawOrigin.trim() : `https://${rawOrigin.trim()}`;
+    const parsed = new URL(candidate);
+    const bareHost = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+    if (!bareHost || isLocalOrPreviewHost(bareHost)) {
+      return CANONICAL_ORIGIN;
+    }
+    const portSuffix =
+      parsed.port && parsed.port !== '80' && parsed.port !== '443' ? `:${parsed.port}` : '';
+    return `https://${bareHost}${portSuffix}`;
+  } catch {
+    return CANONICAL_ORIGIN;
+  }
+}
+
 export function normalizePathname(pathname: string): string {
-  const lowered = pathname.trim().toLowerCase();
+  const pathOnly = pathname.split(/[?#]/, 1)[0] ?? '/';
+  const lowered = pathOnly.trim().toLowerCase();
   const collapsed = lowered.replace(/\/{2,}/g, '/');
   if (collapsed === '/' || collapsed === '') return '/';
   return collapsed.replace(/\/+$/, '');

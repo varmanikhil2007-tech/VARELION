@@ -6,10 +6,17 @@ import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
 import {
   ALL_VALID_CANONICAL_PATHS,
+  CANONICAL_ORIGIN,
   PERMANENT_PATH_REDIRECTS,
   TEMPORARY_PATH_REDIRECTS,
+  isLocalOrPreviewHost,
+  normalizeCanonicalOrigin,
   normalizePathname,
 } from './src/utils/routeManifest';
+import {
+  applyNotFoundHeadToHtml,
+  applyRouteHeadToHtml,
+} from './src/utils/seoRegistry';
 
 dotenv.config();
 
@@ -125,6 +132,8 @@ function isStaticOrInternalPath(reqPath: string): boolean {
   return (
     reqPath.startsWith('/api/') ||
     reqPath === '/api' ||
+    reqPath.startsWith('/_pages/') ||
+    reqPath === '/_pages' ||
     reqPath.startsWith('/assets/') ||
     reqPath.startsWith('/src/') ||
     reqPath.startsWith('/@') ||
@@ -133,29 +142,34 @@ function isStaticOrInternalPath(reqPath: string): boolean {
   );
 }
 
-function apply404HtmlHead(html: string): string {
-  const notFoundTitle = '404 — Page Not Found | VARELION';
-  const notFoundDescription =
-    'The requested page on The House of VARELION could not be found. Return to Home or explore The Collection, Journal, and Contact.';
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${notFoundTitle}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${notFoundDescription}" />`
-    )
-    .replace(
-      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="robots" content="noindex, follow" />`
-    )
-    .replace(/\s*<link\s+rel="canonical"[^>]*\/?>/gi, '')
-    .replace(/\s*<meta\s+property="og:url"[^>]*\/?>/gi, '');
+function getRequestHost(req: Request): string {
+  const raw = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  return raw;
+}
+
+function getHostnameOnly(rawHost: string): string {
+  if (!rawHost) return '';
+  if (rawHost.startsWith('[')) {
+    const endIdx = rawHost.indexOf(']');
+    return endIdx > 0 ? rawHost.slice(0, endIdx + 1) : rawHost;
+  }
+  return rawHost.split(':')[0] ?? '';
+}
+
+function resolveRequestCanonicalOrigin(req: Request): string {
+  const rawHost = getRequestHost(req);
+  if (!rawHost) return CANONICAL_ORIGIN;
+  return normalizeCanonicalOrigin(`https://${rawHost}`);
 }
 
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '16kb' }));
 
-// Server-side 301 permanent redirects, 307 temporary redirects, and URL canonicalization
+// Server-side HTTPS enforcement, www->non-www normalization, 301/307 redirects, and slash/case canonicalization
 app.use((req: Request, res: Response, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     next();
@@ -163,9 +177,27 @@ app.use((req: Request, res: Response, next) => {
   }
 
   const reqPath = req.path;
+  const rawHost = getRequestHost(req);
+  const hostname = getHostnameOnly(rawHost);
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  const isNonLocal = Boolean(hostname) && !isLocalOrPreviewHost(hostname);
+  const needsHttpsRedirect = isNonLocal && forwardedProto === 'http';
+  const needsNonWwwRedirect = hostname.startsWith('www.');
+
   if (isStaticOrInternalPath(reqPath)) {
     if (reqPath.toLowerCase() === '/index.html') {
-      res.redirect(301, '/');
+      const target = needsHttpsRedirect || needsNonWwwRedirect
+        ? `https://${hostname.replace(/^www\./i, '')}/`
+        : '/';
+      res.redirect(301, target);
+      return;
+    }
+    if (needsHttpsRedirect || needsNonWwwRedirect) {
+      const bareHost = hostname.replace(/^www\./i, '');
+      res.redirect(301, `https://${bareHost}${req.originalUrl}`);
       return;
     }
     next();
@@ -173,21 +205,36 @@ app.use((req: Request, res: Response, next) => {
   }
 
   const normalized = normalizePathname(reqPath);
+  const queryStart = req.originalUrl.indexOf('?');
+  const querySuffix = queryStart >= 0 ? req.originalUrl.slice(queryStart) : '';
 
   const permanentTarget = PERMANENT_PATH_REDIRECTS[normalized];
   if (permanentTarget) {
-    res.redirect(301, permanentTarget);
+    const target =
+      needsHttpsRedirect || needsNonWwwRedirect
+        ? `https://${hostname.replace(/^www\./i, '')}${permanentTarget}`
+        : permanentTarget;
+    res.redirect(301, target);
     return;
   }
 
   const temporaryTarget = TEMPORARY_PATH_REDIRECTS[normalized];
   if (temporaryTarget) {
-    res.redirect(307, temporaryTarget);
+    const target =
+      needsHttpsRedirect || needsNonWwwRedirect
+        ? `https://${hostname.replace(/^www\./i, '')}${temporaryTarget}`
+        : temporaryTarget;
+    res.redirect(307, target);
     return;
   }
 
-  if (reqPath !== normalized) {
-    res.redirect(301, normalized);
+  if (needsHttpsRedirect || needsNonWwwRedirect || reqPath !== normalized) {
+    const targetPath = `${normalized}${querySuffix}`;
+    const target =
+      needsHttpsRedirect || needsNonWwwRedirect
+        ? `https://${hostname.replace(/^www\./i, '')}${targetPath}`
+        : targetPath;
+    res.redirect(301, target);
     return;
   }
 
@@ -330,14 +377,35 @@ app.all('/api/*', (_req: Request, res: Response) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
 
-// Production static Vite serving with strict HTTP 200 for valid routes and HTTP 404 for missing pages/files
+// Production static Vite serving with strict HTTP 200 + dynamic per-route canonicals, and HTTP 404 for missing pages
 if (IS_PRODUCTION || IS_VERCEL) {
   const distDir = path.resolve(__dirname, 'dist');
+  app.use((req: Request, res: Response, next) => {
+    if (req.path === '/_pages' || req.path.startsWith('/_pages/')) {
+      res.status(404).sendFile(path.join(distDir, '404.html'));
+      return;
+    }
+    next();
+  });
   app.use(express.static(distDir, { index: false }));
 
-  app.get('*', (req: Request, res: Response) => {
+  app.get('*', async (req: Request, res: Response, next) => {
     if (!/\.[a-z0-9]+$/i.test(req.path) && ALL_VALID_CANONICAL_PATHS.has(req.path)) {
-      res.status(200).sendFile(path.join(distDir, 'index.html'));
+      try {
+        const origin = resolveRequestCanonicalOrigin(req);
+        const canonicalUrl = `${origin}${req.path}`;
+        const rawHtml = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
+        const renderedHtml = applyRouteHeadToHtml(rawHtml, req.path, origin);
+        res
+          .status(200)
+          .set({
+            'Content-Type': 'text/html; charset=utf-8',
+            Link: `<${canonicalUrl}>; rel="canonical"`,
+          })
+          .send(renderedHtml);
+      } catch (err) {
+        next(err);
+      }
       return;
     }
 
@@ -356,7 +424,7 @@ async function startLocalServer() {
     // Serve Vite assets and module transforms
     app.use(vite.middlewares);
 
-    // Explicitly enforce real HTTP 200 vs HTTP 404 status codes in development
+    // Explicitly enforce real HTTP 200 + dynamic per-route canonicals vs HTTP 404 in development
     app.get('*', async (req: Request, res: Response, next) => {
       if (isStaticOrInternalPath(req.path)) {
         res.status(404).type('text/plain').send('Not Found');
@@ -369,11 +437,20 @@ async function startLocalServer() {
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
 
         if (ALL_VALID_CANONICAL_PATHS.has(req.path)) {
-          res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
+          const origin = resolveRequestCanonicalOrigin(req);
+          const canonicalUrl = `${origin}${req.path}`;
+          const seoHtml = applyRouteHeadToHtml(transformed, req.path, origin);
+          res
+            .status(200)
+            .set({
+              'Content-Type': 'text/html; charset=utf-8',
+              Link: `<${canonicalUrl}>; rel="canonical"`,
+            })
+            .end(seoHtml);
           return;
         }
 
-        const notFoundHtml = apply404HtmlHead(transformed);
+        const notFoundHtml = applyNotFoundHeadToHtml(transformed);
         res.status(404).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(notFoundHtml);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
