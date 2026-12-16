@@ -6,116 +6,130 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/about", "destination": "/house", "permanent": true },
-    { "source": "/about-us", "destination": "/house", "permanent": true },
-    { "source": "/the-house", "destination": "/house", "permanent": true },
-    { "source": "/products", "destination": "/collection", "permanent": true },
-    { "source": "/spirits", "destination": "/collection", "permanent": true },
-    { "source": "/blog", "destination": "/journal", "permanent": true },
+    { "source": "/home", "destination": "/", "statusCode": 301 },
+    { "source": "/index.html", "destination": "/", "statusCode": 301 },
+    { "source": "/about", "destination": "/house", "statusCode": 301 },
+    { "source": "/about-us", "destination": "/house", "statusCode": 301 },
+    { "source": "/the-house", "destination": "/house", "statusCode": 301 },
+    { "source": "/products", "destination": "/collection", "statusCode": 301 },
+    { "source": "/spirits", "destination": "/collection", "statusCode": 301 },
+    { "source": "/blog", "destination": "/journal", "statusCode": 301 },
     {
       "source": "/collection/varelion-vodka-crystal-edition",
       "destination": "/collection/vodka-crystal-edition",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/collection/varelion-whisky-royal-reserve",
       "destination": "/collection/whisky-royal-reserve",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/collection/varelion-rum-imperial-reserve",
       "destination": "/collection/rum-imperial-reserve",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/collection/varelion-gin-botanical-edition",
       "destination": "/collection/gin-botanical-edition",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/collection/varelion-brandy-sovereign-edition",
       "destination": "/collection/brandy-sovereign-edition",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/collection/varelion-agave-obsidian-edition",
       "destination": "/collection/agave-obsidian-edition",
-      "permanent": true
+      "statusCode": 301
     },
-    { "source": "/vodka", "destination": "/collection/vodka-crystal-edition", "permanent": true },
+    { "source": "/vodka", "destination": "/collection/vodka-crystal-edition", "statusCode": 301 },
     {
       "source": "/collection/vodka",
       "destination": "/collection/vodka-crystal-edition",
-      "permanent": true
+      "statusCode": 301
     },
-    { "source": "/whisky", "destination": "/collection/whisky-royal-reserve", "permanent": true },
+    { "source": "/whisky", "destination": "/collection/whisky-royal-reserve", "statusCode": 301 },
     {
       "source": "/collection/whisky",
       "destination": "/collection/whisky-royal-reserve",
-      "permanent": true
+      "statusCode": 301
     },
-    { "source": "/rum", "destination": "/collection/rum-imperial-reserve", "permanent": true },
+    { "source": "/rum", "destination": "/collection/rum-imperial-reserve", "statusCode": 301 },
     {
       "source": "/collection/rum",
       "destination": "/collection/rum-imperial-reserve",
-      "permanent": true
+      "statusCode": 301
     },
-    { "source": "/gin", "destination": "/collection/gin-botanical-edition", "permanent": true },
+    { "source": "/gin", "destination": "/collection/gin-botanical-edition", "statusCode": 301 },
     {
       "source": "/collection/gin",
       "destination": "/collection/gin-botanical-edition",
-      "permanent": true
+      "statusCode": 301
     },
-    {
-      "source": "/brandy",
-      "destination": "/collection/brandy-sovereign-edition",
-      "permanent": true
-    },
+    { "source": "/brandy", "destination": "/collection/brandy-sovereign-edition", "statusCode": 301 },
     {
       "source": "/collection/brandy",
       "destination": "/collection/brandy-sovereign-edition",
-      "permanent": true
+      "statusCode": 301
     },
-    {
-      "source": "/agave",
-      "destination": "/collection/agave-obsidian-edition",
-      "permanent": true
-    },
+    { "source": "/agave", "destination": "/collection/agave-obsidian-edition", "statusCode": 301 },
     {
       "source": "/collection/agave",
       "destination": "/collection/agave-obsidian-edition",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/journal/the-art-of-luxury-spirits-craftsmanship-and-quality",
       "destination": "/journal/luxury-spirits-craftsmanship-quality",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/journal/vodka-whisky-rum-and-gin-four-major-spirits-categories",
       "destination": "/journal/vodka-whisky-rum-gin-guide",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/journal/what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship",
       "destination": "/journal/premium-spirits-brand-packaging",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/journal/introducing-the-house-of-varelion",
       "destination": "/journal/house-of-varelion",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/journal/anatomy-of-the-varelion-crest",
       "destination": "/journal/varelion-crest-design",
-      "permanent": true
-    }
+      "statusCode": 301
+    },
+    { "source": "/shop", "destination": "/collection", "statusCode": 307 },
+    { "source": "/store", "destination": "/collection", "statusCode": 307 },
+    { "source": "/reserves", "destination": "/collection", "statusCode": 307 },
+    { "source": "/press", "destination": "/contact", "statusCode": 307 },
+    { "source": "/media", "destination": "/contact", "statusCode": 307 },
+    { "source": "/trade", "destination": "/contact", "statusCode": 307 },
+    { "source": "/distributors", "destination": "/contact", "statusCode": 307 }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/house", "destination": "/index.html" },
+    { "source": "/collection", "destination": "/index.html" },
     {
-      "source": "/((?!api|assets|src|robots|sitemap).*)",
+      "source": "/collection/:slug(vodka-crystal-edition|whisky-royal-reserve|rum-imperial-reserve|gin-botanical-edition|brandy-sovereign-edition|agave-obsidian-edition)",
+      "destination": "/index.html"
+    },
+    { "source": "/craftsmanship", "destination": "/index.html" },
+    { "source": "/journal", "destination": "/index.html" },
+    {
+      "source": "/journal/:slug(luxury-spirits-craftsmanship-quality|vodka-whisky-rum-gin-guide|premium-spirits-brand-packaging|house-of-varelion|varelion-crest-design)",
+      "destination": "/index.html"
+    },
+    { "source": "/contact", "destination": "/index.html" },
+    {
+      "source": "/legal/:doc(privacy|terms|cookies|responsible-drinking)",
       "destination": "/index.html"
     }
   ]

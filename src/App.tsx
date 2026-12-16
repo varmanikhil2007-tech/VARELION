@@ -32,6 +32,7 @@ import { CraftsmanshipPage } from './pages/CraftsmanshipPage';
 import { JournalPage } from './pages/JournalPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const AGE_STORAGE_KEY = 'varelion_age_verified_v1';
 
@@ -50,7 +51,7 @@ function parsePathToRoute(pathname: string): PageRoute {
     if (getProductBySlug(slug)) {
       return { page: 'product', slug };
     }
-    return { page: 'collection' };
+    return { page: 'not-found' };
   }
   if (clean === '/craftsmanship') return { page: 'craftsmanship' };
   if (clean === '/journal') return { page: 'journal' };
@@ -59,7 +60,7 @@ function parsePathToRoute(pathname: string): PageRoute {
     if (getArticleBySlug(slug)) {
       return { page: 'article', slug };
     }
-    return { page: 'journal' };
+    return { page: 'not-found' };
   }
   if (clean === '/contact') return { page: 'contact' };
   if (clean.startsWith('/legal/')) {
@@ -67,8 +68,9 @@ function parsePathToRoute(pathname: string): PageRoute {
     if (doc in LEGAL_DOCUMENTS) {
       return { page: 'legal', doc };
     }
+    return { page: 'not-found' };
   }
-  return { page: 'home' };
+  return { page: 'not-found' };
 }
 
 function getSeoForRoute(route: PageRoute): {
@@ -140,6 +142,14 @@ function getSeoForRoute(route: PageRoute): {
         keywords: LEGAL_SEO_KEYWORDS[route.doc],
       };
     }
+    case 'not-found': {
+      return {
+        title: '404 — Page Not Found | VARELION',
+        description:
+          'The requested page on The House of VARELION could not be found. Return to Home or explore The Collection, Journal, and Contact.',
+        keywords: [...SITE_PRIMARY_KEYWORDS],
+      };
+    }
   }
 }
 
@@ -189,12 +199,15 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Enforce canonical URL path (redirects legacy slugs, aliases, uppercase, or trailing slashes)
-  // and sync dynamic SEO title, description, keywords, robots, OpenGraph, and Product JSON-LD
+  // Enforce canonical URL path on valid routes (never rewrite 404 URLs to Home),
+  // and sync dynamic SEO title, description, robots, canonical, OpenGraph, and JSON-LD.
   useEffect(() => {
-    const canonicalPath = routeToPath(route);
-    if (window.location.pathname !== canonicalPath) {
-      window.history.replaceState(null, '', `${canonicalPath}${window.location.hash}`);
+    const isNotFound = route.page === 'not-found';
+    if (!isNotFound) {
+      const canonicalPath = routeToPath(route);
+      if (window.location.pathname !== canonicalPath) {
+        window.history.replaceState(null, '', `${canonicalPath}${window.location.hash}`);
+      }
     }
 
     const { title, description, keywords } = getSeoForRoute(route);
@@ -212,7 +225,11 @@ export default function App() {
 
     setMeta('meta[name="description"]', description, ['name', 'description']);
     setMeta('meta[name="keywords"]', keywords.join(', '), ['name', 'keywords']);
-    setMeta('meta[name="robots"]', 'index, follow', ['name', 'robots']);
+    setMeta(
+      'meta[name="robots"]',
+      isNotFound ? 'noindex, follow' : 'index, follow',
+      ['name', 'robots']
+    );
     setMeta('meta[property="og:type"]', route.page === 'article' ? 'article' : 'website');
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
@@ -220,15 +237,22 @@ export default function App() {
     setMeta('meta[name="twitter:description"]', description);
 
     const canonicalUrl = buildCanonicalUrl(route, window.location.origin);
-    setMeta('meta[property="og:url"]', canonicalUrl, ['property', 'og:url']);
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    const existingOgUrl = document.querySelector('meta[property="og:url"]');
 
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    if (canonicalUrl) {
+      setMeta('meta[property="og:url"]', canonicalUrl, ['property', 'og:url']);
+      let canonicalLink = existingCanonical;
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonicalUrl);
+    } else {
+      existingCanonical?.remove();
+      existingOgUrl?.remove();
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
 
     // Sync dynamic OpenGraph & Twitter image metadata for product and article pages
     let activeImage: string | undefined;
@@ -260,7 +284,7 @@ export default function App() {
     const existingProductLd = document.getElementById('varelion-product-jsonld');
     if (existingProductLd) existingProductLd.remove();
 
-    if (route.page === 'product') {
+    if (route.page === 'product' && canonicalUrl) {
       const product = getProductBySlug(route.slug);
       if (product) {
         const script = document.createElement('script');
@@ -310,11 +334,14 @@ export default function App() {
     setVerification((prev) => ({ ...prev, verified: false }));
   };
 
-  const routeKey = routeToPath(route);
+  const routeKey =
+    route.page === 'not-found'
+      ? `not-found:${window.location.pathname}`
+      : routeToPath(route);
 
   return (
     <MotionConfig reducedMotion="user">
-      {!verification.verified ? (
+      {!verification.verified && route.page !== 'not-found' ? (
         <AgeGateModal
           initialJurisdictionCode={verification.jurisdictionCode}
           onVerified={handleAgeVerified}
@@ -352,6 +379,12 @@ export default function App() {
                 {route.page === 'contact' && <ContactPage onNavigate={navigate} />}
                 {route.page === 'legal' && (
                   <LegalPage docId={route.doc} onNavigate={navigate} />
+                )}
+                {route.page === 'not-found' && (
+                  <NotFoundPage
+                    missingPath={window.location.pathname}
+                    onNavigate={navigate}
+                  />
                 )}
               </motion.div>
             </AnimatePresence>

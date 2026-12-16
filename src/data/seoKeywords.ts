@@ -18,7 +18,7 @@ export const SITE_PRIMARY_KEYWORDS = [
 ] as const;
 
 export const PAGE_SEO_MAP: Record<
-  Exclude<PageRoute['page'], 'product' | 'article' | 'legal'>,
+  Exclude<PageRoute['page'], 'product' | 'article' | 'legal' | 'not-found'>,
   PageSeoMetadata
 > = {
   home: {

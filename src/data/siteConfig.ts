@@ -7,7 +7,8 @@ export type PageRoute =
   | { page: 'journal' }
   | { page: 'article'; slug: string }
   | { page: 'contact' }
-  | { page: 'legal'; doc: LegalDocId };
+  | { page: 'legal'; doc: LegalDocId }
+  | { page: 'not-found' };
 
 export type LegalDocId = 'privacy' | 'terms' | 'cookies' | 'responsible-drinking';
 

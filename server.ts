@@ -4,6 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
+import {
+  ALL_VALID_CANONICAL_PATHS,
+  PERMANENT_PATH_REDIRECTS,
+  TEMPORARY_PATH_REDIRECTS,
+  normalizePathname,
+} from './src/utils/routeManifest';
 
 dotenv.config();
 
@@ -89,13 +95,11 @@ interface ValidatedEnquiry {
 
 async function persistEnquiryRecord(record: ValidatedEnquiry): Promise<void> {
   if (IS_VERCEL) {
-    // Serverless deployments have a read-only project filesystem
     return;
   }
   const dataDir = path.resolve(__dirname, 'data');
   const filePath = path.resolve(dataDir, 'enquiries.json');
 
-  // Strict directory confinement boundary check
   if (!filePath.startsWith(dataDir + path.sep)) {
     throw new Error('Invalid storage path boundary');
   }
@@ -117,62 +121,49 @@ async function persistEnquiryRecord(record: ValidatedEnquiry): Promise<void> {
   await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
 }
 
-const LEGACY_REDIRECTS: Record<string, string> = {
-  '/home': '/',
-  '/index.html': '/',
-  '/about': '/house',
-  '/about-us': '/house',
-  '/the-house': '/house',
-  '/products': '/collection',
-  '/spirits': '/collection',
-  '/blog': '/journal',
-  '/collection/varelion-vodka-crystal-edition': '/collection/vodka-crystal-edition',
-  '/collection/varelion-whisky-royal-reserve': '/collection/whisky-royal-reserve',
-  '/collection/varelion-rum-imperial-reserve': '/collection/rum-imperial-reserve',
-  '/collection/varelion-gin-botanical-edition': '/collection/gin-botanical-edition',
-  '/collection/varelion-brandy-sovereign-edition': '/collection/brandy-sovereign-edition',
-  '/collection/varelion-agave-obsidian-edition': '/collection/agave-obsidian-edition',
-  '/vodka': '/collection/vodka-crystal-edition',
-  '/collection/vodka': '/collection/vodka-crystal-edition',
-  '/whisky': '/collection/whisky-royal-reserve',
-  '/collection/whisky': '/collection/whisky-royal-reserve',
-  '/rum': '/collection/rum-imperial-reserve',
-  '/collection/rum': '/collection/rum-imperial-reserve',
-  '/gin': '/collection/gin-botanical-edition',
-  '/collection/gin': '/collection/gin-botanical-edition',
-  '/brandy': '/collection/brandy-sovereign-edition',
-  '/collection/brandy': '/collection/brandy-sovereign-edition',
-  '/agave': '/collection/agave-obsidian-edition',
-  '/collection/agave': '/collection/agave-obsidian-edition',
-  '/journal/the-art-of-luxury-spirits-craftsmanship-and-quality':
-    '/journal/luxury-spirits-craftsmanship-quality',
-  '/journal/vodka-whisky-rum-and-gin-four-major-spirits-categories':
-    '/journal/vodka-whisky-rum-gin-guide',
-  '/journal/what-defines-a-premium-spirits-brand-packaging-identity-craftsmanship':
-    '/journal/premium-spirits-brand-packaging',
-  '/journal/introducing-the-house-of-varelion': '/journal/house-of-varelion',
-  '/journal/anatomy-of-the-varelion-crest': '/journal/varelion-crest-design',
-};
-
-const app = express();
-app.set('trust proxy', 1);
-app.use(express.json({ limit: '16kb' }));
-
-// Permanent 301 canonicalization for HTML page routes (strips trailing slashes, enforces lowercase, redirects legacy slugs)
-app.use((req: Request, res: Response, next) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    next();
-    return;
-  }
-  const reqPath = req.path;
-  if (
+function isStaticOrInternalPath(reqPath: string): boolean {
+  return (
     reqPath.startsWith('/api/') ||
+    reqPath === '/api' ||
     reqPath.startsWith('/assets/') ||
     reqPath.startsWith('/src/') ||
     reqPath.startsWith('/@') ||
     reqPath.startsWith('/node_modules/') ||
     /\.[a-z0-9]+$/i.test(reqPath)
-  ) {
+  );
+}
+
+function apply404HtmlHead(html: string): string {
+  const notFoundTitle = '404 — Page Not Found | VARELION';
+  const notFoundDescription =
+    'The requested page on The House of VARELION could not be found. Return to Home or explore The Collection, Journal, and Contact.';
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${notFoundTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${notFoundDescription}" />`
+    )
+    .replace(
+      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="robots" content="noindex, follow" />`
+    )
+    .replace(/\s*<link\s+rel="canonical"[^>]*\/?>/gi, '')
+    .replace(/\s*<meta\s+property="og:url"[^>]*\/?>/gi, '');
+}
+
+const app = express();
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '16kb' }));
+
+// Server-side 301 permanent redirects, 307 temporary redirects, and URL canonicalization
+app.use((req: Request, res: Response, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    next();
+    return;
+  }
+
+  const reqPath = req.path;
+  if (isStaticOrInternalPath(reqPath)) {
     if (reqPath.toLowerCase() === '/index.html') {
       res.redirect(301, '/');
       return;
@@ -181,21 +172,31 @@ app.use((req: Request, res: Response, next) => {
     return;
   }
 
-  const normalized =
-    reqPath.length > 1
-      ? reqPath.toLowerCase().replace(/\/{2,}/g, '/').replace(/\/+$/, '')
-      : '/';
-  const target = LEGACY_REDIRECTS[normalized] ?? normalized;
-  if (target !== reqPath) {
-    res.redirect(301, target);
+  const normalized = normalizePathname(reqPath);
+
+  const permanentTarget = PERMANENT_PATH_REDIRECTS[normalized];
+  if (permanentTarget) {
+    res.redirect(301, permanentTarget);
     return;
   }
+
+  const temporaryTarget = TEMPORARY_PATH_REDIRECTS[normalized];
+  if (temporaryTarget) {
+    res.redirect(307, temporaryTarget);
+    return;
+  }
+
+  if (reqPath !== normalized) {
+    res.redirect(301, normalized);
+    return;
+  }
+
   next();
 });
 
-// Health endpoint
+// Health endpoint (HTTP 200)
 app.get('/api/health', (_req: Request, res: Response) => {
-  res.json({ status: 'ok', service: 'varelion-house' });
+  res.status(200).json({ status: 'ok', service: 'varelion-house' });
 });
 
 // Contact enquiry endpoint with strict server-side validation and honest delivery status
@@ -214,7 +215,6 @@ app.post('/api/contact', async (req: Request, res: Response) => {
     return;
   }
 
-  // Reject spam bots silently if honeypot field is filled
   if (typeof body.website === 'string' && body.website.trim().length > 0) {
     res.status(400).json({ error: 'Submission could not be verified.' });
     return;
@@ -309,7 +309,6 @@ app.post('/api/contact', async (req: Request, res: Response) => {
     }
   }
 
-  // No external mail webhook configured — store safely on server (when writable) and report honestly
   try {
     await persistEnquiryRecord(record);
     res.status(201).json({
@@ -326,12 +325,23 @@ app.post('/api/contact', async (req: Request, res: Response) => {
   }
 });
 
-// Serve static Vite build & SPA fallback in production or Vercel Express mode
+// Unknown /api/* routes always return HTTP 404 JSON instead of HTML fallback
+app.all('/api/*', (_req: Request, res: Response) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+// Production static Vite serving with strict HTTP 200 for valid routes and HTTP 404 for missing pages/files
 if (IS_PRODUCTION || IS_VERCEL) {
   const distDir = path.resolve(__dirname, 'dist');
-  app.use(express.static(distDir));
-  app.get('*', (_req: Request, res: Response) => {
-    res.sendFile(path.join(distDir, 'index.html'));
+  app.use(express.static(distDir, { index: false }));
+
+  app.get('*', (req: Request, res: Response) => {
+    if (!/\.[a-z0-9]+$/i.test(req.path) && ALL_VALID_CANONICAL_PATHS.has(req.path)) {
+      res.status(200).sendFile(path.join(distDir, 'index.html'));
+      return;
+    }
+
+    res.status(404).sendFile(path.join(distDir, '404.html'));
   });
 }
 
@@ -340,9 +350,36 @@ async function startLocalServer() {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
+
+    // Serve Vite assets and module transforms
     app.use(vite.middlewares);
+
+    // Explicitly enforce real HTTP 200 vs HTTP 404 status codes in development
+    app.get('*', async (req: Request, res: Response, next) => {
+      if (isStaticOrInternalPath(req.path)) {
+        res.status(404).type('text/plain').send('Not Found');
+        return;
+      }
+
+      try {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        const rawHtml = await fs.readFile(indexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+
+        if (ALL_VALID_CANONICAL_PATHS.has(req.path)) {
+          res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
+          return;
+        }
+
+        const notFoundHtml = apply404HtmlHead(transformed);
+        res.status(404).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(notFoundHtml);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
@@ -357,5 +394,4 @@ if (!IS_VERCEL) {
   });
 }
 
-// Export Express app for serverless platforms (such as Vercel Express auto-detection)
 export default app;
